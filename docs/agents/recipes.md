@@ -141,6 +141,4 @@ Bacon and other fixed items stay as written.
 
 Star ratings and the active protein swap choice are saved in the browser (`localStorage` tag overlays). Re-publishing JSON does not wipe ratings unless the user clears site data.
 
-### Regenerating from `recipes/*.md`
-
-Do not run it, or the other one-off `add-*`, `apply-*`, `fix-*` and `import-*` scripts: they predate linked method amounts and would undo them. `python scripts/populate-recipes-from-md.py` once refreshed JSON from study markdown. Prefer editing `public/recipes.json` directly for household truth. After markdown-driven populate, re-check couscous amounts, calories, and that no `householdNotes` crept back.
+The files in `recipes/*.md` are study notes only. Edit `public/recipes.json` directly.

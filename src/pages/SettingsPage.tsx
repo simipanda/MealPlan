@@ -2,7 +2,8 @@ import { useMemo, useState } from 'react'
 import { DAY_FULL, DAY_LABELS } from '../data/defaultHousehold'
 import { ALL_PROTEINS, PROTEIN_LABELS } from '../data/proteinIcons'
 import { useApp } from '../context/AppContext'
-import { MIN_PORTIONS, overlapWarning } from '../lib/coverage'
+import { Stepper } from '../components/Stepper'
+import { firstFreeDay, MIN_PORTIONS, overlapWarning } from '../lib/coverage'
 import { newMealSlotId } from '../lib/week'
 import type {
   Cook,
@@ -77,20 +78,19 @@ export function SettingsPage() {
   }
 
   function addMealTemplate() {
-    const taken = new Set(household.mealTemplates.flatMap((t) => t.coverDays))
-    let coverDay: DayIndex = household.weekStartDay
-    for (let i = 0; i < 7; i++) {
-      const day = ((household.weekStartDay + i) % 7) as DayIndex
-      if (!taken.has(day)) {
-        coverDay = day
-        break
-      }
+    const coverDay = firstFreeDay(
+      household.mealTemplates.flatMap((t) => t.coverDays),
+      household.weekStartDay,
+    )
+    if (coverDay === null) {
+      setCoverWarning('Every evening is already covered. Free one up first.')
+      return
     }
     const next: MealTemplate = {
       id: newMealSlotId(),
       cookId: 'cook1',
       coverDays: [coverDay],
-      portions: household.peoplePerMeal,
+      portions: Math.max(MIN_PORTIONS, household.peoplePerMeal),
     }
     setCoverWarning(null)
     setTemplates([...household.mealTemplates, next])
@@ -227,46 +227,39 @@ export function SettingsPage() {
             ))}
           </select>
         </label>
-        <label className="mb-3 block text-sm">
-          <span className="mb-1 block font-semibold text-ink-muted">
+        <div className="mb-3 flex items-center justify-between gap-3 text-sm">
+          <span className="font-semibold text-ink-muted">
             No-repeat window (weeks)
           </span>
-          <input
-            type="number"
-            min={1}
-            max={12}
-            className="w-full rounded-xl border border-line bg-cream px-3 py-2"
+          <Stepper
+            label="weeks"
             value={household.noRepeatWeeks}
-            onChange={(e) =>
-              setHousehold({
-                ...household,
-                noRepeatWeeks: Math.max(1, Number(e.target.value) || 1),
-              })
-            }
-          />
-        </label>
-        <label className="block text-sm">
-          <span className="mb-1 block font-semibold text-ink-muted">
-            Typical people per evening
-          </span>
-          <input
-            type="number"
             min={1}
             max={12}
-            className="w-full rounded-xl border border-line bg-cream px-3 py-2"
-            value={household.peoplePerMeal}
-            onChange={(e) =>
-              setHousehold({
-                ...household,
-                peoplePerMeal: Math.max(1, Number(e.target.value) || 1),
-              })
+            onChange={(noRepeatWeeks) =>
+              setHousehold({ ...household, noRepeatWeeks })
             }
           />
+        </div>
+        <div className="text-sm">
+          <div className="flex items-center justify-between gap-3">
+            <span className="font-semibold text-ink-muted">
+              Typical people per evening
+            </span>
+            <Stepper
+              label="people"
+              value={household.peoplePerMeal}
+              min={1}
+              max={12}
+              onChange={(peoplePerMeal) =>
+                setHousehold({ ...household, peoplePerMeal })
+              }
+            />
+          </div>
           <span className="mt-1 block text-xs text-ink-muted">
-            Used when adding a new meal template. Plan portions stay editable
-            per week.
+            Sets how many evenings a meal’s portions cover.
           </span>
-        </label>
+        </div>
       </section>
 
       {household.cooks.map((cook, index) => (
@@ -350,26 +343,19 @@ export function SettingsPage() {
                 </select>
               </label>
 
-              <label className="mb-2 block text-sm">
-                <span className="mb-1 block font-semibold text-ink-muted">
+              <div className="mb-2 flex items-center justify-between gap-3 text-sm">
+                <span className="font-semibold text-ink-muted">
                   Default portions
                 </span>
-                <input
-                  type="number"
-                  min={MIN_PORTIONS}
-                  step={1}
-                  className="w-full rounded-xl border border-line bg-card px-3 py-2"
+                <Stepper
+                  label="portions"
                   value={template.portions}
-                  onChange={(e) =>
-                    updateTemplate(template.id, {
-                      portions: Math.max(
-                        MIN_PORTIONS,
-                        Number(e.target.value) || MIN_PORTIONS,
-                      ),
-                    })
+                  min={MIN_PORTIONS}
+                  onChange={(portions) =>
+                    updateTemplate(template.id, { portions })
                   }
                 />
-              </label>
+              </div>
 
               <p className="mb-1 text-xs font-semibold uppercase tracking-wide text-ink-muted">
                 Default coverage days

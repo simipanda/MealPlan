@@ -43,3 +43,8 @@ describe('scaleMethodStep', () => {
     expect(() => step('Add {salt} salt.', 4)).toThrow(/salt/)
   })
 })
+
+it('says "1 onion", not "1 onions", when a small extra rounds away', () => {
+  const onion = [{ key: 'onion', name: 'Onion', qty: 1.1, unit: 'each' as const }]
+  expect(scaleMethodStep('Chop {onion} onion[s].', onion, 1, 1, 'metric')).toBe('Chop 1 onion.')
+})

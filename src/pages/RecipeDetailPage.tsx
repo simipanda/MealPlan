@@ -5,16 +5,16 @@ import { CookTimeBadge } from '../components/CookTimeBadge'
 import { IngredientList } from '../components/IngredientList'
 import { IndulgenceBadge } from '../components/IndulgenceBadge'
 import { MacroPanel } from '../components/MacroPanel'
-import { indulgenceFromCalories } from '../lib/indulgence'
-import { portionMacros } from '../lib/macros'
+import { MIN_PORTIONS } from '../lib/coverage'
+import { plateIndulgence } from '../lib/macros'
 import { selectedCarbSide } from '../lib/carbSides'
 import { scaleMethodStep } from '../lib/method'
 import { OtherMeatsBadge } from '../components/OtherMeatsBadge'
-import { PortionStepper } from '../components/PortionStepper'
 import { ProteinBadge } from '../components/ProteinBadge'
 import { RecipeThumb } from '../components/RecipeThumb'
 import { SourceRecipeLink } from '../components/SourceRecipeLink'
 import { StarRating } from '../components/StarRating'
+import { Stepper } from '../components/Stepper'
 import { TrialBadge } from '../components/TrialBadge'
 import { useApp } from '../context/AppContext'
 import { CUISINE_LABELS } from '../data/cuisines'
@@ -56,7 +56,7 @@ export function RecipeDetailPage() {
   const recipe = getRecipe(id ?? null)
   const sauceOnShop = Boolean(
     recipe &&
-      (shop.sauces ?? []).some((s) => s.recipeId === recipe.id),
+      shop.sauces.some((s) => s.recipeId === recipe.id),
   )
 
   function goBack() {
@@ -74,7 +74,6 @@ export function RecipeDetailPage() {
   const backLabel = navState?.fromLabel
     ? `← ${navState.fromLabel}`
     : '← Back'
-
 
   const planSlot = useMemo(
     () => weekPlan.slots.find((s) => s.recipeId === recipe?.id),
@@ -96,16 +95,10 @@ export function RecipeDetailPage() {
     planSlot?.portions ?? previewPortions ?? recipe.basePortions
   const carbSideId = planSlot ? planSlot.carbSideId : previewSideId
   const scaledForPlan = Boolean(planSlot)
-  const plate = portionMacros(recipe, carbSideId)
-  const plateIndulgence =
-    plate.caloriesPerPortion != null &&
-    (recipe.carbSideOptions?.length ?? 0) > 0
-      ? indulgenceFromCalories(plate.caloriesPerPortion) ?? recipe.indulgence
-      : recipe.indulgence
   const cookLabel =
     recipe.cookTag === 'either'
       ? 'Either'
-      : cookName(recipe.cookTag === 'cook1' ? 'cook1' : 'cook2')
+      : cookName(recipe.cookTag)
 
   return (
     <div className="space-y-5 pb-8">
@@ -209,7 +202,7 @@ export function RecipeDetailPage() {
           <span className="rounded-full bg-cream-dark px-2.5 py-1 text-xs font-semibold text-ink-muted">
             {cookLabel}
           </span>
-          <IndulgenceBadge indulgence={plateIndulgence} size="md" />
+          <IndulgenceBadge indulgence={plateIndulgence(recipe, carbSideId)} size="md" />
           {recipe.kidFriendly && (
             <span className="rounded-full bg-cream-dark px-2.5 py-1 text-xs font-semibold text-ink-muted">
               Kid-friendly
@@ -298,7 +291,7 @@ export function RecipeDetailPage() {
             </span>
             <select
               className="w-full rounded-xl border border-line bg-cream px-3 py-2"
-              value={recipe.indulgence}
+              value={plateIndulgence(recipe, carbSideId)}
               onChange={(e) =>
                 updateTags(recipe.id, {
                   indulgence: e.target.value as Indulgence,
@@ -325,8 +318,10 @@ export function RecipeDetailPage() {
 
       <div className="flex items-center justify-between gap-3 rounded-2xl border border-line bg-card p-4">
         <span className="font-display text-lg">Portions</span>
-        <PortionStepper
-          portions={targetPortions}
+        <Stepper
+          label="portions"
+          value={targetPortions}
+          min={MIN_PORTIONS}
           onChange={(n) =>
             planSlot ? setSlotPortions(planSlot.id, n) : setPreviewPortions(n)
           }
@@ -353,19 +348,12 @@ export function RecipeDetailPage() {
             {prefs.unitSystem === 'metric' ? 'UK metric' : 'US cups'}
           </button>
         </div>
-        {recipe.ingredients.length === 0 ? (
-          <p className="text-sm text-ink-muted">
-            Amounts are not stored in the app yet. Use the original recipe, then
-            scale to this week’s portions.
-          </p>
-        ) : (
-          <IngredientList
-            recipe={recipe}
-            side={selectedCarbSide(recipe, carbSideId)}
-            targetPortions={targetPortions}
-            unitSystem={prefs.unitSystem}
-          />
-        )}
+        <IngredientList
+          recipe={recipe}
+          side={selectedCarbSide(recipe, carbSideId)}
+          targetPortions={targetPortions}
+          unitSystem={prefs.unitSystem}
+        />
       </section>
 
       <section className="rounded-2xl border border-line bg-card p-4">

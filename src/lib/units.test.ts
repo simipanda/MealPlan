@@ -163,3 +163,15 @@ describe('white sauce jars', () => {
     expect(formatShopAmount(sauce, 'metric').secondary).toBe('2 × 440g jars or 1 × 655g')
   })
 })
+
+describe('nouns match the amount shown', () => {
+  it.each([
+    [1.1, '1 clove'],
+    [0.95, '1 clove'],
+    [1.25, '1¼ cloves'],
+    [2, '2 cloves'],
+  ])('%s cloves', (qty, shown) => {
+    const garlic = { name: 'Garlic', qty, unit: 'clove' as const }
+    expect(formatIngredientAmount(garlic, 1, 1, 'metric').primary).toBe(shown)
+  })
+})

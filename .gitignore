@@ -27,3 +27,10 @@ dist-ssr
 recipes/_raw/
 recipes/_extracted/
 recipes/_index.json
+
+# Generated
+*.tsbuildinfo
+__pycache__/
+
+# Personal photos, never published
+/temp/

@@ -1,5 +1,6 @@
 import { selectedCarbSide } from './carbSides'
-import type { CarbSideOption, Recipe } from '../types'
+import { indulgenceFromCalories } from './indulgence'
+import type { CarbSideOption, EffectiveRecipe, Indulgence, Recipe } from '../types'
 
 export type PortionMacros = {
   caloriesPerPortion: number | null
@@ -90,4 +91,19 @@ export function portionMacros(
     ),
     fatPerPortionG: addNullable(base.fatPerPortionG, side.fatPerPortionG),
   }
+}
+
+/**
+ * Light / medium / rich for the plate, following the chosen side.
+ * A label the cook set by hand always wins.
+ */
+export function plateIndulgence(
+  recipe: MacroSource & Pick<EffectiveRecipe, 'indulgence' | 'indulgenceEdited'>,
+  carbSideId?: string | null,
+): Indulgence {
+  if (recipe.indulgenceEdited || !recipe.carbSideOptions?.length) {
+    return recipe.indulgence
+  }
+  const { caloriesPerPortion } = portionMacros(recipe, carbSideId)
+  return indulgenceFromCalories(caloriesPerPortion) ?? recipe.indulgence
 }

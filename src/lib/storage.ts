@@ -12,7 +12,7 @@ import type {
   WeekPlan,
 } from '../types'
 import { MIN_PORTIONS } from './coverage'
-import { createEmptyWeekPlan, newMealSlotId } from './week'
+import { createEmptyWeekPlan } from './week'
 
 const KEYS = {
   household: 'mealplan.household',
@@ -21,20 +21,30 @@ const KEYS = {
   tags: 'mealplan.tagOverrides',
   shop: 'mealplan.shop',
   prefs: 'mealplan.prefs',
+  oncePerWeekMigrated: 'mealplan.oncePerWeekMigrated',
 } as const
 
 function readJson<T>(key: string, fallback: T): T {
   try {
     const raw = localStorage.getItem(key)
-    if (!raw) return fallback
-    return JSON.parse(raw) as T
+    const value: unknown = raw ? JSON.parse(raw) : null
+    const sameShape =
+      value !== null &&
+      typeof value === 'object' &&
+      Array.isArray(value) === Array.isArray(fallback)
+    return sameShape ? (value as T) : fallback
   } catch {
     return fallback
   }
 }
 
 function writeJson(key: string, value: unknown): void {
-  localStorage.setItem(key, JSON.stringify(value))
+  try {
+    localStorage.setItem(key, JSON.stringify(value))
+  } catch (e) {
+    // Full or blocked storage: keep the app usable for this session
+    console.error('Could not save', key, e)
+  }
 }
 
 const LEGACY_ONCE_PER_WEEK: Protein[] = ['red', 'lamb', 'pork']
@@ -45,20 +55,20 @@ function sameProteins(a: Protein[], b: Protein[]): boolean {
   return b.every((p) => set.has(p))
 }
 
-/** Old starter was beef/lamb/pork only. Move that exact set to the new default. */
-function migrateOncePerWeek(
-  stored: Protein[] | undefined,
-  fallback: Protein[],
-): Protein[] {
-  if (!stored?.length) return [...fallback]
-  if (sameProteins(stored, LEGACY_ONCE_PER_WEEK)) return [...fallback]
-  return [...stored]
+/**
+ * The old starter limited beef, lamb and pork only. Move that exact set to the
+ * new default once; after that the household's own choice always stands.
+ */
+function migrateOncePerWeek(stored: Protein[], fallback: Protein[]): Protein[] {
+  if (localStorage.getItem(KEYS.oncePerWeekMigrated)) return stored
+  writeJson(KEYS.oncePerWeekMigrated, true)
+  return sameProteins(stored, LEGACY_ONCE_PER_WEEK) ? [...fallback] : stored
 }
 
 /** Migrate older household shapes (cook-level schedule → mealTemplates). */
-export function normalizeHousehold(raw: Partial<Household> | null): Household {
+function normalizeHousehold(raw: Partial<Household>): Household {
   const base = structuredClone(DEFAULT_HOUSEHOLD)
-  if (!raw?.cooks?.length) return base
+  if (!Array.isArray(raw.cooks)) return base
 
   const cooks: [Cook, Cook] = [
     {
@@ -72,7 +82,7 @@ export function normalizeHousehold(raw: Partial<Household> | null): Household {
   ]
 
   let mealTemplates = raw.mealTemplates
-  if (!mealTemplates?.length) {
+  if (!Array.isArray(mealTemplates) || mealTemplates.length === 0) {
     // Legacy: schedule lived on cook objects
     const legacy = raw.cooks as Array<
       Cook & { cookDay?: DayIndex; coverDays?: DayIndex[]; portions?: number }
@@ -90,10 +100,9 @@ export function normalizeHousehold(raw: Partial<Household> | null): Household {
     }))
   }
 
-  const oncePerWeekProteins = migrateOncePerWeek(
-    raw.oncePerWeekProteins,
-    base.oncePerWeekProteins,
-  )
+  const oncePerWeekProteins = Array.isArray(raw.oncePerWeekProteins)
+    ? migrateOncePerWeek(raw.oncePerWeekProteins, base.oncePerWeekProteins)
+    : base.oncePerWeekProteins
 
   return {
     cooks,
@@ -106,16 +115,17 @@ export function normalizeHousehold(raw: Partial<Household> | null): Household {
 }
 
 export function loadHousehold(): Household {
-  const stored = readJson<Partial<Household> | null>(KEYS.household, null)
-  return normalizeHousehold(stored)
+  const household = normalizeHousehold(readJson<Partial<Household>>(KEYS.household, {}))
+  saveHousehold(household)
+  return household
 }
 
 export function saveHousehold(household: Household): void {
   writeJson(KEYS.household, household)
 }
 
-function normalizeWeekPlan(raw: WeekPlan | null, household: Household): WeekPlan {
-  if (!raw?.weekId || !Array.isArray(raw.slots) || raw.slots.length === 0) {
+function normalizeWeekPlan(raw: Partial<WeekPlan>, household: Household): WeekPlan {
+  if (!raw.weekId || !Array.isArray(raw.slots) || raw.slots.length === 0) {
     return createEmptyWeekPlan(household)
   }
   const slots = raw.slots.map((s, i) => ({
@@ -125,13 +135,13 @@ function normalizeWeekPlan(raw: WeekPlan | null, household: Household): WeekPlan
     locked: Boolean(s.locked),
     portions: Math.max(MIN_PORTIONS, s.portions || 0),
     coverDays: [...(s.coverDays ?? [0])],
+    ...(s.carbSideId !== undefined && { carbSideId: s.carbSideId }),
   }))
   return { weekId: raw.weekId, slots, acceptedAt: raw.acceptedAt ?? null }
 }
 
 export function loadWeekPlan(household: Household): WeekPlan {
-  const stored = readJson<WeekPlan | null>(KEYS.weekPlan, null)
-  return normalizeWeekPlan(stored, household)
+  return normalizeWeekPlan(readJson<Partial<WeekPlan>>(KEYS.weekPlan, {}), household)
 }
 
 export function saveWeekPlan(plan: WeekPlan): void {
@@ -139,7 +149,7 @@ export function saveWeekPlan(plan: WeekPlan): void {
 }
 
 export function loadHistory(): PlanHistoryEntry[] {
-  return readJson(KEYS.history, [])
+  return readJson<PlanHistoryEntry[]>(KEYS.history, [])
 }
 
 export function saveHistory(history: PlanHistoryEntry[]): void {
@@ -154,13 +164,10 @@ export function saveTagOverrides(overlays: Record<string, RecipeTagOverlay>): vo
   writeJson(KEYS.tags, overlays)
 }
 
+export const EMPTY_SHOP: ShopState = { checked: {}, extras: [], sauces: [] }
+
 export function loadShop(): ShopState {
-  const stored = readJson<Partial<ShopState> | null>(KEYS.shop, null)
-  return {
-    checked: stored?.checked ?? {},
-    extras: stored?.extras ?? [],
-    sauces: stored?.sauces ?? [],
-  }
+  return { ...EMPTY_SHOP, ...readJson<Partial<ShopState>>(KEYS.shop, {}) }
 }
 
 export function saveShop(shop: ShopState): void {
@@ -168,18 +175,9 @@ export function saveShop(shop: ShopState): void {
 }
 
 export function loadPrefs(): Prefs {
-  const stored = readJson<Partial<Prefs> | null>(KEYS.prefs, null)
-  return { ...DEFAULT_PREFS, ...stored }
+  return { ...DEFAULT_PREFS, ...readJson<Partial<Prefs>>(KEYS.prefs, {}) }
 }
 
 export function savePrefs(prefs: Prefs): void {
   writeJson(KEYS.prefs, prefs)
 }
-
-export function clearShopState(): ShopState {
-  const empty: ShopState = { checked: {}, extras: [], sauces: [] }
-  saveShop(empty)
-  return empty
-}
-
-export { newMealSlotId }

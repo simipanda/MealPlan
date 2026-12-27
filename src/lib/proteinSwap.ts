@@ -2,7 +2,7 @@ import { PROTEIN_LABELS } from '../data/proteinIcons'
 import type { Ingredient, Protein, Recipe } from '../types'
 
 /** Noun used when rewriting mince/meat lines for a protein choice. */
-export function meatNounFor(
+function meatNounFor(
   recipe: Recipe,
   protein: Protein,
 ): string {

@@ -492,3 +492,35 @@ describe('redMeatConflictWarning', () => {
   })
 })
 
+
+describe('randomising again', () => {
+  const pick = (id: string, over: Partial<EffectiveRecipe>): EffectiveRecipe => ({
+    ...recipes[0]!, id, title: id, cookTag: 'either', protein: 'white', ...over,
+  })
+  const slot = (id: string, recipeId: string | null): MealSlot => ({
+    id, cookId: 'cook1', recipeId, locked: false, portions: 2, coverDays: [0],
+  })
+
+  it('is not held back by the meals it is about to replace', () => {
+    const book = [pick('a', { cuisine: 'thai' }), pick('b', { cuisine: 'italian' })]
+    const { slots, errors } = randomiseUnlockedSlots(
+      book, [slot('1', 'b'), slot('2', 'a')], new Set(), [], () => 0,
+    )
+    expect(errors).toEqual([])
+    expect(slots.map((s) => s.recipeId)).toEqual(['a', 'b'])
+  })
+
+  it('tries again when an early pick leaves a later meal with nothing', () => {
+    const book = [
+      pick('either', { cuisine: 'thai' }),
+      pick('cook1-only', { cuisine: 'italian', cookTag: 'cook1' }),
+    ]
+    const rolls = [0, 0.9]
+    const { errors } = randomiseUnlockedSlots(
+      book,
+      [slot('1', null), { ...slot('2', null), cookId: 'cook2' }],
+      new Set(), [], () => rolls.shift() ?? 0,
+    )
+    expect(errors).toEqual([])
+  })
+})

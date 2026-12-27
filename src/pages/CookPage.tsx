@@ -73,20 +73,13 @@ export function CookPage() {
 
       <section className="rounded-2xl border border-line bg-card p-4">
         <h2 className="mb-2 font-display text-xl">Ingredients</h2>
-        {recipe.ingredients.length === 0 ? (
-          <p className="text-sm text-ink-muted">
-            Amounts are not stored in the app yet. Open the original recipe to
-            cook, and use this week’s portion count as your scale.
-          </p>
-        ) : (
-          <IngredientList
-            recipe={recipe}
-            side={selectedCarbSide(recipe, slot.carbSideId)}
-            targetPortions={slot.portions}
-            unitSystem={prefs.unitSystem}
-            large
-          />
-        )}
+        <IngredientList
+          recipe={recipe}
+          side={selectedCarbSide(recipe, slot.carbSideId)}
+          targetPortions={slot.portions}
+          unitSystem={prefs.unitSystem}
+          large
+        />
       </section>
 
       <section className="rounded-2xl border border-line bg-card p-4">

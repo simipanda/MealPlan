@@ -5,6 +5,7 @@ import type {
   MealSlot,
   ShopExtra,
   ShopSauceAdd,
+  ShopState,
 } from '../types'
 import { selectedCarbSide } from './carbSides'
 import { isSauceRecipe } from './recipes'
@@ -20,6 +21,13 @@ export interface ShopLine {
   extraId?: string
   /** Part of this fresh fruit that could be bottled juice instead. */
   juiceTbsp?: number
+}
+
+/** Ticked, unless the plan now needs more than was bagged. */
+export function isTicked(line: ShopLine, checked: ShopState['checked']): boolean {
+  const ticked = checked[line.key]
+  if (typeof ticked !== 'number') return ticked === true
+  return (line.qty ?? 0) <= ticked + 0.001
 }
 
 function normalizeName(name: string): string {

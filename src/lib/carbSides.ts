@@ -1,4 +1,4 @@
-import type { CarbSideOption, EffectiveRecipe, Recipe } from '../types'
+import type { CarbSideOption, Recipe } from '../types'
 
 export function carbSideOptions(
   recipe: Pick<Recipe, 'carbSideOptions'> | null | undefined,
@@ -19,10 +19,4 @@ export function selectedCarbSide(
   const opts = carbSideOptions(recipe)
   if (!opts.length) return null
   return opts.find((o) => o.id === carbSideId) ?? opts[0] ?? null
-}
-
-export function recipeNeedsCarbSide(
-  recipe: Pick<Recipe, 'carbSideOptions'> | EffectiveRecipe | null | undefined,
-): boolean {
-  return carbSideOptions(recipe).length > 0
 }

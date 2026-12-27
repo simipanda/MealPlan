@@ -1,7 +1,7 @@
 """Work out per-portion macros for every recipe from its ingredients.
 
     python scripts/recalc-macros.py          update public/recipes.json
-    python scripts/recalc-macros.py --check  only report recipes under 35g protein
+    python scripts/recalc-macros.py --check  change nothing; fail if the book is out of date
 
 Values come from scripts/nutrition.json (per 100g as bought). `unitG` is the
 weight of one each / tin (drained) / clove / tablespoon.
@@ -90,12 +90,11 @@ def main() -> None:
         ) + min((s["proteinPerPortionG"] for s in sides), default=0)
         if recipe.get("catalog") != "sauce" and weakest < PROTEIN_FLOOR:
             print(f"Under {PROTEIN_FLOOR}g protein: {recipe['id']} ({weakest}g)")
+    updated = json.dumps(recipes, ensure_ascii=False, indent=2) + "\n"
     if "--check" not in sys.argv:
-        BOOK.write_text(
-            json.dumps(recipes, ensure_ascii=False, indent=2) + "\n",
-            encoding="utf-8",
-            newline="\n",
-        )
+        BOOK.write_text(updated, encoding="utf-8", newline="\n")
+    elif updated != BOOK.read_text(encoding="utf-8"):
+        sys.exit("Macros are out of date. Run: python scripts/recalc-macros.py")
 
 
 if __name__ == "__main__":

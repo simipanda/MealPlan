@@ -1,19 +1,19 @@
 import { DAY_LABELS } from '../data/defaultHousehold'
-import type { Cook, DayIndex, MealSlot } from '../types'
+import { cookNightFromCover } from '../lib/coverage'
+import type { DayIndex, MealSlot } from '../types'
 
 interface Props {
   weekStartDay: DayIndex
-  cooks: [Cook, Cook]
   slots: MealSlot[]
 }
 
 type DayRole = 'cook' | 'reheat' | 'free'
 
 /** Week strip follows this week’s slot coverage — not Settings defaults alone. */
-export function WeekStrip({ weekStartDay, cooks, slots }: Props) {
+export function WeekStrip({ weekStartDay, slots }: Props) {
   const days = Array.from({ length: 7 }, (_, i) => {
     const day = ((weekStartDay + i) % 7) as DayIndex
-    const role = roleForDay(day, weekStartDay, cooks, slots)
+    const role = roleForDay(day, weekStartDay, slots)
     return { day, role }
   })
 
@@ -41,29 +41,12 @@ export function WeekStrip({ weekStartDay, cooks, slots }: Props) {
   )
 }
 
-function weekRank(day: DayIndex, weekStartDay: DayIndex): number {
-  return (day - weekStartDay + 7) % 7
-}
-
 function roleForDay(
   day: DayIndex,
   weekStartDay: DayIndex,
-  cooks: [Cook, Cook],
   slots: MealSlot[],
 ): DayRole {
-  for (const slot of slots) {
-    if (!slot.coverDays.includes(day)) continue
-    const cook = cooks.find((c) => c.id === slot.cookId)
-    if (!cook) continue
-
-    // Cook night = earliest covered day in the week for this slot
-    // (usually the settings cook day, but follows this-week overrides).
-    const cookNight = slot.coverDays.reduce((best, d) =>
-      weekRank(d, weekStartDay) < weekRank(best, weekStartDay) ? d : best,
-    )
-
-    if (day === cookNight) return 'cook'
-    return 'reheat'
-  }
-  return 'free'
+  const slot = slots.find((s) => s.coverDays.includes(day))
+  if (!slot) return 'free'
+  return day === cookNightFromCover(slot.coverDays, weekStartDay) ? 'cook' : 'reheat'
 }

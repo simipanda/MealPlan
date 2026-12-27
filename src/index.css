@@ -11,7 +11,6 @@
   --color-forest: #2f5d50;
   --color-forest-deep: #23463c;
   --color-clay: #c45c26;
-  --color-clay-soft: #e8a07a;
   --color-leaf: #7a9e6f;
   --color-card: #fffaf3;
   --color-line: #d9cfc0;
@@ -54,18 +53,6 @@
   }
 }
 
-@keyframes spin-dice {
-  0% {
-    transform: rotate(0deg) scale(1);
-  }
-  40% {
-    transform: rotate(180deg) scale(1.08);
-  }
-  100% {
-    transform: rotate(360deg) scale(1);
-  }
-}
-
 @keyframes card-reveal {
   from {
     opacity: 0;
@@ -75,10 +62,6 @@
     opacity: 1;
     transform: translateY(0) scale(1);
   }
-}
-
-.animate-spin-dice {
-  animation: spin-dice 0.7s ease-in-out;
 }
 
 .animate-card-reveal {

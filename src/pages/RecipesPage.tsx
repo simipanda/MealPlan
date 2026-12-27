@@ -15,8 +15,7 @@ import {
   COOK_TIME_LABELS,
   cookTimeBand,
 } from '../lib/cookTime'
-import { indulgenceFromCalories } from '../lib/indulgence'
-import { portionMacros } from '../lib/macros'
+import { plateIndulgence, portionMacros } from '../lib/macros'
 import { manualPickStatus, type PickBlockKind } from '../lib/randomise'
 import { isMealRecipe, recipeCatalog } from '../lib/recipes'
 import { recentRecipeIds } from '../lib/week'
@@ -144,9 +143,8 @@ export function RecipesPage() {
         const cuisineLabel = CUISINE_LABELS[r.cuisine].toLowerCase()
         const hit =
           r.title.toLowerCase().includes(needle) ||
-          r.protein.includes(needle) ||
+          PROTEIN_LABELS[r.protein].toLowerCase().includes(needle) ||
           r.indulgence.includes(needle) ||
-          r.cuisine.toLowerCase().includes(needle) ||
           cuisineLabel.includes(needle)
         if (!hit) return false
       }
@@ -218,10 +216,6 @@ export function RecipesPage() {
 
   function recipeMeta(recipe: (typeof recipes)[0]) {
     const plate = portionMacros(recipe)
-    const plateIndulgence =
-      plate.caloriesPerPortion != null && (recipe.carbSideOptions?.length ?? 0) > 0
-        ? indulgenceFromCalories(plate.caloriesPerPortion) ?? recipe.indulgence
-        : recipe.indulgence
     return (
       <div className="mt-1.5 space-y-1">
         <div className="flex flex-wrap items-center gap-1.5">
@@ -239,7 +233,7 @@ export function RecipesPage() {
             ahead={recipe.ahead}
             showBand
           />
-          <IndulgenceBadge indulgence={plateIndulgence} />
+          <IndulgenceBadge indulgence={plateIndulgence(recipe)} />
         </div>
         <p className="text-xs text-ink-muted">
           {cookLabel(recipe.cookTag)}

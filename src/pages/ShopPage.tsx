@@ -2,7 +2,7 @@ import { useMemo, useState, type FormEvent } from 'react'
 import { Link } from 'react-router-dom'
 import { formatAmountLine, formatShopAmount } from '../lib/units'
 import { isSauceRecipe } from '../lib/recipes'
-import { buildShopLines } from '../lib/shop'
+import { buildShopLines, isTicked } from '../lib/shop'
 import { useApp } from '../context/AppContext'
 
 export function ShopPage() {
@@ -11,7 +11,7 @@ export function ShopPage() {
     recipes,
     cookName,
     shop,
-    toggleChecked,
+    setTicked,
     addExtra,
     removeExtra,
     addSauceToShop,
@@ -23,7 +23,7 @@ export function ShopPage() {
   const [extraText, setExtraText] = useState('')
   const [saucePick, setSaucePick] = useState('')
 
-  const sauces = shop.sauces ?? []
+  const { sauces } = shop
   const sauceRecipes = useMemo(
     () => recipes.filter(isSauceRecipe).sort((a, b) => a.title.localeCompare(b.title)),
     [recipes],
@@ -82,16 +82,10 @@ export function ShopPage() {
 
       <ul className="space-y-1">
         {lines.map((line) => {
-          const checked = Boolean(shop.checked[line.key])
+          const checked = isTicked(line, shop.checked)
           const amount = line.isExtra
             ? null
-            : line.unit === 'toTaste' || line.unit === 'pinch'
-              ? line.unit === 'pinch'
-                ? 'pinch'
-                : 'to taste'
-              : line.qty === null
-                ? null
-                : formatAmountLine(formatShopAmount(line, prefs.unitSystem))
+            : formatAmountLine(formatShopAmount(line, prefs.unitSystem))
 
           return (
             <li
@@ -105,7 +99,7 @@ export function ShopPage() {
                 type="checkbox"
                 className="mt-1 h-5 w-5 accent-forest"
                 checked={checked}
-                onChange={() => toggleChecked(line.key)}
+                onChange={(e) => setTicked(line, e.target.checked)}
                 aria-label={`Got ${line.name}`}
               />
               <div className="min-w-0 flex-1">
@@ -231,17 +225,29 @@ export function ShopPage() {
       <div className="flex flex-col gap-2">
         <button
           type="button"
-          onClick={clearShop}
+          onClick={() => {
+            if (window.confirm('Clear every tick, extra and sauce from this list?')) {
+              clearShop()
+            }
+          }}
           className="rounded-xl border border-line py-3 text-sm font-semibold text-ink-muted"
         >
           Clear ticks, extras & sauces
         </button>
         <button
           type="button"
-          onClick={startNextWeek}
+          onClick={() => {
+            if (
+              window.confirm(
+                'Finish this week? This clears the dinner plan and shopping list, and starts next week.',
+              )
+            ) {
+              startNextWeek()
+            }
+          }}
           className="rounded-xl bg-cream-dark py-3 text-sm font-semibold text-ink"
         >
-          Clear shop / start next week
+          Finish this week and plan the next
         </button>
       </div>
     </div>

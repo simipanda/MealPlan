@@ -25,11 +25,6 @@ export function cuisineFlavourFamily(
   return null
 }
 
-/** @deprecated prefer cuisineFlavourFamily — kept for call-site clarity */
-export function isEastAsianCuisine(cuisine: Cuisine): boolean {
-  return cuisineFlavourFamily(cuisine) === 'eastAsian'
-}
-
 export const CUISINE_LABELS: Record<Cuisine, string> = {
   mexican: 'Mexican',
   italian: 'Italian',

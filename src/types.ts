@@ -223,7 +223,8 @@ export interface ShopSauceAdd {
 }
 
 export interface ShopState {
-  checked: Record<string, boolean>
+  /** Amount ticked off per line. `true` in ticks saved by older versions. */
+  checked: Record<string, number | boolean>
   extras: ShopExtra[]
   /** Sauces/dressings whose ingredients join the shop list this week. */
   sauces: ShopSauceAdd[]
@@ -236,6 +237,8 @@ export interface Prefs {
 export interface EffectiveRecipe extends Recipe {
   /** Published default protein before local swap overlay. */
   baseProtein: Protein
+  /** The household set light / medium / rich by hand. */
+  indulgenceEdited?: boolean
   /** Local star rating 1–5, or null if unrated. */
   rating: number | null
 }

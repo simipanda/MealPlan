@@ -5,15 +5,18 @@ import { useApp } from '../context/AppContext'
 import { DAY_LABELS } from '../data/defaultHousehold'
 import {
   cookNightFromCover,
+  firstFreeDay,
+  sortByWeek,
   syncSlotFromCoverDays,
 } from '../lib/coverage'
 import { redMeatConflictWarning } from '../lib/randomise'
-import { orderedSlots } from '../lib/week'
-import type { CookId, DayIndex, EffectiveRecipe } from '../types'
+import { orderedSlots, startsInFuture } from '../lib/week'
+import type { DayIndex, EffectiveRecipe } from '../types'
 
 export function PlanPage() {
   const {
     household,
+    cookName,
     weekPlan,
     recipes,
     setSlot,
@@ -40,6 +43,9 @@ export function PlanPage() {
     return map
   }, [slots, recipes])
 
+  const weekIsFull =
+    firstFreeDay(slots.flatMap((s) => s.coverDays), household.weekStartDay) === null
+
   const cookOptions = household.cooks.map((c) => ({ id: c.id, name: c.name }))
 
   const redMeatWarning = useMemo(
@@ -51,10 +57,6 @@ export function PlanPage() {
       ),
     [weekPlan.slots, recipes, household.oncePerWeekProteins],
   )
-
-  function cookName(cookId: CookId) {
-    return household.cooks.find((c) => c.id === cookId)?.name ?? cookId
-  }
 
   function blockedDaysFor(slotId: string): Partial<Record<DayIndex, string>> {
     const blocked: Partial<Record<DayIndex, string>> = {}
@@ -100,7 +102,7 @@ export function PlanPage() {
     <div className="space-y-5">
       <header className="pt-1">
         <p className="text-sm font-semibold uppercase tracking-[0.16em] text-clay">
-          This week
+          {startsInFuture(weekPlan) ? 'Next week' : 'This week'}
         </p>
         <h1 className="font-display text-4xl text-forest">Dinner plan</h1>
         <p className="mt-1 text-sm text-ink-muted">
@@ -111,7 +113,6 @@ export function PlanPage() {
 
       <WeekStrip
         weekStartDay={household.weekStartDay}
-        cooks={household.cooks}
         slots={slots}
       />
 
@@ -140,6 +141,7 @@ export function PlanPage() {
             key={slot.id}
             mealNumber={i + 1}
             slot={slot}
+            weekStartDay={household.weekStartDay}
             blockedDays={blockedDaysFor(slot.id)}
             canRemove={slots.length > 1}
             recipe={recipesBySlot[slot.id]}
@@ -158,18 +160,18 @@ export function PlanPage() {
       <button
         type="button"
         onClick={() => addMealThisWeek()}
-        className="w-full rounded-2xl border-2 border-dashed border-line py-3 text-sm font-semibold text-forest"
+        disabled={weekIsFull}
+        className="w-full rounded-2xl border-2 border-dashed border-line py-3 text-sm font-semibold text-forest disabled:opacity-60"
       >
-        + Add a meal this week
+        {weekIsFull ? 'Every evening is covered' : '+ Add a meal this week'}
       </button>
 
       <section className="rounded-2xl border border-line bg-card p-4">
         <h2 className="font-display text-xl text-forest">Coverage map</h2>
         <ul className="mt-2 space-y-1 text-sm">
-          {DAY_LABELS.map((label, day) => {
-            const slot = slots.find((s) =>
-              s.coverDays.includes(day as DayIndex),
-            )
+          {sortByWeek([0, 1, 2, 3, 4, 5, 6], household.weekStartDay).map((day) => {
+            const label = DAY_LABELS[day]
+            const slot = slots.find((s) => s.coverDays.includes(day))
             const recipe = slot ? recipesBySlot[slot.id] : undefined
             return (
               <li key={label} className="flex justify-between gap-2">

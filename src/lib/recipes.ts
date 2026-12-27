@@ -4,7 +4,7 @@ import type {
   RecipeCatalog,
   RecipeTagOverlay,
 } from '../types'
-import { ingredientsForProtein } from './proteinSwap'
+import { ingredientsForProtein, proteinChoices } from './proteinSwap'
 
 export function recipeCatalog(recipe: Pick<Recipe, 'catalog'>): RecipeCatalog {
   return recipe.catalog ?? 'meal'
@@ -29,7 +29,10 @@ export function mergeRecipe(
   recipe: Recipe,
   overlay?: RecipeTagOverlay,
 ): EffectiveRecipe {
-  const activeProtein = overlay?.protein ?? recipe.protein
+  // Ignore a saved swap the recipe no longer offers
+  const swap = overlay?.protein
+  const activeProtein =
+    swap && proteinChoices(recipe).includes(swap) ? swap : recipe.protein
   const ingredients = ingredientsForProtein(
     recipe.ingredients,
     recipe,
@@ -44,6 +47,7 @@ export function mergeRecipe(
     protein: activeProtein,
     baseProtein: recipe.protein,
     indulgence: overlay?.indulgence ?? swapMacros?.indulgence ?? recipe.indulgence,
+    indulgenceEdited: overlay?.indulgence !== undefined,
     kidFriendly: overlay?.kidFriendly ?? recipe.kidFriendly,
     rating: clampRating(overlay?.rating),
     ingredients,

@@ -1,21 +1,22 @@
 import { Link } from 'react-router-dom'
 import { DAY_LABELS } from '../data/defaultHousehold'
 import { CUISINE_LABELS } from '../data/cuisines'
-import { indulgenceFromCalories } from '../lib/indulgence'
-import { portionMacros } from '../lib/macros'
+import { MIN_PORTIONS, sortByWeek } from '../lib/coverage'
+import { plateIndulgence, portionMacros } from '../lib/macros'
 import { CarbSidePicker } from './CarbSidePicker'
 import { CookTimeBadge } from './CookTimeBadge'
 import { IndulgenceBadge } from './IndulgenceBadge'
 import { OtherMeatsBadge } from './OtherMeatsBadge'
-import { PortionStepper } from './PortionStepper'
 import { ProteinBadge } from './ProteinBadge'
 import { RecipeThumb } from './RecipeThumb'
+import { Stepper } from './Stepper'
 import { TrialBadge } from './TrialBadge'
 import type { CookId, DayIndex, EffectiveRecipe, MealSlot } from '../types'
 
 interface Props {
   mealNumber: number
   slot: MealSlot
+  weekStartDay: DayIndex
   blockedDays: Partial<Record<DayIndex, string>>
   canRemove: boolean
   recipe?: EffectiveRecipe
@@ -32,6 +33,7 @@ interface Props {
 export function MealCard({
   mealNumber,
   slot,
+  weekStartDay,
   blockedDays,
   canRemove,
   recipe,
@@ -48,13 +50,7 @@ export function MealCard({
   const plate = recipe
     ? portionMacros(recipe, slot.carbSideId)
     : null
-  const plateIndulgence =
-    recipe && plate?.caloriesPerPortion != null && carbOptions.length > 0
-      ? indulgenceFromCalories(plate.caloriesPerPortion)
-      : recipe?.indulgence
-  const covers = slot.coverDays
-    .slice()
-    .sort((a, b) => a - b)
+  const covers = sortByWeek(slot.coverDays, weekStartDay)
     .map((d) => DAY_LABELS[d])
     .join(' · ')
 
@@ -142,9 +138,9 @@ export function MealCard({
               totalMinutes={recipe.totalMinutes}
               ahead={recipe.ahead}
             />
-            {plateIndulgence && (
-              <IndulgenceBadge indulgence={plateIndulgence} />
-            )}
+            <IndulgenceBadge
+              indulgence={plateIndulgence(recipe, slot.carbSideId)}
+            />
             {plate?.caloriesPerPortion != null && (
               <span className="rounded-full bg-cream-dark px-2 py-0.5">
                 ~{plate.caloriesPerPortion} kcal/portion
@@ -171,13 +167,18 @@ export function MealCard({
       )}
 
       <div className="mb-3 flex items-center justify-between gap-3">
-        <label className="text-sm font-semibold text-ink-muted">
+        <div className="text-sm font-semibold text-ink-muted">
           Portions this week
           <span className="mt-0.5 block text-[11px] font-normal normal-case tracking-normal">
             Sets cook + reheat nights on the strip
           </span>
-        </label>
-        <PortionStepper portions={slot.portions} onChange={onPortionsChange} />
+        </div>
+        <Stepper
+          label="portions"
+          value={slot.portions}
+          min={MIN_PORTIONS}
+          onChange={onPortionsChange}
+        />
       </div>
 
       <div>

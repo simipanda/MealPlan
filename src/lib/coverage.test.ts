@@ -1,29 +1,27 @@
 import { describe, expect, it } from 'vitest'
 import type { MealSlot } from '../types'
 import {
-  coverConflictCookId,
   coverDaysForPortions,
-  coverDaysFromCookDay,
   overlapWarning,
   syncSlotFromCoverDays,
   syncSlotFromPortions,
 } from './coverage'
 
 describe('coverage helpers', () => {
-  it('builds consecutive cover days from cook day', () => {
-    expect(coverDaysFromCookDay(0, 3)).toEqual([0, 1, 2])
-    expect(coverDaysFromCookDay(5, 3)).toEqual([5, 6, 0])
+  it('never runs past the end of the week, where the cook night would move', () => {
+    expect(coverDaysForPortions(5, 6, 2, 0)).toEqual([5, 6])
+    expect(coverDaysForPortions(5, 6, 2, 1)).toEqual([5, 6, 0])
   })
 
   it('maps 6 portions / 2 people → 3 evenings from cook day', () => {
-    expect(syncSlotFromPortions(0, 6, 2)).toEqual({
+    expect(syncSlotFromPortions(0, 6, 2, 0)).toEqual({
       portions: 6,
       coverDays: [0, 1, 2],
     })
   })
 
   it('never goes below the 2 portion minimum', () => {
-    expect(syncSlotFromPortions(0, 1, 2)).toEqual({
+    expect(syncSlotFromPortions(0, 1, 2, 0)).toEqual({
       portions: 2,
       coverDays: [0],
     })
@@ -31,7 +29,7 @@ describe('coverage helpers', () => {
   })
 
   it('stops coverage before a day owned by another meal', () => {
-    expect(coverDaysForPortions(0, 6, 2, new Set([1]))).toEqual([0])
+    expect(coverDaysForPortions(0, 6, 2, 0, new Set([1]))).toEqual([0])
   })
 
   it('maps cover days back to portions via people per evening', () => {
@@ -58,11 +56,6 @@ describe('coverage conflicts', () => {
       coverDays: [3, 4],
     },
   ]
-
-  it('detects when another cook already owns a day', () => {
-    expect(coverConflictCookId(slots, 'cook2', 0)).toBe('cook1')
-    expect(coverConflictCookId(slots, 'cook2', 3)).toBeNull()
-  })
 
   it('reports overlapping coverage', () => {
     const overlapping: MealSlot[] = [

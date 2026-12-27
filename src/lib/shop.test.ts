@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { EffectiveRecipe, MealSlot } from '../types'
-import { buildShopLines } from './shop'
+import { buildShopLines, isTicked } from './shop'
 
 const recipes: EffectiveRecipe[] = [
   {
@@ -258,5 +258,21 @@ describe('one shop line per item', () => {
       { name: 'Lemon juice', qty: 3, unit: 'tbsp' },
     )
     expect(lines.map((l) => l.name)).toEqual(['Lemon', 'Lemon juice'])
+  })
+})
+
+describe('ticks', () => {
+  const line = { key: 'onion::each', name: 'Onion', qty: 2, unit: 'each' as const, fromMeals: [] }
+
+  it('stays ticked until more is needed than was bagged', () => {
+    const checked = { 'onion::each': 2 }
+    expect(isTicked(line, checked)).toBe(true)
+    expect(isTicked({ ...line, qty: 1 }, checked)).toBe(true)
+    expect(isTicked({ ...line, qty: 4 }, checked)).toBe(false)
+  })
+
+  it('understands ticks saved by older versions', () => {
+    expect(isTicked(line, { 'onion::each': true })).toBe(true)
+    expect(isTicked(line, { 'onion::each': false })).toBe(false)
   })
 })

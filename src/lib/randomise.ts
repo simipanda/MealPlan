@@ -7,9 +7,9 @@ import {
 import {
   isRedMeat,
   PROTEIN_LABELS,
-  RED_MEAT_PROTEINS,
 } from '../data/proteinIcons'
 import { defaultCarbSideId } from './carbSides'
+import { plateIndulgence } from './macros'
 import { isMealRecipe } from './recipes'
 import type {
   CookId,
@@ -57,7 +57,7 @@ function lockedConstraints(
     const recipe = recipes.find((r) => r.id === slot.recipeId)
     if (!recipe) return
     if (limited.has(recipe.protein)) usedLimited.add(recipe.protein)
-    if (recipe.indulgence === 'rich') hasRich = true
+    if (plateIndulgence(recipe, slot.carbSideId) === 'rich') hasRich = true
     usedCuisines.add(recipe.cuisine)
     const family = cuisineFlavourFamily(recipe.cuisine)
     if (family) usedFlavourFamilies.add(family)
@@ -131,18 +131,45 @@ export function pickRandomRecipe(
   return { ok: true, recipeId: recipe.id, poolSize: pool.length }
 }
 
+interface RandomisedWeek {
+  slots: MealSlot[]
+  errors: { slotId: string; cookId: CookId; reason: string }[]
+}
+
+const RANDOMISE_ATTEMPTS = 20
+
+/** Fill every unlocked meal, trying again if a pick leaves a later meal stuck. */
 export function randomiseUnlockedSlots(
   recipes: EffectiveRecipe[],
   slots: MealSlot[],
   blockedRecipeIds: Set<string>,
   oncePerWeekProteins: Protein[],
   random: () => number = Math.random,
-): { slots: MealSlot[]; errors: { slotId: string; cookId: CookId; reason: string }[] } {
+): RandomisedWeek {
+  const attempt = () =>
+    fillUnlockedSlots(recipes, slots, blockedRecipeIds, oncePerWeekProteins, random)
+  let best = attempt()
+  for (let i = 1; i < RANDOMISE_ATTEMPTS && best.errors.length > 0; i++) {
+    const next = attempt()
+    if (next.errors.length < best.errors.length) best = next
+  }
+  return best
+}
+
+function fillUnlockedSlots(
+  recipes: EffectiveRecipe[],
+  slots: MealSlot[],
+  blockedRecipeIds: Set<string>,
+  oncePerWeekProteins: Protein[],
+  random: () => number,
+): RandomisedWeek {
+  // Empty the meals being replaced first, so they do not limit the new picks
   const next = slots.map((s) => ({
     ...s,
+    recipeId: s.locked ? s.recipeId : null,
     coverDays: [...s.coverDays],
   }))
-  const errors: { slotId: string; cookId: CookId; reason: string }[] = []
+  const errors: RandomisedWeek['errors'] = []
 
   for (let i = 0; i < next.length; i++) {
     const slot = next[i]!
@@ -331,5 +358,3 @@ export function manualPickStatus(
 
   return { ok: true }
 }
-
-export { isRedMeat, RED_MEAT_PROTEINS }

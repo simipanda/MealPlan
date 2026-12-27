@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { portionMacros } from './macros'
+import { plateIndulgence, portionMacros } from './macros'
 import type { Recipe } from '../types'
 
 const base = {
@@ -73,5 +73,26 @@ describe('portionMacros', () => {
       carbsPerPortionG: 40,
       fatPerPortionG: 15,
     })
+  })
+})
+
+describe('light / medium / rich', () => {
+  const recipe = {
+    caloriesPerPortion: 400,
+    indulgence: 'medium' as const,
+    carbSideOptions: [
+      { id: 'rice', label: 'Rice', ingredients: [], caloriesPerPortion: 200 },
+      { id: 'chips', label: 'Chips', ingredients: [], caloriesPerPortion: 400 },
+    ],
+  }
+
+  it('follows the side on the plate', () => {
+    expect(plateIndulgence(recipe, 'rice')).toBe('medium')
+    expect(plateIndulgence(recipe, 'chips')).toBe('rich')
+  })
+
+  it('leaves a label the cook set by hand alone', () => {
+    const edited = { ...recipe, indulgence: 'light' as const, indulgenceEdited: true }
+    expect(plateIndulgence(edited, 'chips')).toBe('light')
   })
 })

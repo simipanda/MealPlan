@@ -7,16 +7,19 @@ import {
   useState,
   type ReactNode,
 } from 'react'
-import { DEFAULT_HOUSEHOLD } from '../data/defaultHousehold'
+import { DEFAULT_HOUSEHOLD, DEFAULT_PREFS } from '../data/defaultHousehold'
 import {
   cookNightFromCover,
+  firstFreeDay,
   MIN_PORTIONS,
   syncSlotFromPortions,
 } from '../lib/coverage'
 import { isSauceRecipe, mergeAllRecipes, loadRecipes } from '../lib/recipes'
+import type { ShopLine } from '../lib/shop'
+import { defaultCarbSideId } from '../lib/carbSides'
 import { manualPickStatus, randomiseUnlockedSlots } from '../lib/randomise'
 import {
-  clearShopState,
+  EMPTY_SHOP,
   loadHistory,
   loadHousehold,
   loadPrefs,
@@ -31,10 +34,13 @@ import {
   saveWeekPlan,
 } from '../lib/storage'
 import {
+  addToHistory,
   createEmptyWeekPlan,
+  isPastWeek,
+  moveWeekStart,
   newMealSlotId,
+  planAfter,
   recentRecipeIds,
-  weekIdFor,
 } from '../lib/week'
 import type {
   CookId,
@@ -51,27 +57,23 @@ import type {
   UnitSystem,
   WeekPlan,
 } from '../types'
-import { DEFAULT_PREFS } from '../data/defaultHousehold'
 
 interface AppContextValue {
   ready: boolean
   error: string | null
   recipes: EffectiveRecipe[]
-  rawRecipes: Recipe[]
   household: Household
   setHousehold: (h: Household) => void
   weekPlan: WeekPlan
-  setWeekPlan: (p: WeekPlan) => void
   prefs: Prefs
   setUnitSystem: (u: UnitSystem) => void
   shop: ShopState
-  toggleChecked: (key: string) => void
+  setTicked: (line: ShopLine, ticked: boolean) => void
   addExtra: (label: string) => void
   removeExtra: (id: string) => void
   addSauceToShop: (recipeId: string, portions?: number) => void
   removeSauceFromShop: (recipeId: string) => void
   clearShop: () => void
-  tagOverrides: Record<string, RecipeTagOverlay>
   updateTags: (recipeId: string, overlay: RecipeTagOverlay) => void
   history: PlanHistoryEntry[]
   randomise: () => {
@@ -87,25 +89,12 @@ interface AppContextValue {
   ) => void
   addMealThisWeek: (cookId?: CookId) => void
   removeMealThisWeek: (slotId: string) => void
-  ensureCurrentWeek: () => void
   startNextWeek: () => void
   getRecipe: (id: string | null) => EffectiveRecipe | undefined
   cookName: (id: CookId) => string
 }
 
 const AppContext = createContext<AppContextValue | null>(null)
-
-function pushHistory(
-  history: PlanHistoryEntry[],
-  plan: WeekPlan,
-): PlanHistoryEntry[] {
-  const recipeIds = plan.slots
-    .map((s) => s.recipeId)
-    .filter((id): id is string => Boolean(id))
-  if (recipeIds.length === 0) return history
-  const without = history.filter((h) => h.weekId !== plan.weekId)
-  return [{ weekId: plan.weekId, recipeIds }, ...without].slice(0, 52)
-}
 
 export function AppProvider({ children }: { children: ReactNode }) {
   const [ready, setReady] = useState(false)
@@ -116,11 +105,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     createEmptyWeekPlan(DEFAULT_HOUSEHOLD),
   )
   const [prefs, setPrefsState] = useState<Prefs>(DEFAULT_PREFS)
-  const [shop, setShopState] = useState<ShopState>({
-    checked: {},
-    extras: [],
-    sauces: [],
-  })
+  const [shop, setShopState] = useState<ShopState>(EMPTY_SHOP)
   const [tagOverrides, setTagOverridesState] = useState<
     Record<string, RecipeTagOverlay>
   >({})
@@ -130,31 +115,29 @@ export function AppProvider({ children }: { children: ReactNode }) {
     let cancelled = false
     async function boot() {
       try {
-        const hh = loadHousehold()
-        const plan = loadWeekPlan(hh)
-        const currentId = weekIdFor(new Date(), hh.weekStartDay)
-        let hist = loadHistory()
-        let resolvedPlan = plan
-        if (plan.weekId !== currentId) {
-          if (plan.slots.some((s) => s.recipeId)) {
-            hist = pushHistory(hist, plan)
-            saveHistory(hist)
-          }
-          resolvedPlan = createEmptyWeekPlan(hh)
-          saveWeekPlan(resolvedPlan)
-        }
-
-        const base = import.meta.env.BASE_URL
-        const loaded = await loadRecipes(base)
+        const loaded = await loadRecipes(import.meta.env.BASE_URL)
         if (cancelled) return
 
+        const hh = loadHousehold()
+        const known = new Set(loaded.map((r) => r.id))
+        const plan = loadWeekPlan(hh)
         setRawRecipes(loaded)
         setHouseholdState(hh)
-        setWeekPlanState(resolvedPlan)
+        setWeekPlanState({
+          ...plan,
+          // A recipe removed from the book leaves its meal free to pick again
+          slots: plan.slots.map((s) =>
+            s.recipeId && !known.has(s.recipeId)
+              ? { ...s, recipeId: null, locked: false }
+              : s,
+          ),
+        })
         setPrefsState(loadPrefs())
         setShopState(loadShop())
         setTagOverridesState(loadTagOverrides())
-        setHistoryState(hist)
+        setHistoryState(loadHistory())
+        // Ask the phone not to clear the plan and ratings to free up space
+        void navigator.storage?.persist?.()
         setReady(true)
       } catch (e) {
         if (!cancelled) {
@@ -174,15 +157,21 @@ export function AppProvider({ children }: { children: ReactNode }) {
     [rawRecipes, tagOverrides],
   )
 
-  const setHousehold = useCallback((h: Household) => {
-    setHouseholdState(h)
-    saveHousehold(h)
-  }, [])
-
   const setWeekPlan = useCallback((p: WeekPlan) => {
     setWeekPlanState(p)
     saveWeekPlan(p)
   }, [])
+
+  const setHousehold = useCallback(
+    (h: Household) => {
+      if (h.weekStartDay !== household.weekStartDay) {
+        setWeekPlan(moveWeekStart(weekPlan, household.weekStartDay, h.weekStartDay))
+      }
+      setHouseholdState(h)
+      saveHousehold(h)
+    },
+    [household.weekStartDay, weekPlan, setWeekPlan],
+  )
 
   const setUnitSystem = useCallback((unitSystem: UnitSystem) => {
     setPrefsState((prev) => {
@@ -192,12 +181,11 @@ export function AppProvider({ children }: { children: ReactNode }) {
     })
   }, [])
 
-
-  const toggleChecked = useCallback((key: string) => {
+  const setTicked = useCallback((line: ShopLine, ticked: boolean) => {
     setShopState((prev) => {
       const next = {
         ...prev,
-        checked: { ...prev.checked, [key]: !prev.checked[key] },
+        checked: { ...prev.checked, [line.key]: ticked && (line.qty ?? 0) },
       }
       saveShop(next)
       return next
@@ -207,11 +195,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const addExtra = useCallback((label: string) => {
     const trimmed = label.trim()
     if (!trimmed) return
+    const extra: ShopExtra = { id: crypto.randomUUID(), label: trimmed }
     setShopState((prev) => {
-      const extra: ShopExtra = {
-        id: crypto.randomUUID(),
-        label: trimmed,
-      }
       const next = { ...prev, extras: [...prev.extras, extra] }
       saveShop(next)
       return next
@@ -235,7 +220,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       if (!recipe || !isSauceRecipe(recipe)) return
       const qty = portions ?? recipe.basePortions
       setShopState((prev) => {
-        const without = (prev.sauces ?? []).filter((s) => s.recipeId !== recipeId)
+        const without = prev.sauces.filter((s) => s.recipeId !== recipeId)
         const next = {
           ...prev,
           sauces: [...without, { recipeId, portions: qty }],
@@ -251,7 +236,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     setShopState((prev) => {
       const next = {
         ...prev,
-        sauces: (prev.sauces ?? []).filter((s) => s.recipeId !== recipeId),
+        sauces: prev.sauces.filter((s) => s.recipeId !== recipeId),
       }
       saveShop(next)
       return next
@@ -259,8 +244,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
   }, [])
 
   const clearShop = useCallback(() => {
-    const empty = clearShopState()
-    setShopState(empty)
+    setShopState(EMPTY_SHOP)
+    saveShop(EMPTY_SHOP)
   }, [])
 
   const updateTags = useCallback((recipeId: string, overlay: RecipeTagOverlay) => {
@@ -304,6 +289,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
           cookNightFromCover(slot.coverDays, household.weekStartDay),
           portions,
           household.peoplePerMeal,
+          household.weekStartDay,
           takenByOthers,
         ),
       )
@@ -341,7 +327,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       setSlot(slotId, {
         recipeId,
         locked: lock,
-        carbSideId: recipe.carbSideOptions?.[0]?.id ?? null,
+        carbSideId: defaultCarbSideId(recipe),
       })
     },
     [
@@ -357,25 +343,21 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
   const addMealThisWeek = useCallback(
     (cookId: CookId = 'cook1') => {
+      const id = newMealSlotId()
       setWeekPlanState((prev) => {
+        const day = firstFreeDay(
+          prev.slots.flatMap((s) => s.coverDays),
+          household.weekStartDay,
+        )
+        if (day === null) return prev
         const slot: MealSlot = {
-          id: newMealSlotId(),
+          id,
           cookId,
           recipeId: null,
           locked: false,
           portions: Math.max(MIN_PORTIONS, household.peoplePerMeal),
-          coverDays: [],
+          coverDays: [day],
         }
-        // default cover: first free evening in the week
-        const taken = new Set(prev.slots.flatMap((s) => s.coverDays))
-        for (let i = 0; i < 7; i++) {
-          const day = ((household.weekStartDay + i) % 7) as DayIndex
-          if (!taken.has(day)) {
-            slot.coverDays = [day]
-            break
-          }
-        }
-        if (slot.coverDays.length === 0) slot.coverDays = [household.weekStartDay]
         const next = { ...prev, slots: [...prev.slots, slot] }
         saveWeekPlan(next)
         return next
@@ -396,31 +378,30 @@ export function AppProvider({ children }: { children: ReactNode }) {
     })
   }, [])
 
-
-
-  const ensureCurrentWeek = useCallback(() => {
-    const currentId = weekIdFor(new Date(), household.weekStartDay)
-    if (weekPlan.weekId !== currentId) {
-      if (weekPlan.slots.some((s) => s.recipeId)) {
-        const nextHistory = pushHistory(history, weekPlan)
-        setHistoryState(nextHistory)
-        saveHistory(nextHistory)
-      }
-      const fresh = createEmptyWeekPlan(household)
-      setWeekPlan(fresh)
-    }
-  }, [household, weekPlan, history, setWeekPlan])
-
+  /** File the finished plan, then start the next one with an empty shop. */
   const startNextWeek = useCallback(() => {
-    if (weekPlan.slots.some((s) => s.recipeId)) {
-      const nextHistory = pushHistory(history, weekPlan)
-      setHistoryState(nextHistory)
-      saveHistory(nextHistory)
-    }
+    const nextHistory = addToHistory(history, weekPlan)
+    setHistoryState(nextHistory)
+    saveHistory(nextHistory)
     clearShop()
-    const fresh = createEmptyWeekPlan(household)
-    setWeekPlan(fresh)
+    setWeekPlan(planAfter(weekPlan, household))
   }, [weekPlan, history, household, clearShop, setWeekPlan])
+
+  // Phones keep the app open for days, so check the week whenever it is reopened
+  useEffect(() => {
+    if (!ready || error) return
+    const check = () => {
+      if (
+        document.visibilityState === 'visible' &&
+        isPastWeek(weekPlan, household.weekStartDay)
+      ) {
+        startNextWeek()
+      }
+    }
+    check()
+    document.addEventListener('visibilitychange', check)
+    return () => document.removeEventListener('visibilitychange', check)
+  }, [ready, error, weekPlan, household.weekStartDay, startNextWeek])
 
   const randomise = useCallback(() => {
     const blocked = recentRecipeIds(
@@ -450,7 +431,6 @@ export function AppProvider({ children }: { children: ReactNode }) {
     setWeekPlan,
   ])
 
-
   const getRecipe = useCallback(
     (id: string | null) => (id ? recipes.find((r) => r.id === id) : undefined),
     [recipes],
@@ -465,21 +445,18 @@ export function AppProvider({ children }: { children: ReactNode }) {
     ready,
     error,
     recipes,
-    rawRecipes,
     household,
     setHousehold,
     weekPlan,
-    setWeekPlan,
     prefs,
     setUnitSystem,
     shop,
-    toggleChecked,
+    setTicked,
     addExtra,
     removeExtra,
     addSauceToShop,
     removeSauceFromShop,
     clearShop,
-    tagOverrides,
     updateTags,
     history,
     randomise,
@@ -488,7 +465,6 @@ export function AppProvider({ children }: { children: ReactNode }) {
     assignRecipe,
     addMealThisWeek,
     removeMealThisWeek,
-    ensureCurrentWeek,
     startNextWeek,
     getRecipe,
     cookName,

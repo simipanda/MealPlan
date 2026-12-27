@@ -1,5 +1,7 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { BottomNav } from './components/BottomNav'
+import { ErrorBoundary } from './components/ErrorBoundary'
+import { LoadError } from './components/LoadError'
 import { ScrollToTop } from './components/ScrollToTop'
 import { AppProvider, useApp } from './context/AppContext'
 import { CookPage } from './pages/CookPage'
@@ -21,12 +23,7 @@ function Shell() {
   }
 
   if (error) {
-    return (
-      <div className="mx-auto max-w-lg p-6">
-        <h1 className="font-display text-2xl text-clay">Couldn’t load</h1>
-        <p className="mt-2 text-sm text-ink-muted">{error}</p>
-      </div>
-    )
+    return <LoadError message={error} />
   }
 
   return (
@@ -49,9 +46,11 @@ function Shell() {
 export default function App() {
   return (
     <BrowserRouter basename={import.meta.env.BASE_URL.replace(/\/$/, '') || '/'}>
-      <AppProvider>
-        <Shell />
-      </AppProvider>
+      <ErrorBoundary>
+        <AppProvider>
+          <Shell />
+        </AppProvider>
+      </ErrorBoundary>
     </BrowserRouter>
   )
 }

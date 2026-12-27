@@ -34,16 +34,26 @@ function formatNumber(n: number): string {
   return String(roundNice(n))
 }
 
-/** Nearest kitchen fraction: 1.5 → 1½. Never rounds a real amount to nothing. */
-function formatFraction(n: number): string {
+function nearestFraction(n: number): { whole: number; value: number; glyph: string } {
   const whole = Math.floor(n)
   const rest = n - whole
   const [value, glyph] = FRACTIONS.reduce((best, option) =>
     Math.abs(option[0] - rest) < Math.abs(best[0] - rest) ? option : best,
   )
-  const total = whole + (value === 1 ? 1 : 0)
-  if (total === 0) return glyph || '¼'
-  return `${total}${glyph}`
+  return { whole: whole + (value === 1 ? 1 : 0), value: value === 1 ? 0 : value, glyph }
+}
+
+/** Nearest kitchen fraction: 1.5 → 1½. Never rounds a real amount to nothing. */
+function formatFraction(n: number): string {
+  const { whole, glyph } = nearestFraction(n)
+  if (whole === 0) return glyph || '¼'
+  return `${whole}${glyph}`
+}
+
+/** Whether the amount as shown is more than one: 1.1 onions shows as "1 onion". */
+export function isPlural(count: number): boolean {
+  const { whole, value } = nearestFraction(count)
+  return whole + value > 1
 }
 
 /** Grams and millilitres to what a kitchen scale or jug can show. */
@@ -66,7 +76,7 @@ function formatSpoons(tsp: number): string {
 }
 
 function plural(count: number, noun: string): string {
-  return count > 1.01 ? `${noun}s` : noun
+  return isPlural(count) ? `${noun}s` : noun
 }
 
 function toUsCups(ml: number): string {
@@ -170,7 +180,7 @@ function formatQty(
       }
     case 'pinch':
       return {
-        primary: `${formatFraction(qty)} ${qty > 1.01 ? 'pinches' : 'pinch'}`,
+        primary: `${formatFraction(qty)} ${isPlural(qty) ? 'pinches' : 'pinch'}`,
         secondary: null,
       }
     case 'toTaste':
