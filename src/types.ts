@@ -202,7 +202,6 @@ export interface MealSlot {
 export interface WeekPlan {
   weekId: string
   slots: MealSlot[]
-  acceptedAt: string | null
 }
 
 export interface PlanHistoryEntry {

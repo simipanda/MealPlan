@@ -9,7 +9,7 @@ import type {
 } from '../types'
 import { selectedCarbSide } from './carbSides'
 import { isSauceRecipe } from './recipes'
-import { juiceTbsp, scaleQty } from './units'
+import { amountUsed, juiceTbsp } from './units'
 
 export interface ShopLine {
   key: string
@@ -170,7 +170,7 @@ function addScaled(
   portions: number,
   sourceLabel: string,
 ) {
-  const qty = scaleQty(ing.qty, basePortions, portions)
+  const qty = amountUsed(ing, basePortions, portions)
   addIngredient(map, ing.name, qty, ing.unit, sourceLabel)
   const line = map.get(lineKey(ing.name, ing.unit))
   if (ing.juiceOnly && line && qty !== null) {

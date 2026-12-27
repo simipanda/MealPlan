@@ -1,20 +1,9 @@
-import { portionMacros } from '../lib/macros'
-import type { Recipe } from '../types'
-
-type MacroRecipe = Pick<
-  Recipe,
-  | 'caloriesPerPortion'
-  | 'proteinPerPortionG'
-  | 'carbsPerPortionG'
-  | 'fatPerPortionG'
-  | 'carbSideOptions'
->
-
+import { portionMacros, type MacroSource } from '../lib/macros'
 export function MacroPanel({
   recipe,
   carbSideId,
 }: {
-  recipe: MacroRecipe
+  recipe: MacroSource
   /** When set (or recipe has sides), plate macros include that side carb. */
   carbSideId?: string | null
 }) {

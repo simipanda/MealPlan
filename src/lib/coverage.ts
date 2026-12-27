@@ -53,7 +53,7 @@ export function cookNightFromCover(
 
 /**
  * Coverage from portions: keep cook night, take that many consecutive free
- * evenings. Does not change the portion number (1 portion → 1 evening).
+ * evenings. Does not change the portion number.
  * Stops before a day owned by another meal, and at the end of the week: wrapping
  * round would make the first day of the week look like the cook night.
  */
@@ -116,14 +116,14 @@ export function overlapWarning(
   slots: MealSlot[],
   nameOf: (id: CookId) => string,
 ): string | null {
-  const seen = new Map<DayIndex, CookId>()
+  const seen = new Map<DayIndex, MealSlot>()
   for (const slot of slots) {
     for (const day of slot.coverDays) {
       const prior = seen.get(day)
-      if (prior && prior !== slot.cookId) {
-        return `${DAY_LABELS[day]} is covered by both ${nameOf(prior)} and ${nameOf(slot.cookId)}. Each evening can only belong to one meal.`
+      if (prior && prior.id !== slot.id) {
+        return `${DAY_LABELS[day]} is covered by two meals (${nameOf(prior.cookId)} and ${nameOf(slot.cookId)}). Each evening can only belong to one meal.`
       }
-      seen.set(day, slot.cookId)
+      seen.set(day, slot)
     }
   }
   return null

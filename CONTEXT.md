@@ -5,7 +5,7 @@ A mobile-first PWA for a two-cook household recipe book and weekly dinner plan.
 ## Glossary
 
 - **Household** — two cooks, week-start day, no-repeat window, and schedule defaults.
-- **Cook** — a named person with a default cook day, coverage days, and portion count.
+- **Cook** — a named person. Default evenings and portions belong to the weekly pattern of meals in Settings.
 - **Recipe** — a published dish in `recipes.json`, optionally with local tag overlays. Includes cuisine, total cook minutes (prep+cook), ingredients, method, **per-portion macros** (kcal + protein/carbs/fat grams; one plate, not the whole pot), an optional source link, optional protein swaps, optional **carb side choices** (`carbSideOptions`) when the original dish has no baked-in carb, and an optional admin thumbnail under `public/images/recipes/`. How this house cooks the dish is written into ingredients and method (no separate notes field). Dinners give **at least 35g protein per portion**, counted on edible meat (not bone). Macros are calculated from ingredients.
 - **Trial recipe** — a suggested dish (with or without an original link) that the household has not cooked and approved yet. Shows a "Trial" label until they report back; it can still be planned.
 - **Carb side** — recommended sides (rice, couscous, garlic bread, …) on meat/sauce-led dinners. The cook picks one on the plan (`MealSlot.carbSideId`); that side’s ingredients join the shop, and its per-portion macros are added to the dish macros for the plate kcal.
@@ -32,6 +32,7 @@ Coverage evenings cannot overlap between meals. Changing portions updates that m
 - Less salt: no-added-salt stock, unsalted butter, at most ⅛ tsp added salt per portion. Soy, fish sauce and other flavour ingredients stay as the recipe has them.
 - A dish counts as its main meat for once-per-week rules; a second meat is only flagged ("+ Pork").
 - The week changes over by itself on the week-start day: the old plan joins the history and the shop list clears. "Finish this week" on Shop does it early, and that plan then lasts through the week it was made for.
+- Changing the week-start day moves the plan and the weekly pattern forward with it, so nothing is cut short.
 - A shop tick remembers the amount bagged, so it comes off if the plan later needs more.
 - A meal's evenings never run past the end of the week.
 - Minimum is 2 portions. Method amounts are linked to ingredients, so ingredients, method, side carb and shop always agree.

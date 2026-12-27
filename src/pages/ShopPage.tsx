@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { formatAmountLine, formatShopAmount } from '../lib/units'
 import { isSauceRecipe } from '../lib/recipes'
 import { buildShopLines, isTicked } from '../lib/shop'
+import { startsInFuture } from '../lib/week'
 import { useApp } from '../context/AppContext'
 
 export function ShopPage() {
@@ -24,6 +25,7 @@ export function ShopPage() {
   const [saucePick, setSaucePick] = useState('')
 
   const { sauces } = shop
+  const planningAhead = startsInFuture(weekPlan)
   const sauceRecipes = useMemo(
     () => recipes.filter(isSauceRecipe).sort((a, b) => a.title.localeCompare(b.title)),
     [recipes],
@@ -64,7 +66,7 @@ export function ShopPage() {
     <div className="space-y-4 pb-8">
       <header>
         <p className="text-xs font-bold uppercase tracking-[0.16em] text-clay">
-          Sunday shop
+          {planningAhead ? 'Next week' : 'This week'}
         </p>
         <h1 className="font-display text-3xl text-ink">Shopping list</h1>
         <p className="mt-1 text-sm text-ink-muted">
@@ -236,6 +238,7 @@ export function ShopPage() {
         </button>
         <button
           type="button"
+          disabled={planningAhead}
           onClick={() => {
             if (
               window.confirm(
@@ -245,9 +248,11 @@ export function ShopPage() {
               startNextWeek()
             }
           }}
-          className="rounded-xl bg-cream-dark py-3 text-sm font-semibold text-ink"
+          className="rounded-xl bg-cream-dark py-3 text-sm font-semibold text-ink disabled:opacity-60"
         >
-          Finish this week and plan the next
+          {planningAhead
+            ? 'Already planning next week'
+            : 'Finish this week and plan the next'}
         </button>
       </div>
     </div>

@@ -59,10 +59,12 @@ function sameProteins(a: Protein[], b: Protein[]): boolean {
  * The old starter limited beef, lamb and pork only. Move that exact set to the
  * new default once; after that the household's own choice always stands.
  */
-function migrateOncePerWeek(stored: Protein[], fallback: Protein[]): Protein[] {
-  if (localStorage.getItem(KEYS.oncePerWeekMigrated)) return stored
+function migrateOncePerWeek(household: Household): void {
+  if (localStorage.getItem(KEYS.oncePerWeekMigrated)) return
+  if (sameProteins(household.oncePerWeekProteins, LEGACY_ONCE_PER_WEEK)) {
+    household.oncePerWeekProteins = [...DEFAULT_HOUSEHOLD.oncePerWeekProteins]
+  }
   writeJson(KEYS.oncePerWeekMigrated, true)
-  return sameProteins(stored, LEGACY_ONCE_PER_WEEK) ? [...fallback] : stored
 }
 
 /** Migrate older household shapes (cook-level schedule → mealTemplates). */
@@ -100,22 +102,22 @@ function normalizeHousehold(raw: Partial<Household>): Household {
     }))
   }
 
-  const oncePerWeekProteins = Array.isArray(raw.oncePerWeekProteins)
-    ? migrateOncePerWeek(raw.oncePerWeekProteins, base.oncePerWeekProteins)
-    : base.oncePerWeekProteins
-
   return {
     cooks,
     weekStartDay: raw.weekStartDay ?? base.weekStartDay,
     noRepeatWeeks: raw.noRepeatWeeks ?? base.noRepeatWeeks,
     peoplePerMeal: raw.peoplePerMeal ?? base.peoplePerMeal,
-    oncePerWeekProteins,
-    mealTemplates,
+    oncePerWeekProteins: raw.oncePerWeekProteins ?? base.oncePerWeekProteins,
+    mealTemplates: mealTemplates.map((t) => ({
+      ...t,
+      portions: Math.max(MIN_PORTIONS, t.portions || 0),
+    })),
   }
 }
 
 export function loadHousehold(): Household {
   const household = normalizeHousehold(readJson<Partial<Household>>(KEYS.household, {}))
+  migrateOncePerWeek(household)
   saveHousehold(household)
   return household
 }
@@ -137,7 +139,7 @@ function normalizeWeekPlan(raw: Partial<WeekPlan>, household: Household): WeekPl
     coverDays: [...(s.coverDays ?? [0])],
     ...(s.carbSideId !== undefined && { carbSideId: s.carbSideId }),
   }))
-  return { weekId: raw.weekId, slots, acceptedAt: raw.acceptedAt ?? null }
+  return { weekId: raw.weekId, slots }
 }
 
 export function loadWeekPlan(household: Household): WeekPlan {

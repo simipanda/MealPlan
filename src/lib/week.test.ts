@@ -35,21 +35,29 @@ describe('starting next week', () => {
     expect(recent.has('lasagne')).toBe(true)
   })
 
-  it('stays on this week when nothing was planned', () => {
+  it('moves on even when nothing was planned', () => {
     const empty = createEmptyWeekPlan(DEFAULT_HOUSEHOLD, '2026-12-27')
-    expect(planAfter(empty, DEFAULT_HOUSEHOLD, wednesday).weekId).toBe('2026-12-27')
+    expect(planAfter(empty, DEFAULT_HOUSEHOLD, wednesday).weekId).toBe('2027-01-03')
+  })
+
+  it('catches up to today after weeks away', () => {
+    expect(planAfter(planned('2026-11-01'), DEFAULT_HOUSEHOLD, wednesday).weekId).toBe('2026-12-27')
   })
 })
 
 describe('changing the day the week starts', () => {
-  it('keeps the current plan', () => {
-    const moved = moveWeekStart(planned('2026-12-27'), 0, 1, wednesday)
-    expect(moved.weekId).toBe('2026-12-28')
-    expect(isPastWeek(moved, 1, wednesday)).toBe(false)
+  it.each([
+    ['2026-12-27', 1, '2026-12-28'],
+    ['2026-12-27', 4, '2026-12-31'],
+    ['2027-01-03', 1, '2027-01-04'],
+  ] as const)('never ends the week of %s early', (weekId, to, moved) => {
+    expect(moveWeekStart(planned(weekId), 0, to).weekId).toBe(moved)
   })
 
-  it('keeps a plan made for next week in next week', () => {
-    expect(moveWeekStart(planned('2027-01-03'), 0, 1, wednesday).weekId).toBe('2027-01-04')
+  it('moves the evenings along, so no meal wraps round the week', () => {
+    const [first, second] = moveWeekStart(planned('2026-12-27'), 0, 1).slots
+    expect(first!.coverDays).toEqual([1, 2, 3])
+    expect(second!.coverDays).toEqual([4, 5])
   })
 })
 

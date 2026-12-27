@@ -3,7 +3,14 @@ import { DAY_FULL, DAY_LABELS } from '../data/defaultHousehold'
 import { ALL_PROTEINS, PROTEIN_LABELS } from '../data/proteinIcons'
 import { useApp } from '../context/AppContext'
 import { Stepper } from '../components/Stepper'
-import { firstFreeDay, MIN_PORTIONS, overlapWarning } from '../lib/coverage'
+import {
+  cookNightFromCover,
+  firstFreeDay,
+  MIN_PORTIONS,
+  overlapWarning,
+  syncSlotFromCoverDays,
+  syncSlotFromPortions,
+} from '../lib/coverage'
 import { newMealSlotId } from '../lib/week'
 import type {
   Cook,
@@ -48,20 +55,6 @@ export function SettingsPage() {
     if (!template) return
     const has = template.coverDays.includes(day)
 
-    if (!has) {
-      const owner = household.mealTemplates.find(
-        (t) => t.id !== templateId && t.coverDays.includes(day),
-      )
-      if (owner) {
-        const cook =
-          household.cooks.find((c) => c.id === owner.cookId)?.name ?? 'another meal'
-        setCoverWarning(
-          `${DAY_LABELS[day]} is already in another meal’s default coverage (${cook}). Each evening can only belong to one meal.`,
-        )
-        return
-      }
-    }
-
     let coverDays: DayIndex[]
     if (has) {
       coverDays = template.coverDays.filter((d) => d !== day)
@@ -74,7 +67,27 @@ export function SettingsPage() {
     }
 
     setCoverWarning(null)
-    updateTemplate(templateId, { coverDays })
+    updateTemplate(
+      templateId,
+      syncSlotFromCoverDays(coverDays, household.peoplePerMeal),
+    )
+  }
+
+  /** Portions and evenings follow each other, as on the plan. */
+  function setTemplatePortions(template: MealTemplate, portions: number) {
+    const taken = household.mealTemplates
+      .filter((t) => t.id !== template.id)
+      .flatMap((t) => t.coverDays)
+    updateTemplate(
+      template.id,
+      syncSlotFromPortions(
+        cookNightFromCover(template.coverDays, household.weekStartDay),
+        portions,
+        household.peoplePerMeal,
+        household.weekStartDay,
+        new Set(taken),
+      ),
+    )
   }
 
   function addMealTemplate() {
@@ -178,8 +191,8 @@ export function SettingsPage() {
       <section className="rounded-2xl border border-line bg-card p-4">
         <h2 className="mb-1 font-display text-lg">Once per week</h2>
         <p className="mb-3 text-xs text-ink-muted">
-          Each ticked category may appear at most once per week. Poultry
-          (chicken, turkey) can repeat. The Plan shows a soft warning if you
+          Each ticked category may appear at most once per week. The rest can
+          repeat. The Plan shows a soft warning if you
           end up with more than one red meat.
         </p>
         <div className="flex flex-wrap gap-2">
@@ -226,6 +239,9 @@ export function SettingsPage() {
               </option>
             ))}
           </select>
+          <span className="mt-1 block text-xs text-ink-muted">
+            Each meal’s evenings move along with it.
+          </span>
         </label>
         <div className="mb-3 flex items-center justify-between gap-3 text-sm">
           <span className="font-semibold text-ink-muted">
@@ -351,9 +367,7 @@ export function SettingsPage() {
                   label="portions"
                   value={template.portions}
                   min={MIN_PORTIONS}
-                  onChange={(portions) =>
-                    updateTemplate(template.id, { portions })
-                  }
+                  onChange={(n) => setTemplatePortions(template, n)}
                 />
               </div>
 
@@ -415,8 +429,8 @@ export function SettingsPage() {
           standalone MealPlan icon.
         </p>
         <p className="mt-2">
-          Plan, shop ticks, and tag edits stay on this device (localStorage).
-          Sync between phones can come later.
+          Your plan, shopping ticks, ratings and tags are saved on this phone
+          only. Another phone keeps its own.
         </p>
       </section>
     </div>

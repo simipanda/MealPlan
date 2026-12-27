@@ -21,19 +21,19 @@ const ramenBase: Recipe = {
   kidFriendly: false,
   method: [],
   ingredients: [
-    { name: 'Ground pork', qty: 150, unit: 'g' },
+    { name: 'Pork mince', qty: 150, unit: 'g' },
     { name: 'Ramen noodles', qty: 113, unit: 'g' },
   ],
 }
 
 describe('rewriteMeatName', () => {
-  it('swaps ground pork to chicken', () => {
-    expect(rewriteMeatName('Ground pork', 'chicken')).toBe('Ground chicken')
+  it('swaps pork mince to chicken', () => {
+    expect(rewriteMeatName('Pork mince', 'chicken')).toBe('Chicken mince')
   })
 
-  it('swaps lean ground beef or turkey to turkey', () => {
-    expect(rewriteMeatName('Lean ground beef or turkey', 'turkey')).toBe(
-      'Lean ground turkey',
+  it('swaps lean beef mince to turkey', () => {
+    expect(rewriteMeatName('Lean beef mince', 'turkey')).toBe(
+      'Lean turkey mince',
     )
   })
 
@@ -59,7 +59,7 @@ describe('rewriteMeatName', () => {
 describe('ingredientsForProtein', () => {
   it('keeps grams and renames meat when swapping', () => {
     const next = ingredientsForProtein(ramenBase.ingredients, ramenBase, 'white')
-    expect(next[0]).toEqual({ name: 'Ground chicken', qty: 150, unit: 'g' })
+    expect(next[0]).toEqual({ name: 'Chicken mince', qty: 150, unit: 'g' })
     expect(next[1].name).toBe('Ramen noodles')
   })
 })

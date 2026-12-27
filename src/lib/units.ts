@@ -116,6 +116,16 @@ export function scaleQty(
   return (qty * targetPortions) / basePortions
 }
 
+/** Amount one meal really uses: whole items (eggs, bay leaves) cannot be split. */
+export function amountUsed(
+  ingredient: Pick<Ingredient, 'qty' | 'whole'>,
+  basePortions: number,
+  targetPortions: number,
+): number | null {
+  const qty = scaleQty(ingredient.qty, basePortions, targetPortions)
+  return qty !== null && ingredient.whole ? Math.max(1, Math.round(qty)) : qty
+}
+
 /** Tablespoons of bottled juice that replace this much fresh fruit. */
 export function juiceTbsp(fruit: string, qty: number): number {
   return qty * (JUICE_TBSP[fruit.toLowerCase()] ?? 0)
@@ -146,7 +156,7 @@ function whiteSauceJars(qty: number): string {
 }
 
 function formatQty(
-  ingredient: Pick<Ingredient, 'name' | 'whole'>,
+  name: string,
   qty: number,
   unit: IngredientUnit,
   unitSystem: UnitSystem,
@@ -165,12 +175,10 @@ function formatQty(
     case 'tbsp':
       return { primary: formatSpoons(qty * 3), secondary: null }
     case 'tin':
-      return tinAmount(ingredient.name, qty)
+      return tinAmount(name, qty)
     case 'each':
       return {
-        primary: ingredient.whole
-          ? String(Math.max(1, Math.round(qty)))
-          : formatFraction(qty),
+        primary: formatFraction(qty),
         secondary: null,
       }
     case 'clove':
@@ -194,14 +202,14 @@ export function formatIngredientAmount(
   targetPortions: number,
   unitSystem: UnitSystem,
 ): FormattedAmount {
-  const scaled = scaleQty(ingredient.qty, basePortions, targetPortions)
+  const scaled = amountUsed(ingredient, basePortions, targetPortions)
   if (scaled === null) {
     return {
       primary: ingredient.unit === 'pinch' ? 'pinch' : 'to taste',
       secondary: null,
     }
   }
-  const formatted = formatQty(ingredient, scaled, ingredient.unit, unitSystem)
+  const formatted = formatQty(ingredient.name, scaled, ingredient.unit, unitSystem)
   const alternative =
     ingredient.name === WHITE_SAUCE
       ? whiteSauceJars(scaled)
@@ -219,7 +227,7 @@ export function formatShopAmount(
     return formatIngredientAmount(line, 1, 1, unitSystem)
   }
   const buy = isWholeNumber(qty) ? Math.round(qty) : Math.ceil(qty)
-  const { primary } = formatQty({ name }, buy, unit, unitSystem)
+  const { primary } = formatQty(name, buy, unit, unitSystem)
   const notes: string[] = []
   if (!isWholeNumber(qty)) notes.push(`uses ${formatFraction(qty)}`)
   if (line.juiceTbsp) {

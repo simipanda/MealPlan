@@ -70,7 +70,7 @@ export function createEmptyWeekPlan(
     coverDays: [...t.coverDays],
   }))
 
-  return { weekId, slots, acceptedAt: null }
+  return { weekId, slots }
 }
 
 export function newMealSlotId(): string {
@@ -87,10 +87,6 @@ function weekAfter(weekId: string): string {
   return formatDate(date)
 }
 
-export function hasMeals(plan: WeekPlan): boolean {
-  return plan.slots.some((s) => s.recipeId)
-}
-
 /** A plan for a week that has finished. One made early for next week is not. */
 export function isPastWeek(
   plan: WeekPlan,
@@ -105,35 +101,53 @@ export function startsInFuture(plan: WeekPlan, now = new Date()): boolean {
   return plan.weekId > formatDate(now)
 }
 
-/** Fresh plan for the week after this one, or this week if nothing was planned. */
+/** Fresh plan for the week after this one, or for today's if that is later. */
 export function planAfter(
   plan: WeekPlan,
   household: Household,
   now = new Date(),
 ): WeekPlan {
   const current = weekIdFor(now, household.weekStartDay)
-  const wanted = hasMeals(plan) ? weekAfter(plan.weekId) : plan.weekId
-  return createEmptyWeekPlan(household, wanted > current ? wanted : current)
+  const next = weekAfter(plan.weekId)
+  return createEmptyWeekPlan(household, next > current ? next : current)
 }
 
-/** Keep the plan when the household changes which day its week starts. */
+/** Same place in the week when the week starts on another day. */
+export function moveDays(
+  days: DayIndex[],
+  from: DayIndex,
+  to: DayIndex,
+): DayIndex[] {
+  return days.map((day) => ((day - from + to + 7) % 7) as DayIndex)
+}
+
+/**
+ * Keep the plan when the household changes which day its week starts. Always
+ * moves forward to the new day, so the plan never ends before its dinners do.
+ */
 export function moveWeekStart(
   plan: WeekPlan,
   from: DayIndex,
   to: DayIndex,
-  now = new Date(),
 ): WeekPlan {
-  const current = weekIdFor(now, to)
-  const isNextWeek = plan.weekId > weekIdFor(now, from)
-  return { ...plan, weekId: isNextWeek ? weekAfter(current) : current }
+  const start = weekDate(plan.weekId)
+  start.setDate(start.getDate() + weekRank(to, from))
+  return {
+    ...plan,
+    weekId: formatDate(start),
+    slots: plan.slots.map((s) => ({
+      ...s,
+      coverDays: moveDays(s.coverDays, from, to),
+    })),
+  }
 }
 
 export function addToHistory(
   history: PlanHistoryEntry[],
   plan: WeekPlan,
 ): PlanHistoryEntry[] {
-  if (!hasMeals(plan)) return history
   const recipeIds = plan.slots.flatMap((s) => s.recipeId ?? [])
+  if (recipeIds.length === 0) return history
   const others = history.filter((h) => h.weekId !== plan.weekId)
   return [{ weekId: plan.weekId, recipeIds }, ...others].slice(0, HISTORY_WEEKS)
 }

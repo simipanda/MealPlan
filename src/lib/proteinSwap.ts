@@ -84,11 +84,6 @@ export function rewriteMeatName(name: string, targetNoun: string): string {
 
   let next = name
   next = next.replace(
-    /\b(lean\s+)?(ground)\s+(beef|pork|turkey|chicken|lamb)(\s+or\s+(beef|pork|turkey|chicken|lamb))?\b/gi,
-    (_m, lean: string | undefined, ground: string) =>
-      `${lean ?? ''}${ground} ${targetNoun}`,
-  )
-  next = next.replace(
     /\b(beef|pork|turkey|chicken|lamb)\s+(mince|(?:stir-fry )?strips)\b/gi,
     (_m, _meat: string, cut: string) => `${targetNoun} ${cut}`,
   )

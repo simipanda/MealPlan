@@ -9,7 +9,7 @@ export type PortionMacros = {
   fatPerPortionG: number | null
 }
 
-type MacroSource = Pick<
+export type MacroSource = Pick<
   Recipe,
   | 'caloriesPerPortion'
   | 'proteinPerPortionG'
@@ -17,6 +17,13 @@ type MacroSource = Pick<
   | 'fatPerPortionG'
   | 'carbSideOptions'
 >
+
+const NO_MACROS: PortionMacros = {
+  caloriesPerPortion: null,
+  proteinPerPortionG: null,
+  carbsPerPortionG: null,
+  fatPerPortionG: null,
+}
 
 function num(n: number | null | undefined): number | null {
   return n == null || Number.isNaN(n) ? null : n
@@ -31,14 +38,7 @@ function addNullable(
 }
 
 function sideMacros(side: CarbSideOption | null): PortionMacros {
-  if (!side) {
-    return {
-      caloriesPerPortion: null,
-      proteinPerPortionG: null,
-      carbsPerPortionG: null,
-      fatPerPortionG: null,
-    }
-  }
+  if (!side) return NO_MACROS
   return {
     caloriesPerPortion: num(side.caloriesPerPortion),
     proteinPerPortionG: num(side.proteinPerPortionG),
@@ -56,14 +56,7 @@ export function portionMacros(
   recipe: MacroSource | null | undefined,
   carbSideId?: string | null,
 ): PortionMacros {
-  if (!recipe) {
-    return {
-      caloriesPerPortion: null,
-      proteinPerPortionG: null,
-      carbsPerPortionG: null,
-      fatPerPortionG: null,
-    }
-  }
+  if (!recipe) return NO_MACROS
 
   const base: PortionMacros = {
     caloriesPerPortion: num(recipe.caloriesPerPortion),

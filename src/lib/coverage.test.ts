@@ -67,3 +67,8 @@ describe('coverage conflicts', () => {
     ).toMatch(/Wed/)
   })
 })
+
+it('warns when one cook has two meals on the same evening', () => {
+  const meal = { cookId: 'cook1' as const, recipeId: null, locked: false, portions: 2, coverDays: [2 as const] }
+  expect(overlapWarning([{ ...meal, id: 'a' }, { ...meal, id: 'b' }], () => 'Sim')).toMatch(/Tue/)
+})

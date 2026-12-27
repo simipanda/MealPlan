@@ -37,6 +37,7 @@ import {
   addToHistory,
   createEmptyWeekPlan,
   isPastWeek,
+  moveDays,
   moveWeekStart,
   newMealSlotId,
   planAfter,
@@ -75,7 +76,7 @@ interface AppContextValue {
   removeSauceFromShop: (recipeId: string) => void
   clearShop: () => void
   updateTags: (recipeId: string, overlay: RecipeTagOverlay) => void
-  history: PlanHistoryEntry[]
+  blockedRecipeIds: Set<string>
   randomise: () => {
     errors: { slotId: string; cookId: CookId; reason: string }[]
   }
@@ -85,9 +86,9 @@ interface AppContextValue {
   assignRecipe: (
     slotId: string,
     recipeId: string,
-    options?: { lock?: boolean; overrideCookTag?: boolean },
+    options?: { overrideCookTag?: boolean },
   ) => void
-  addMealThisWeek: (cookId?: CookId) => void
+  addMealThisWeek: () => void
   removeMealThisWeek: (slotId: string) => void
   startNextWeek: () => void
   getRecipe: (id: string | null) => EffectiveRecipe | undefined
@@ -165,7 +166,15 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const setHousehold = useCallback(
     (h: Household) => {
       if (h.weekStartDay !== household.weekStartDay) {
-        setWeekPlan(moveWeekStart(weekPlan, household.weekStartDay, h.weekStartDay))
+        const [from, to] = [household.weekStartDay, h.weekStartDay]
+        setWeekPlan(moveWeekStart(weekPlan, from, to))
+        h = {
+          ...h,
+          mealTemplates: h.mealTemplates.map((t) => ({
+            ...t,
+            coverDays: moveDays(t.coverDays, from, to),
+          })),
+        }
       }
       setHouseholdState(h)
       saveHousehold(h)
@@ -297,28 +306,28 @@ export function AppProvider({ children }: { children: ReactNode }) {
     [setSlot, weekPlan.slots, household.weekStartDay, household.peoplePerMeal],
   )
 
+  /** Cooked too recently to plan again. */
+  const blockedRecipeIds = useMemo(
+    () => recentRecipeIds(history, weekPlan.weekId, household.noRepeatWeeks),
+    [history, weekPlan.weekId, household.noRepeatWeeks],
+  )
+
   const assignRecipe = useCallback(
     (
       slotId: string,
       recipeId: string,
-      options: { lock?: boolean; overrideCookTag?: boolean } = {},
+      options: { overrideCookTag?: boolean } = {},
     ) => {
-      const lock = options.lock ?? true
       const slotIndex = weekPlan.slots.findIndex((s) => s.id === slotId)
       const recipe = recipes.find((r) => r.id === recipeId)
       if (slotIndex < 0 || !recipe) return
-      const blocked = recentRecipeIds(
-        history,
-        weekPlan.weekId,
-        household.noRepeatWeeks,
-      )
       const status = manualPickStatus(
         recipe,
         {
           recipes,
           slots: weekPlan.slots,
           slotIndex,
-          blockedRecipeIds: blocked,
+          blockedRecipeIds,
           oncePerWeekProteins: household.oncePerWeekProteins,
         },
         { overrideCookTag: options.overrideCookTag },
@@ -326,23 +335,24 @@ export function AppProvider({ children }: { children: ReactNode }) {
       if (!status.ok) return
       setSlot(slotId, {
         recipeId,
-        locked: lock,
-        carbSideId: defaultCarbSideId(recipe),
+        locked: true,
+        // Picking the same dish again keeps its side
+        ...(weekPlan.slots[slotIndex]!.recipeId !== recipeId && {
+          carbSideId: defaultCarbSideId(recipe),
+        }),
       })
     },
     [
       setSlot,
       weekPlan.slots,
-      weekPlan.weekId,
       recipes,
-      history,
-      household.noRepeatWeeks,
+      blockedRecipeIds,
       household.oncePerWeekProteins,
     ],
   )
 
   const addMealThisWeek = useCallback(
-    (cookId: CookId = 'cook1') => {
+    () => {
       const id = newMealSlotId()
       setWeekPlanState((prev) => {
         const day = firstFreeDay(
@@ -352,7 +362,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
         if (day === null) return prev
         const slot: MealSlot = {
           id,
-          cookId,
+          cookId: 'cook1',
           recipeId: null,
           locked: false,
           portions: Math.max(MIN_PORTIONS, household.peoplePerMeal),
@@ -404,28 +414,21 @@ export function AppProvider({ children }: { children: ReactNode }) {
   }, [ready, error, weekPlan, household.weekStartDay, startNextWeek])
 
   const randomise = useCallback(() => {
-    const blocked = recentRecipeIds(
-      history,
-      weekPlan.weekId,
-      household.noRepeatWeeks,
-    )
     const { slots, errors } = randomiseUnlockedSlots(
       recipes,
       weekPlan.slots,
-      blocked,
+      blockedRecipeIds,
       household.oncePerWeekProteins,
     )
     const next: WeekPlan = {
       ...weekPlan,
       slots,
-      acceptedAt: new Date().toISOString(),
     }
     setWeekPlan(next)
     return { errors }
   }, [
-    history,
     weekPlan,
-    household.noRepeatWeeks,
+    blockedRecipeIds,
     household.oncePerWeekProteins,
     recipes,
     setWeekPlan,
@@ -458,7 +461,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     removeSauceFromShop,
     clearShop,
     updateTags,
-    history,
+    blockedRecipeIds,
     randomise,
     setSlot,
     setSlotPortions,

@@ -1,5 +1,5 @@
 import type { Ingredient, IngredientUnit, UnitSystem } from '../types'
-import { formatIngredientAmount, isPlural, juiceTbsp, scaleQty } from './units'
+import { amountUsed, formatIngredientAmount, isPlural, juiceTbsp } from './units'
 
 /**
  * Method steps carry amounts as references so they follow the portion count:
@@ -56,8 +56,7 @@ export function scaleMethodStep(
     (_match, reference: string | undefined, pluralEnding: string) => {
       if (reference === undefined) return isPlural(lastCount) ? pluralEnding : ''
       const ingredient = resolveReference(reference, ingredients)
-      const scaled = scaleQty(ingredient.qty, basePortions, targetPortions) ?? 0
-      lastCount = ingredient.whole ? Math.round(scaled) : scaled
+      lastCount = amountUsed(ingredient, basePortions, targetPortions) ?? 0
       return formatIngredientAmount(
         ingredient,
         basePortions,

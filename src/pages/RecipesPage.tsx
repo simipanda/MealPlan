@@ -18,7 +18,6 @@ import {
 import { plateIndulgence, portionMacros } from '../lib/macros'
 import { manualPickStatus, type PickBlockKind } from '../lib/randomise'
 import { isMealRecipe, recipeCatalog } from '../lib/recipes'
-import { recentRecipeIds } from '../lib/week'
 import type {
   CookTag,
   CookTimeBand,
@@ -101,7 +100,7 @@ export function RecipesPage() {
     assignRecipe,
     cookName,
     weekPlan,
-    history,
+    blockedRecipeIds,
   } = useApp()
   const [q, setQ] = useState('')
   const [catalog, setCatalog] = useState<RecipeCatalog>('meal')
@@ -122,12 +121,6 @@ export function RecipesPage() {
   const assignSlot = slotIndex >= 0 ? weekPlan.slots[slotIndex] : null
   // Assigning a meal slot → meals only
   const activeCatalog: RecipeCatalog = assignSlot ? 'meal' : catalog
-
-  const blockedHistory = useMemo(
-    () =>
-      recentRecipeIds(history, weekPlan.weekId, household.noRepeatWeeks),
-    [history, weekPlan.weekId, household.noRepeatWeeks],
-  )
 
   const catalogCounts = useMemo(() => {
     const counts: Record<RecipeCatalog, number> = { meal: 0, sauce: 0 }
@@ -186,7 +179,7 @@ export function RecipesPage() {
         recipes,
         slots: weekPlan.slots,
         slotIndex,
-        blockedRecipeIds: blockedHistory,
+        blockedRecipeIds,
         oncePerWeekProteins: household.oncePerWeekProteins,
       }),
     }))
@@ -196,7 +189,7 @@ export function RecipesPage() {
     filtered,
     recipes,
     weekPlan.slots,
-    blockedHistory,
+    blockedRecipeIds,
     household.oncePerWeekProteins,
   ])
 
@@ -210,7 +203,7 @@ export function RecipesPage() {
     if (!assignSlotId) return
     const recipe = recipes.find((r) => r.id === recipeId)
     if (!recipe || !isMealRecipe(recipe)) return
-    assignRecipe(assignSlotId, recipeId, { lock: true, overrideCookTag })
+    assignRecipe(assignSlotId, recipeId, { overrideCookTag })
     navigate('/')
   }
 
@@ -418,11 +411,7 @@ export function RecipesPage() {
           const blocked = status !== null && status.ok === false
           const current = status !== null && status.ok && status.current
           const canOverride =
-            blocked &&
-            status &&
-            !status.ok &&
-            status.allowCookOverride === true &&
-            status.kind === 'wrong_cook'
+            status !== null && !status.ok && status.allowCookOverride === true
           const blockStyle =
             blocked && status && !status.ok
               ? BLOCK_STYLES[status.kind]
@@ -468,10 +457,7 @@ export function RecipesPage() {
                 {canOverride && (
                   <button
                     type="button"
-                    onClick={(e) => {
-                      e.stopPropagation()
-                      onAssign(recipe.id, true)
-                    }}
+                    onClick={() => onAssign(recipe.id, true)}
                     className="absolute right-3 top-3 z-10 rounded-full border border-forest/30 bg-card px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-forest shadow-sm"
                     title="Assign this week only — does not change the recipe tag"
                   >

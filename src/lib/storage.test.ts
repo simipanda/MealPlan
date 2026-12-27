@@ -40,6 +40,18 @@ describe('what survives closing the app', () => {
     }
   })
 
+  it('keeps the first once-per-week choice made on a new phone', () => {
+    const household = loadHousehold()
+    saveHousehold({ ...household, oncePerWeekProteins: ['red', 'lamb', 'pork'] })
+    expect(loadHousehold().oncePerWeekProteins).toEqual(['red', 'lamb', 'pork'])
+  })
+
+  it('raises an old 1-portion default to the 2 portion minimum', () => {
+    const [first] = DEFAULT_HOUSEHOLD.mealTemplates
+    saveHousehold({ ...DEFAULT_HOUSEHOLD, mealTemplates: [{ ...first!, portions: 1 }] })
+    expect(loadHousehold().mealTemplates[0]!.portions).toBe(2)
+  })
+
   it('starts clean instead of crashing on damaged data', () => {
     for (const key of ['planHistory', 'tagOverrides', 'shop', 'weekPlan', 'household']) {
       for (const damaged of ['null', '"text"', '{"slots":5}', '{oops']) {

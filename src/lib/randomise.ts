@@ -30,8 +30,8 @@ export interface RandomiseInput {
 }
 
 export type RandomiseResult =
-  | { ok: true; recipeId: string; poolSize: number }
-  | { ok: false; reason: 'empty_pool'; poolSize: 0 }
+  | { ok: true; recipeId: string }
+  | { ok: false }
 
 function cookMatches(tag: CookTag, cookId: CookId): boolean {
   return tag === 'either' || tag === cookId
@@ -84,38 +84,9 @@ function cuisineBlocked(
   return null
 }
 
+/** Recipes the rules allow for this meal. */
 export function candidatePool(input: RandomiseInput): EffectiveRecipe[] {
-  const slot = input.slots[input.slotIndex]
-  if (!slot) return []
-
-  const {
-    usedLimited,
-    hasRich,
-    usedCuisines,
-    usedFlavourFamilies,
-    usedIds,
-    limited,
-  } = lockedConstraints(
-    input.slots,
-    input.recipes,
-    input.slotIndex,
-    input.oncePerWeekProteins,
-  )
-
-  return input.recipes.filter((recipe) => {
-    if (!isMealRecipe(recipe)) return false
-    if (!cookMatches(recipe.cookTag, slot.cookId)) return false
-    if (input.blockedRecipeIds.has(recipe.id)) return false
-    if (usedIds.has(recipe.id)) return false
-    if (limited.has(recipe.protein) && usedLimited.has(recipe.protein)) {
-      return false
-    }
-    if (hasRich && recipe.indulgence === 'rich') return false
-    if (cuisineBlocked(recipe.cuisine, usedCuisines, usedFlavourFamilies)) {
-      return false
-    }
-    return true
-  })
+  return input.recipes.filter((recipe) => manualPickStatus(recipe, input).ok)
 }
 
 export function pickRandomRecipe(
@@ -124,11 +95,11 @@ export function pickRandomRecipe(
 ): RandomiseResult {
   const pool = candidatePool(input)
   if (pool.length === 0) {
-    return { ok: false, reason: 'empty_pool', poolSize: 0 }
+    return { ok: false }
   }
   const index = Math.floor(random() * pool.length)
   const recipe = pool[Math.min(index, pool.length - 1)]!
-  return { ok: true, recipeId: recipe.id, poolSize: pool.length }
+  return { ok: true, recipeId: recipe.id }
 }
 
 interface RandomisedWeek {

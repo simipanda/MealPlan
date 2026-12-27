@@ -7,17 +7,15 @@ interface Props {
   protein: Protein
   image?: string
   className?: string
-  size?: 'sm' | 'md' | 'lg'
+  size?: 'sm' | 'lg'
 }
 
 const SIZE_CLASS = {
   sm: 'h-14 w-14',
-  md: 'h-20 w-20',
   lg: 'aspect-[4/3] w-full',
 } as const
 
 function resolveImageUrl(image: string): string | null {
-  if (image.startsWith('data:image/')) return image
   if (/^https?:\/\//i.test(image)) return null
   const base = import.meta.env.BASE_URL.replace(/\/?$/, '/')
   const path = image.replace(/^\//, '').replace(/\.\./g, '')

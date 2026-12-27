@@ -276,3 +276,17 @@ describe('ticks', () => {
     expect(isTicked(line, { 'onion::each': false })).toBe(false)
   })
 })
+
+it('buys the whole eggs each meal uses, not the rounded total', () => {
+  const eggs = (id: string, qty: number): EffectiveRecipe => ({
+    ...recipes[0]!, id, basePortions: 4,
+    ingredients: [{ name: 'Eggs', qty, unit: 'each', whole: true }],
+  })
+  const slot = (recipeId: string, portions: number): MealSlot => ({
+    id: recipeId, cookId: 'cook1', recipeId, locked: false, portions, coverDays: [0],
+  })
+  const [line] = buildShopLines(
+    [slot('soup', 3), slot('meatballs', 2)], [eggs('soup', 2), eggs('meatballs', 1)], {},
+  )
+  expect(line!.qty).toBe(3)
+})
