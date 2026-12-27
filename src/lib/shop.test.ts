@@ -73,6 +73,19 @@ describe('buildShopLines', () => {
     expect(chicken?.qty).toBe(800)
   })
 
+  it('puts teaspoons and tablespoons of the same thing on one line', () => {
+    const spoons = recipes.map((r, i) => ({
+      ...r,
+      ingredients: [
+        { name: 'Soy sauce', qty: 1, unit: i === 0 ? ('tsp' as const) : ('tbsp' as const) },
+      ],
+    }))
+    const lines = buildShopLines(slots, spoons, { cook1: 'Sim', cook2: 'Adam' })
+    expect(lines).toHaveLength(1)
+    // 2 tsp + 2 tbsp
+    expect(lines[0]).toMatchObject({ qty: 8, unit: 'tsp' })
+  })
+
   it('appends extras at the end', () => {
     const lines = buildShopLines(
       slots,
@@ -214,5 +227,36 @@ describe('buildShopLines', () => {
     const onion = lines.find((l) => l.name.toLowerCase() === 'onion')
     // meals: 4 + sauce: 0.5
     expect(onion?.qty).toBe(4.5)
+  })
+})
+
+describe('one shop line per item', () => {
+  function shop(...ingredients: EffectiveRecipe['ingredients']) {
+    const recipe = { ...recipes[0]!, ingredients }
+    return buildShopLines([{ ...slots[0]!, portions: 2 }], [recipe], {})
+  }
+
+  it.each([
+    [{ name: 'Olive oil', qty: 2, unit: 'tbsp' }, { name: 'Olive oil', qty: 100, unit: 'ml' }],
+    [{ name: 'Olive oil', qty: 100, unit: 'ml' }, { name: 'Olive oil', qty: 2, unit: 'tbsp' }],
+  ] as const)('adds spoons to a weighed or poured amount', (a, b) => {
+    const lines = shop(a, b)
+    expect(lines).toHaveLength(1)
+    expect(lines[0]).toMatchObject({ qty: 130, unit: 'ml' })
+  })
+
+  it('keeps spoons as spoons when nothing is weighed', () => {
+    expect(shop({ name: 'Honey', qty: 2, unit: 'tsp' })[0]).toMatchObject({
+      qty: 2,
+      unit: 'tsp',
+    })
+  })
+
+  it('keeps bottled juice apart from fresh fruit', () => {
+    const lines = shop(
+      { name: 'Lemon', qty: 1, unit: 'each' },
+      { name: 'Lemon juice', qty: 3, unit: 'tbsp' },
+    )
+    expect(lines.map((l) => l.name)).toEqual(['Lemon', 'Lemon juice'])
   })
 })

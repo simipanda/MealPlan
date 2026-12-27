@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import type { Recipe } from '../types'
 import {
   ingredientsForProtein,
+  otherMeats,
   proteinChoices,
   rewriteMeatName,
 } from './proteinSwap'
@@ -36,6 +37,18 @@ describe('rewriteMeatName', () => {
     )
   })
 
+  it('swaps stir-fry strips', () => {
+    expect(rewriteMeatName('Beef stir-fry strips', 'chicken')).toBe(
+      'Chicken stir-fry strips',
+    )
+  })
+
+  it('uses the fat level lamb mince is sold at', () => {
+    expect(rewriteMeatName('Lean beef mince (5% fat)', 'lamb')).toBe(
+      'Lean lamb mince (10% fat)',
+    )
+  })
+
   it('leaves bacon alone', () => {
     expect(rewriteMeatName('Thick center cut bacon', 'turkey')).toBe(
       'Thick center cut bacon',
@@ -54,5 +67,24 @@ describe('ingredientsForProtein', () => {
 describe('proteinChoices', () => {
   it('includes default and options', () => {
     expect(proteinChoices(ramenBase)).toEqual(['pork', 'white'])
+    // Same order after a swap, so the buttons stay put
+    expect(proteinChoices({ ...ramenBase, protein: 'white' })).toEqual([
+      'pork',
+      'white',
+    ])
+  })
+})
+
+describe('otherMeats', () => {
+  const g = (name: string) => ({ name, qty: 100, unit: 'g' as const })
+
+  it('flags pork in a chicken dish', () => {
+    const ingredients = [g('Chicken breast'), g('Prosciutto')]
+    expect(otherMeats({ protein: 'white', ingredients })).toEqual(['pork'])
+  })
+
+  it('ignores the main meat and stock', () => {
+    const ingredients = [g('Lean pork mince (5% fat)'), g('Beef stock (no added salt)')]
+    expect(otherMeats({ protein: 'pork', ingredients })).toEqual([])
   })
 })

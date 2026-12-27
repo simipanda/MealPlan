@@ -2,9 +2,11 @@ import { useMemo, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { CookTimeBadge } from '../components/CookTimeBadge'
 import { IndulgenceBadge } from '../components/IndulgenceBadge'
+import { OtherMeatsBadge } from '../components/OtherMeatsBadge'
 import { ProteinBadge } from '../components/ProteinBadge'
 import { RecipeThumb } from '../components/RecipeThumb'
 import { StarRating } from '../components/StarRating'
+import { TrialBadge } from '../components/TrialBadge'
 import { useApp } from '../context/AppContext'
 import { ALL_CUISINES, CUISINE_LABELS } from '../data/cuisines'
 import { ALL_PROTEINS, PROTEIN_LABELS } from '../data/proteinIcons'
@@ -223,14 +225,20 @@ export function RecipesPage() {
     return (
       <div className="mt-1.5 space-y-1">
         <div className="flex flex-wrap items-center gap-1.5">
+          <TrialBadge trial={recipe.trial} />
           <ProteinBadge protein={recipe.protein} />
+          <OtherMeatsBadge recipe={recipe} />
           {recipe.rating != null && (
             <StarRating value={recipe.rating} editable={false} size="sm" />
           )}
           <span className="rounded-full bg-cream-dark px-2 py-0.5 text-[11px] font-semibold text-ink-muted">
             {CUISINE_LABELS[recipe.cuisine]}
           </span>
-          <CookTimeBadge totalMinutes={recipe.totalMinutes} showBand />
+          <CookTimeBadge
+            totalMinutes={recipe.totalMinutes}
+            ahead={recipe.ahead}
+            showBand
+          />
           <IndulgenceBadge indulgence={plateIndulgence} />
         </div>
         <p className="text-xs text-ink-muted">

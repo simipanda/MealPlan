@@ -6,8 +6,11 @@ import { portionMacros } from '../lib/macros'
 import { CarbSidePicker } from './CarbSidePicker'
 import { CookTimeBadge } from './CookTimeBadge'
 import { IndulgenceBadge } from './IndulgenceBadge'
+import { OtherMeatsBadge } from './OtherMeatsBadge'
+import { PortionStepper } from './PortionStepper'
 import { ProteinBadge } from './ProteinBadge'
 import { RecipeThumb } from './RecipeThumb'
+import { TrialBadge } from './TrialBadge'
 import type { CookId, DayIndex, EffectiveRecipe, MealSlot } from '../types'
 
 interface Props {
@@ -119,7 +122,8 @@ export function MealCard({
       {recipe ? (
         <div className="mb-3">
           <Link
-            to={`/cook/${slot.id}`}
+            to={`/recipes/${recipe.id}`}
+            state={{ from: '/', fromLabel: 'Plan' }}
             className="font-display text-2xl leading-tight text-forest hover:text-forest-deep"
           >
             {recipe.title}
@@ -128,11 +132,16 @@ export function MealCard({
             <p className="mt-1 text-sm text-ink-muted">Covers {covers}</p>
           )}
           <div className="mt-2 flex flex-wrap items-center gap-2 text-xs">
+            <TrialBadge trial={recipe.trial} />
             <ProteinBadge protein={recipe.protein} size="md" />
+            <OtherMeatsBadge recipe={recipe} />
             <span className="rounded-full bg-cream-dark px-2 py-0.5 text-[11px] font-semibold">
               {CUISINE_LABELS[recipe.cuisine]}
             </span>
-            <CookTimeBadge totalMinutes={recipe.totalMinutes} />
+            <CookTimeBadge
+              totalMinutes={recipe.totalMinutes}
+              ahead={recipe.ahead}
+            />
             {plateIndulgence && (
               <IndulgenceBadge indulgence={plateIndulgence} />
             )}
@@ -168,27 +177,7 @@ export function MealCard({
             Sets cook + reheat nights on the strip
           </span>
         </label>
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            className="h-8 w-8 rounded-full bg-cream-dark text-lg font-bold"
-            onClick={() => onPortionsChange(Math.max(1, slot.portions - 1))}
-            aria-label="Fewer portions"
-          >
-            −
-          </button>
-          <span className="w-8 text-center text-lg font-bold tabular-nums">
-            {slot.portions}
-          </span>
-          <button
-            type="button"
-            className="h-8 w-8 rounded-full bg-cream-dark text-lg font-bold"
-            onClick={() => onPortionsChange(slot.portions + 1)}
-            aria-label="More portions"
-          >
-            +
-          </button>
-        </div>
+        <PortionStepper portions={slot.portions} onChange={onPortionsChange} />
       </div>
 
       <div>

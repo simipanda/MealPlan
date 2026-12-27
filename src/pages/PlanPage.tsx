@@ -6,7 +6,6 @@ import { DAY_LABELS } from '../data/defaultHousehold'
 import {
   cookNightFromCover,
   syncSlotFromCoverDays,
-  syncSlotFromPortions,
 } from '../lib/coverage'
 import { redMeatConflictWarning } from '../lib/randomise'
 import { orderedSlots } from '../lib/week'
@@ -18,6 +17,7 @@ export function PlanPage() {
     weekPlan,
     recipes,
     setSlot,
+    setSlotPortions,
     addMealThisWeek,
     removeMealThisWeek,
     randomise,
@@ -64,32 +64,6 @@ export function PlanPage() {
       for (const d of other.coverDays) blocked[d] = name
     }
     return blocked
-  }
-
-  function blockedDaySet(slotId: string): Set<DayIndex> {
-    const blocked = new Set<DayIndex>()
-    for (const other of weekPlan.slots) {
-      if (other.id === slotId) continue
-      for (const d of other.coverDays) blocked.add(d)
-    }
-    return blocked
-  }
-
-  /** Portions drive how many evenings the week strip covers. */
-  function changePortions(slotId: string, portions: number) {
-    const slot = weekPlan.slots.find((s) => s.id === slotId)
-    if (!slot) return
-    const cookDay = cookNightFromCover(
-      slot.coverDays,
-      household.weekStartDay,
-    )
-    const synced = syncSlotFromPortions(
-      cookDay,
-      portions,
-      household.peoplePerMeal,
-      blockedDaySet(slotId),
-    )
-    setSlot(slotId, synced)
   }
 
   /** Coverage toggles also keep portions in step (evenings × people). */
@@ -172,7 +146,7 @@ export function PlanPage() {
             spinning={spinning && !slot.locked}
             cookOptions={cookOptions}
             onToggleLock={() => setSlot(slot.id, { locked: !slot.locked })}
-            onPortionsChange={(n) => changePortions(slot.id, n)}
+            onPortionsChange={(n) => setSlotPortions(slot.id, n)}
             onToggleCoverDay={(day) => toggleCoverDay(slot.id, day)}
             onCookChange={(cookId) => setSlot(slot.id, { cookId })}
             onCarbSideChange={(carbSideId) => setSlot(slot.id, { carbSideId })}

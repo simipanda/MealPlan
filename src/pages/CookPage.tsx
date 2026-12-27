@@ -1,7 +1,10 @@
 import { Link, useParams } from 'react-router-dom'
-import { IngredientLine } from '../components/IngredientLine'
+import { IngredientList } from '../components/IngredientList'
 import { SourceRecipeLink } from '../components/SourceRecipeLink'
+import { TrialBadge } from '../components/TrialBadge'
 import { useApp } from '../context/AppContext'
+import { selectedCarbSide } from '../lib/carbSides'
+import { scaleMethodStep } from '../lib/method'
 
 export function CookPage() {
   const { slotId } = useParams()
@@ -33,6 +36,7 @@ export function CookPage() {
         <div className="mt-1 flex flex-wrap items-start justify-between gap-2">
           <h1 className="font-display text-3xl text-ink">{recipe.title}</h1>
           <SourceRecipeLink url={recipe.sourceUrl} />
+          <TrialBadge trial={recipe.trial} />
         </div>
       </header>
 
@@ -75,18 +79,13 @@ export function CookPage() {
             cook, and use this week’s portion count as your scale.
           </p>
         ) : (
-          <ul>
-            {recipe.ingredients.map((ing) => (
-              <IngredientLine
-                key={`${ing.name}-${ing.unit}`}
-                ingredient={ing}
-                basePortions={recipe.basePortions}
-                targetPortions={slot.portions}
-                unitSystem={prefs.unitSystem}
-                large
-              />
-            ))}
-          </ul>
+          <IngredientList
+            recipe={recipe}
+            side={selectedCarbSide(recipe, slot.carbSideId)}
+            targetPortions={slot.portions}
+            unitSystem={prefs.unitSystem}
+            large
+          />
         )}
       </section>
 
@@ -98,7 +97,15 @@ export function CookPage() {
               <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-forest text-sm font-bold text-cream">
                 {i + 1}
               </span>
-              <p className="pt-1 text-base leading-relaxed">{step}</p>
+              <p className="pt-1 text-base leading-relaxed">
+                {scaleMethodStep(
+                  step,
+                  recipe.ingredients,
+                  recipe.basePortions,
+                  slot.portions,
+                  prefs.unitSystem,
+                )}
+              </p>
             </li>
           ))}
         </ol>

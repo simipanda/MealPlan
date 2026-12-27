@@ -7,6 +7,22 @@ export interface FormattedAmount {
 
 const US_CUP_ML = 240
 const OZ_G = 28.3495
+/** Standard UK tin. */
+const TIN_SIZE = 400
+const DRAINED_TIN_G = 240
+
+/** Juice in one fruit. */
+const JUICE_TBSP: Record<string, number> = { lemon: 3, lime: 2 }
+
+const FRACTIONS: [number, string][] = [
+  [0, ''],
+  [1 / 4, '¼'],
+  [1 / 3, '⅓'],
+  [1 / 2, '½'],
+  [2 / 3, '⅔'],
+  [3 / 4, '¾'],
+  [1, ''],
+]
 
 function roundNice(n: number): number {
   if (n >= 100) return Math.round(n)
@@ -15,58 +31,68 @@ function roundNice(n: number): number {
 }
 
 function formatNumber(n: number): string {
-  const r = roundNice(n)
-  if (Number.isInteger(r)) return String(r)
-  return String(r)
+  return String(roundNice(n))
+}
+
+/** Nearest kitchen fraction: 1.5 → 1½. Never rounds a real amount to nothing. */
+function formatFraction(n: number): string {
+  const whole = Math.floor(n)
+  const rest = n - whole
+  const [value, glyph] = FRACTIONS.reduce((best, option) =>
+    Math.abs(option[0] - rest) < Math.abs(best[0] - rest) ? option : best,
+  )
+  const total = whole + (value === 1 ? 1 : 0)
+  if (total === 0) return glyph || '¼'
+  return `${total}${glyph}`
+}
+
+/** Grams and millilitres to what a kitchen scale or jug can show. */
+function formatMeasure(n: number): string {
+  if (n >= 50) return String(Math.round(n / 5) * 5)
+  if (n >= 1) return String(Math.round(n))
+  return formatNumber(n)
+}
+
+function formatSpoons(tsp: number): string {
+  if (tsp < 0.09) return 'pinch'
+  if (tsp < 0.19) return '⅛ tsp'
+  if (tsp < 2.9) return `${formatFraction(tsp)} tsp`
+  const halves = Math.round(tsp * 2) / 2
+  const tbsp = Math.floor(halves / 3)
+  const rest = halves - tbsp * 3
+  if (rest === 0) return `${tbsp} tbsp`
+  if (rest === 1.5) return `${tbsp}½ tbsp`
+  return `${tbsp} tbsp + ${formatFraction(rest)} tsp`
+}
+
+function plural(count: number, noun: string): string {
+  return count > 1.01 ? `${noun}s` : noun
 }
 
 function toUsCups(ml: number): string {
   const cups = ml / US_CUP_ML
   if (cups >= 0.9) return `${formatNumber(cups)} cup${cups >= 1.05 ? 's' : ''}`
-  const tbsp = ml / 15
-  if (tbsp >= 0.9) return `${formatNumber(tbsp)} tbsp`
-  const tsp = ml / 5
-  return `${formatNumber(tsp)} tsp`
+  return formatSpoons(ml / 5)
 }
 
-function metricLabel(qty: number, unit: IngredientUnit): string {
-  switch (unit) {
-    case 'g':
-      return `${formatNumber(qty)}g`
-    case 'ml':
-      return `${formatNumber(qty)}ml`
-    case 'tsp':
-      return `${formatNumber(qty)} tsp`
-    case 'tbsp':
-      return `${formatNumber(qty)} tbsp`
-    case 'each':
-      return qty === 1 ? '1' : formatNumber(qty)
-    case 'tin':
-      return `${formatNumber(qty)} tin${qty === 1 ? '' : 's'}`
-    case 'clove':
-      return `${formatNumber(qty)} clove${qty === 1 ? '' : 's'}`
-    case 'pinch':
-      return 'pinch'
-    case 'toTaste':
-      return 'to taste'
-  }
+/** Beans and chickpeas are weighed drained, unless they come in a sauce. */
+function isDrained(name: string): boolean {
+  return /\b(chickpeas|beans)\b/i.test(name) && !/\bsauce\b/i.test(name)
 }
 
-function usLabel(qty: number, unit: IngredientUnit): string | null {
-  switch (unit) {
-    case 'g':
-      return `${formatNumber(qty / OZ_G)} oz`
-    case 'ml':
-      return toUsCups(qty)
-    case 'tsp':
-    case 'tbsp':
-    case 'each':
-    case 'tin':
-    case 'clove':
-    case 'pinch':
-    case 'toTaste':
-      return null
+function tinAmount(name: string, qty: number): FormattedAmount {
+  const drained = isDrained(name)
+  const unit = /\bmilk\b/i.test(name) ? 'ml' : 'g'
+  const tins = `${formatFraction(qty)} ${plural(qty, 'tin')}`
+  const measure = `${formatMeasure(qty * (drained ? DRAINED_TIN_G : TIN_SIZE))}${unit}`
+  if (isWholeNumber(qty)) {
+    return { primary: tins, secondary: drained ? `${measure} drained` : measure }
   }
+  return { primary: measure, secondary: drained ? `${tins}, drained` : tins }
+}
+
+function isWholeNumber(n: number): boolean {
+  return Math.abs(n - Math.round(n)) < 0.01
 }
 
 /** Scale a canonical metric ingredient qty by portions / basePortions. */
@@ -80,6 +106,78 @@ export function scaleQty(
   return (qty * targetPortions) / basePortions
 }
 
+/** Tablespoons of bottled juice that replace this much fresh fruit. */
+export function juiceTbsp(fruit: string, qty: number): number {
+  return qty * (JUICE_TBSP[fruit.toLowerCase()] ?? 0)
+}
+
+/** The other way to buy it: bottled for fresh fruit, fresh for bottled juice. */
+function juiceAlternative(ingredient: Ingredient, qty: number): string | null {
+  if (ingredient.juiceOnly) {
+    return `or ${formatSpoons(juiceTbsp(ingredient.name, qty) * 3)} juice`
+  }
+  const fruit = /^(lemon|lime) juice$/i.exec(ingredient.name)?.[1]?.toLowerCase()
+  if (!fruit || (ingredient.unit !== 'tbsp' && ingredient.unit !== 'tsp')) return null
+  const tbsp = ingredient.unit === 'tbsp' ? qty : qty / 3
+  const count = tbsp / JUICE_TBSP[fruit]!
+  return `or ${formatFraction(count)} ${plural(count, fruit)}`
+}
+
+const WHITE_SAUCE = 'White lasagne sauce (jar)'
+const JAR_G = 440
+const LARGE_JAR_G = 655
+
+/** Jars of white sauce to buy: the normal size, or one large if that covers it. */
+function whiteSauceJars(qty: number): string {
+  const jars = Math.ceil(qty / JAR_G - 0.01)
+  const normal = `${jars} × ${JAR_G}g ${plural(jars, 'jar')}`
+  const largeCovers = jars > 1 && qty <= LARGE_JAR_G + 1
+  return largeCovers ? `${normal} or 1 × ${LARGE_JAR_G}g` : normal
+}
+
+function formatQty(
+  ingredient: Pick<Ingredient, 'name' | 'whole'>,
+  qty: number,
+  unit: IngredientUnit,
+  unitSystem: UnitSystem,
+): FormattedAmount {
+  switch (unit) {
+    case 'g':
+    case 'ml': {
+      const metric = `${formatMeasure(qty)}${unit}`
+      const us = unit === 'g' ? `${formatNumber(qty / OZ_G)} oz` : toUsCups(qty)
+      return unitSystem === 'metric'
+        ? { primary: metric, secondary: us }
+        : { primary: us, secondary: metric }
+    }
+    case 'tsp':
+      return { primary: formatSpoons(qty), secondary: null }
+    case 'tbsp':
+      return { primary: formatSpoons(qty * 3), secondary: null }
+    case 'tin':
+      return tinAmount(ingredient.name, qty)
+    case 'each':
+      return {
+        primary: ingredient.whole
+          ? String(Math.max(1, Math.round(qty)))
+          : formatFraction(qty),
+        secondary: null,
+      }
+    case 'clove':
+      return {
+        primary: `${formatFraction(qty)} ${plural(qty, 'clove')}`,
+        secondary: null,
+      }
+    case 'pinch':
+      return {
+        primary: `${formatFraction(qty)} ${qty > 1.01 ? 'pinches' : 'pinch'}`,
+        secondary: null,
+      }
+    case 'toTaste':
+      return { primary: 'to taste', secondary: null }
+  }
+}
+
 export function formatIngredientAmount(
   ingredient: Ingredient,
   basePortions: number,
@@ -87,22 +185,37 @@ export function formatIngredientAmount(
   unitSystem: UnitSystem,
 ): FormattedAmount {
   const scaled = scaleQty(ingredient.qty, basePortions, targetPortions)
-  if (scaled === null || ingredient.unit === 'toTaste' || ingredient.unit === 'pinch') {
-    const label = ingredient.unit === 'pinch' ? 'pinch' : 'to taste'
-    return { primary: label, secondary: null }
+  if (scaled === null) {
+    return {
+      primary: ingredient.unit === 'pinch' ? 'pinch' : 'to taste',
+      secondary: null,
+    }
   }
+  const formatted = formatQty(ingredient, scaled, ingredient.unit, unitSystem)
+  const alternative =
+    ingredient.name === WHITE_SAUCE
+      ? whiteSauceJars(scaled)
+      : juiceAlternative(ingredient, scaled)
+  return alternative ? { ...formatted, secondary: alternative } : formatted
+}
 
-  const metric = metricLabel(scaled, ingredient.unit)
-  const us = usLabel(scaled, ingredient.unit)
-
-  if (unitSystem === 'metric') {
-    return { primary: metric, secondary: us }
+/** Shop amounts: tins, cloves and loose items round up to what you can buy. */
+export function formatShopAmount(
+  line: Pick<Ingredient, 'name' | 'qty' | 'unit'> & { juiceTbsp?: number },
+  unitSystem: UnitSystem,
+): FormattedAmount {
+  const { name, qty, unit } = line
+  if (qty === null || (unit !== 'tin' && unit !== 'each' && unit !== 'clove')) {
+    return formatIngredientAmount(line, 1, 1, unitSystem)
   }
-
-  if (us) {
-    return { primary: us, secondary: metric }
+  const buy = isWholeNumber(qty) ? Math.round(qty) : Math.ceil(qty)
+  const { primary } = formatQty({ name }, buy, unit, unitSystem)
+  const notes: string[] = []
+  if (!isWholeNumber(qty)) notes.push(`uses ${formatFraction(qty)}`)
+  if (line.juiceTbsp) {
+    notes.push(`${formatSpoons(line.juiceTbsp * 3)} juice can be bottled`)
   }
-  return { primary: metric, secondary: null }
+  return { primary, secondary: notes.join(', ') || null }
 }
 
 export function formatAmountLine(formatted: FormattedAmount): string {

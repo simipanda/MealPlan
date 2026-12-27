@@ -22,12 +22,12 @@ describe('coverage helpers', () => {
     })
   })
 
-  it('maps 1 portion → cook night only (no leftover reheats)', () => {
+  it('never goes below the 2 portion minimum', () => {
     expect(syncSlotFromPortions(0, 1, 2)).toEqual({
-      portions: 1,
+      portions: 2,
       coverDays: [0],
     })
-    expect(coverDaysForPortions(0, 1, 2)).toEqual([0])
+    expect(syncSlotFromCoverDays([0], 1).portions).toBe(2)
   })
 
   it('stops coverage before a day owned by another meal', () => {

@@ -10,7 +10,7 @@ export function meatNounFor(
   if (custom) {
     // "Turkey mince" / "Pork" → turkey / pork
     return custom
-      .replace(/\b(mince|ground)\b/gi, '')
+      .replace(/\b(mince|ground|strips)\b/gi, '')
       .trim()
       .toLowerCase() || custom.toLowerCase()
   }
@@ -32,11 +32,28 @@ export function proteinChoiceLabel(
   return recipe.proteinOptionLabels?.[protein] ?? PROTEIN_LABELS[protein]
 }
 
+const MEAT_NAMES: [Protein, RegExp][] = [
+  ['pork', /\b(pork|bacon|chorizo|prosciutto|pancetta|ham)\b/i],
+  ['white', /\b(chicken|turkey)\b/i],
+  ['red', /\bbeef\b/i],
+]
+
+/** Meats in the dish besides its main one, e.g. pork in chicken with chorizo. */
+export function otherMeats(
+  recipe: Pick<Recipe, 'protein' | 'ingredients'>,
+): Protein[] {
+  const meats = recipe.ingredients.filter((i) => !/\bstock\b/i.test(i.name))
+  return MEAT_NAMES.filter(
+    ([protein, pattern]) =>
+      protein !== recipe.protein && meats.some((i) => pattern.test(i.name)),
+  ).map(([protein]) => protein)
+}
+
 /** Allowed swaps for this recipe (default protein alone if none listed). */
 export function proteinChoices(recipe: Recipe): Protein[] {
   const opts = recipe.proteinOptions
   if (!opts?.length) return [recipe.protein]
-  const set = new Set<Protein>([recipe.protein, ...opts])
+  const set = new Set<Protein>([...opts, recipe.protein])
   return [...set]
 }
 
@@ -72,8 +89,13 @@ export function rewriteMeatName(name: string, targetNoun: string): string {
       `${lean ?? ''}${ground} ${targetNoun}`,
   )
   next = next.replace(
-    /\b(beef|pork|turkey|chicken|lamb)\s+(mince)\b/gi,
-    (_m, _meat: string, mince: string) => `${targetNoun} ${mince}`,
+    /\b(beef|pork|turkey|chicken|lamb)\s+(mince|(?:stir-fry )?strips)\b/gi,
+    (_m, _meat: string, cut: string) => `${targetNoun} ${cut}`,
   )
-  return next.replace(/\s+/g, ' ').trim()
+  // Lamb mince is not sold as lean as the others
+  if (next !== name && targetNoun === 'lamb') {
+    next = next.replace('(5% fat)', '(10% fat)')
+  }
+  next = next.replace(/\s+/g, ' ').trim()
+  return next.charAt(0).toUpperCase() + next.slice(1)
 }

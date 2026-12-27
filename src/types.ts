@@ -46,6 +46,12 @@ export interface Ingredient {
   name: string
   qty: number | null
   unit: IngredientUnit
+  /** Lets method steps show this amount, e.g. `{rice}`. */
+  key?: string
+  /** Cannot be split when cooking (eggs, bay leaves). */
+  whole?: boolean
+  /** Fresh fruit used only for its juice, so bottled juice works too. */
+  juiceOnly?: boolean
 }
 
 export type CookTimeBand = 'easy' | 'medium' | 'hard'
@@ -56,6 +62,28 @@ export type CookTimeBand = 'easy' | 'medium' | 'hard'
  * `sauce` — dressings, sauces, condiments (reuse only; not planned).
  */
 export type RecipeCatalog = 'meal' | 'sauce'
+
+/** Waiting time before cooking, on top of `totalMinutes`. */
+export interface AheadTime {
+  /** What happens, e.g. "marinate". */
+  label: string
+  /** Shortest wait that still works. */
+  minutes: number
+  /** Better if there is time, e.g. "overnight". */
+  best: string
+}
+
+/** Per-portion macros with a swapped meat (written by recalc-macros.py). */
+export type SwapMacros = Required<
+  Pick<
+    Recipe,
+    | 'caloriesPerPortion'
+    | 'proteinPerPortionG'
+    | 'carbsPerPortionG'
+    | 'fatPerPortionG'
+    | 'indulgence'
+  >
+>
 
 /** Recommended side carb when the original dish is meat/sauce-led. */
 export interface CarbSideOption {
@@ -79,7 +107,7 @@ export interface Recipe {
    * Head maths: portions × this number ≈ meal total.
    */
   caloriesPerPortion?: number
-  /** Approx protein grams for one portion (dinners aim for ≥ ~35). */
+  /** Approx protein grams for one portion (dinners are at least 35). */
   proteinPerPortionG?: number
   /** Approx carbohydrate grams for one portion. */
   carbsPerPortionG?: number
@@ -87,8 +115,13 @@ export interface Recipe {
   fatPerPortionG?: number
   /** Prep + cook time in minutes (admin-set). */
   totalMinutes: number
+  /** Marinating or chilling, not counted in `totalMinutes`. */
+  ahead?: AheadTime
   /** Optional thumbnail path under public/ (admin-set). */
   image?: string
+  /** Photographer and licence for openly licensed photos. */
+  imageCredit?: { text: string; url: string }
+  /** Steps; amounts are references that scale (see `scaleMethodStep`). */
   method: string[]
   cookTag: CookTag
   protein: Protein
@@ -101,6 +134,8 @@ export interface Recipe {
   proteinOptions?: Protein[]
   /** Short labels for swap chips (e.g. white → "Turkey mince"). */
   proteinOptionLabels?: Partial<Record<Protein, string>>
+  /** Macros for each non-default swap. */
+  proteinMacros?: Partial<Record<Protein, SwapMacros>>
   /**
    * When the source dish has no built-in carb, offer these side choices.
    * Cook picks one on the plan; ingredients join the shop.
@@ -112,6 +147,8 @@ export interface Recipe {
   ingredients: Ingredient[]
   /** Page the method and amounts come from. Opens in a new tab. */
   sourceUrl?: string
+  /** Suggested recipe the household has not cooked and approved yet. */
+  trial?: boolean
 }
 
 export interface RecipeTagOverlay {

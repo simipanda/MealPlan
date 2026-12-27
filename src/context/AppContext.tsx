@@ -8,6 +8,11 @@ import {
   type ReactNode,
 } from 'react'
 import { DEFAULT_HOUSEHOLD } from '../data/defaultHousehold'
+import {
+  cookNightFromCover,
+  MIN_PORTIONS,
+  syncSlotFromPortions,
+} from '../lib/coverage'
 import { isSauceRecipe, mergeAllRecipes, loadRecipes } from '../lib/recipes'
 import { manualPickStatus, randomiseUnlockedSlots } from '../lib/randomise'
 import {
@@ -73,6 +78,8 @@ interface AppContextValue {
     errors: { slotId: string; cookId: CookId; reason: string }[]
   }
   setSlot: (slotId: string, patch: Partial<MealSlot>) => void
+  /** Portions also drive how many evenings the week strip covers. */
+  setSlotPortions: (slotId: string, portions: number) => void
   assignRecipe: (
     slotId: string,
     recipeId: string,
@@ -284,6 +291,26 @@ export function AppProvider({ children }: { children: ReactNode }) {
     })
   }, [])
 
+  const setSlotPortions = useCallback(
+    (slotId: string, portions: number) => {
+      const slot = weekPlan.slots.find((s) => s.id === slotId)
+      if (!slot) return
+      const takenByOthers = new Set(
+        weekPlan.slots.filter((s) => s.id !== slotId).flatMap((s) => s.coverDays),
+      )
+      setSlot(
+        slotId,
+        syncSlotFromPortions(
+          cookNightFromCover(slot.coverDays, household.weekStartDay),
+          portions,
+          household.peoplePerMeal,
+          takenByOthers,
+        ),
+      )
+    },
+    [setSlot, weekPlan.slots, household.weekStartDay, household.peoplePerMeal],
+  )
+
   const assignRecipe = useCallback(
     (
       slotId: string,
@@ -336,7 +363,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
           cookId,
           recipeId: null,
           locked: false,
-          portions: household.peoplePerMeal,
+          portions: Math.max(MIN_PORTIONS, household.peoplePerMeal),
           coverDays: [],
         }
         // default cover: first free evening in the week
@@ -457,6 +484,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     history,
     randomise,
     setSlot,
+    setSlotPortions,
     assignRecipe,
     addMealThisWeek,
     removeMealThisWeek,

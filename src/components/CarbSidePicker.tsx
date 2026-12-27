@@ -5,11 +5,13 @@ export function CarbSidePicker({
   value,
   onChange,
   compact = false,
+  hint = 'Adds to this week’s shop so you don’t forget.',
 }: {
   options: CarbSideOption[]
   value: string | null | undefined
   onChange: (id: string) => void
   compact?: boolean
+  hint?: string
 }) {
   if (!options.length) return null
   const selected = value && options.some((o) => o.id === value) ? value : options[0]!.id
@@ -41,7 +43,7 @@ export function CarbSidePicker({
       </select>
       {!compact && (
         <p className="text-[11px] text-ink-muted">
-          Adds to this week’s shop so you don’t forget.
+          {hint}
         </p>
       )}
     </label>

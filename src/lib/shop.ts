@@ -1,5 +1,6 @@
 import type {
   EffectiveRecipe,
+  Ingredient,
   IngredientUnit,
   MealSlot,
   ShopExtra,
@@ -7,7 +8,7 @@ import type {
 } from '../types'
 import { selectedCarbSide } from './carbSides'
 import { isSauceRecipe } from './recipes'
-import { scaleQty } from './units'
+import { juiceTbsp, scaleQty } from './units'
 
 export interface ShopLine {
   key: string
@@ -17,6 +18,8 @@ export interface ShopLine {
   fromMeals: string[]
   isExtra?: boolean
   extraId?: string
+  /** Part of this fresh fruit that could be bottled juice instead. */
+  juiceTbsp?: number
 }
 
 function normalizeName(name: string): string {
@@ -38,6 +41,29 @@ function shoppableFromLoose(
     return { name: 'Garlic', qty: 2, unit: 'clove' }
   }
   return null
+}
+
+/** Weight or volume of 1 tsp, for items some recipes spoon and others weigh. */
+const TSP_AMOUNT: Record<string, number> = {
+  'olive oil': 5,
+  honey: 7,
+  sugar: 4,
+  'brown sugar': 4,
+  cornflour: 3,
+  'plain flour': 3,
+  'dijon mustard': 5,
+}
+
+/** One line per item: spoons join the weighed line when both exist. */
+function mergeSpoonsIntoWeighed(map: Map<string, ShopLine>) {
+  for (const [name, perTsp] of Object.entries(TSP_AMOUNT)) {
+    const spoons = map.get(`${name}::tsp`)
+    const weighed = map.get(`${name}::g`) ?? map.get(`${name}::ml`)
+    if (!spoons || !weighed) continue
+    weighed.qty = (weighed.qty ?? 0) + (spoons.qty ?? 0) * perTsp
+    weighed.fromMeals = [...new Set([...weighed.fromMeals, ...spoons.fromMeals])]
+    map.delete(spoons.key)
+  }
 }
 
 function lineKey(name: string, unit: IngredientUnit): string {
@@ -65,6 +91,12 @@ function addIngredient(
   unit: IngredientUnit,
   sourceLabel: string,
 ) {
+  // Spoons share one line however each recipe measures them
+  if (unit === 'tbsp') {
+    addIngredient(map, name, qty === null ? null : qty * 3, 'tsp', sourceLabel)
+    return
+  }
+
   // "Garlic, to taste" → still garlic: shop as cloves and merge with measured garlic
   const fromLoose = shoppableFromLoose(name, unit)
   if (fromLoose) {
@@ -123,6 +155,21 @@ function addIngredient(
   }
 }
 
+function addScaled(
+  map: Map<string, ShopLine>,
+  ing: Ingredient,
+  basePortions: number,
+  portions: number,
+  sourceLabel: string,
+) {
+  const qty = scaleQty(ing.qty, basePortions, portions)
+  addIngredient(map, ing.name, qty, ing.unit, sourceLabel)
+  const line = map.get(lineKey(ing.name, ing.unit))
+  if (ing.juiceOnly && line && qty !== null) {
+    line.juiceTbsp = (line.juiceTbsp ?? 0) + juiceTbsp(ing.name, qty)
+  }
+}
+
 export function buildShopLines(
   slots: MealSlot[],
   recipes: EffectiveRecipe[],
@@ -139,16 +186,14 @@ export function buildShopLines(
     const mealLabel = mealLabels[slot.cookId] ?? slot.cookId
 
     for (const ing of recipe.ingredients) {
-      const scaled = scaleQty(ing.qty, recipe.basePortions, slot.portions)
-      addIngredient(map, ing.name, scaled, ing.unit, mealLabel)
+      addScaled(map, ing, recipe.basePortions, slot.portions, mealLabel)
     }
 
     const side = selectedCarbSide(recipe, slot.carbSideId)
     if (side) {
       const sideLabel = `${mealLabel} · ${side.label}`
       for (const ing of side.ingredients) {
-        const scaled = scaleQty(ing.qty, recipe.basePortions, slot.portions)
-        addIngredient(map, ing.name, scaled, ing.unit, sideLabel)
+        addScaled(map, ing, recipe.basePortions, slot.portions, sideLabel)
       }
     }
   }
@@ -159,10 +204,11 @@ export function buildShopLines(
     const label = recipe.title
     const portions = add.portions > 0 ? add.portions : recipe.basePortions
     for (const ing of recipe.ingredients) {
-      const scaled = scaleQty(ing.qty, recipe.basePortions, portions)
-      addIngredient(map, ing.name, scaled, ing.unit, label)
+      addScaled(map, ing, recipe.basePortions, portions, label)
     }
   }
+
+  mergeSpoonsIntoWeighed(map)
 
   const lines = [...map.values()].sort((a, b) =>
     a.name.localeCompare(b.name, undefined, { sensitivity: 'base' }),

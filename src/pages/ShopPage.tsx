@@ -1,6 +1,6 @@
 import { useMemo, useState, type FormEvent } from 'react'
 import { Link } from 'react-router-dom'
-import { formatAmountLine, formatIngredientAmount } from '../lib/units'
+import { formatAmountLine, formatShopAmount } from '../lib/units'
 import { isSauceRecipe } from '../lib/recipes'
 import { buildShopLines } from '../lib/shop'
 import { useApp } from '../context/AppContext'
@@ -91,14 +91,7 @@ export function ShopPage() {
                 : 'to taste'
               : line.qty === null
                 ? null
-                : formatAmountLine(
-                    formatIngredientAmount(
-                      { name: line.name, qty: line.qty, unit: line.unit },
-                      1,
-                      1,
-                      prefs.unitSystem,
-                    ),
-                  )
+                : formatAmountLine(formatShopAmount(line, prefs.unitSystem))
 
           return (
             <li

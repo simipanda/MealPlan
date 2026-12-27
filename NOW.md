@@ -15,10 +15,18 @@ MealPlan PWA for Sim and Adam. Features for this version are done.
 
 ## Next
 
-User feedback only.
+User feedback only. 35 recipes are on trial (`trial: true`): when the user reports back after cooking one, apply their changes and remove the flag.
 
 ## Latest
 
+- Fourteen new trial recipes, incl. chicken pad thai (UK ingredient swaps); every recipe has a photo, with a credit line for openly licensed ones
+- Shop: one line per item (spoons join weighed amounts, fresh lemon/lime shows the bottled juice amount beside it)
+- Marinating shown beside the cook time (30 min is enough; longer is optional); meat swaps update calories and protein; second meat flagged ("+ Pork")
+- Less salt: unsalted stock and butter, added salt capped; soy and fish sauce untouched
+- All 67 recipes rebuilt: UK units, checked against originals, 35g+ protein, seasoning scaled with meat (spec in `.scratch/portion-accuracy/`)
+- Amounts inside the method scale with portions; portion picker on every recipe page; minimum 2 portions
+- Shop rounds part tins and vegetables up
+- Plan: tapping the meal name opens the full recipe page, same as Details. Cook mode opens from the button at the bottom of that page
 - Selected side carb updates kcal / P/C/F on plan card + recipe detail
 - Recipe base macros exclude the side; each option carries its own macros
 
@@ -28,3 +36,6 @@ User feedback only.
 2. Change Side carb — kcal badge on the card should change
 3. Open Details — MacroPanel kcal/carbs should match the selection
 4. Shop still lists the chosen side
+5. On Plan, tap a meal name — same page as Details (photo, macros, ingredients, method); ← Plan returns
+6. Recipes → Keema → switch to lamb: calories change. Cacciatore shows Poultry "+ Pork". Fajitas show "+ 30 min marinate"
+7. Recipes → any dish → change Portions: ingredients and method amounts change together

@@ -1,6 +1,9 @@
 import type { CookId, DayIndex, MealSlot } from '../types'
 import { DAY_LABELS } from '../data/defaultHousehold'
 
+/** Fewest portions this house cooks. */
+export const MIN_PORTIONS = 2
+
 /** Evenings covered ≈ portions ÷ people eating each evening. */
 export function dayCountFromPortions(
   portions: number,
@@ -15,7 +18,7 @@ export function portionsFromDayCount(
   peoplePerMeal: number,
 ): number {
   const people = Math.max(1, peoplePerMeal)
-  return Math.max(1, Math.max(1, dayCount) * people)
+  return Math.max(MIN_PORTIONS, Math.max(1, dayCount) * people)
 }
 
 /** Snap portions to whole evenings for the household size. */
@@ -79,7 +82,7 @@ export function syncSlotFromPortions(
   peoplePerMeal: number,
   blocked: ReadonlySet<DayIndex> = new Set(),
 ): { portions: number; coverDays: DayIndex[] } {
-  const nextPortions = Math.max(1, portions)
+  const nextPortions = Math.max(MIN_PORTIONS, portions)
   return {
     portions: nextPortions,
     coverDays: coverDaysForPortions(

@@ -1,0 +1,1535 @@
+{
+ "American mustard": {
+  "protein": 4.0,
+  "carbs": 6.0,
+  "fat": 4.0,
+  "unitG": 15.0
+ },
+ "Asparagus": {
+  "protein": 2.8,
+  "carbs": 2.0,
+  "fat": 0.5
+ },
+ "Avocado": {
+  "protein": 2.0,
+  "carbs": 2.0,
+  "fat": 19.0,
+  "unitG": 150.0
+ },
+ "Baby potatoes": {
+  "protein": 1.8,
+  "carbs": 16.0,
+  "fat": 0.2
+ },
+ "Baby spinach": {
+  "protein": 2.8,
+  "carbs": 1.5,
+  "fat": 0.6
+ },
+ "Balti curry paste": {
+  "protein": 3.0,
+  "carbs": 12.0,
+  "fat": 18.0,
+  "unitG": 15.0
+ },
+ "Basmati rice (dry)": {
+  "protein": 8.0,
+  "carbs": 77.0,
+  "fat": 0.8
+ },
+ "Bay leaves": {
+  "protein": 0,
+  "carbs": 0,
+  "fat": 0,
+  "unitG": 1
+ },
+ "Beansprouts": {
+  "protein": 3.0,
+  "carbs": 4.0,
+  "fat": 0.5
+ },
+ "Beef stir-fry strips": {
+  "protein": 22.0,
+  "carbs": 0.0,
+  "fat": 4.0
+ },
+ "Beef stock (no added salt)": {
+  "protein": 0.5,
+  "carbs": 0.4,
+  "fat": 0.2
+ },
+ "Beef stock cube (no added salt)": {
+  "protein": 12.0,
+  "carbs": 25.0,
+  "fat": 18.0,
+  "unitG": 10.0
+ },
+ "Black beans": {
+  "protein": 8.0,
+  "carbs": 16.0,
+  "fat": 0.6,
+  "unitG": 240.0
+ },
+ "Black mustard seeds": {
+  "protein": 10,
+  "carbs": 40,
+  "fat": 8,
+  "unitG": 7
+ },
+ "Black pepper": {
+  "protein": 10,
+  "carbs": 40,
+  "fat": 8,
+  "unitG": 7
+ },
+ "Black treacle": {
+  "protein": 1.5,
+  "carbs": 67.0,
+  "fat": 0.0
+ },
+ "Brown sugar": {
+  "protein": 0.0,
+  "carbs": 98.0,
+  "fat": 0.0,
+  "unitG": 13.0
+ },
+ "Cajun seasoning": {
+  "protein": 10,
+  "carbs": 40,
+  "fat": 8,
+  "unitG": 7
+ },
+ "Cardamom pods": {
+  "protein": 0,
+  "carbs": 0,
+  "fat": 0,
+  "unitG": 1
+ },
+ "Carrot": {
+  "protein": 0.6,
+  "carbs": 8.0,
+  "fat": 0.3,
+  "unitG": 80.0
+ },
+ "Cayenne pepper": {
+  "protein": 10,
+  "carbs": 40,
+  "fat": 8,
+  "unitG": 7
+ },
+ "Celery sticks": {
+  "protein": 0.6,
+  "carbs": 1.2,
+  "fat": 0.2,
+  "unitG": 50.0
+ },
+ "Chapati": {
+  "protein": 8.0,
+  "carbs": 46.0,
+  "fat": 5.0,
+  "unitG": 60.0
+ },
+ "Chargrilled aubergines (jar), drained": {
+  "protein": 1.2,
+  "carbs": 5.0,
+  "fat": 10.0
+ },
+ "Cheddar": {
+  "protein": 25.0,
+  "carbs": 0.1,
+  "fat": 34.0
+ },
+ "Cherry tomatoes": {
+  "protein": 1.0,
+  "carbs": 3.6,
+  "fat": 0.3
+ },
+ "Chestnut mushrooms": {
+  "protein": 2.5,
+  "carbs": 1.0,
+  "fat": 0.4
+ },
+ "Chicken breast": {
+  "protein": 24.0,
+  "carbs": 0.0,
+  "fat": 1.5
+ },
+ "Chicken legs, bone-in": {
+  "protein": 13.0,
+  "carbs": 0.0,
+  "fat": 9.0
+ },
+ "Chicken stir-fry strips": {
+  "protein": 24.0,
+  "carbs": 0.0,
+  "fat": 1.5
+ },
+ "Chicken stock (no added salt)": {
+  "protein": 0.4,
+  "carbs": 0.4,
+  "fat": 0.2
+ },
+ "Chicken stock cube (no added salt)": {
+  "protein": 12.0,
+  "carbs": 25.0,
+  "fat": 18.0,
+  "unitG": 10.0
+ },
+ "Chicken stock powder (no added salt)": {
+  "protein": 10,
+  "carbs": 40,
+  "fat": 8,
+  "unitG": 7
+ },
+ "Chicken thighs, bone-in": {
+  "protein": 13.0,
+  "carbs": 0.0,
+  "fat": 9.0
+ },
+ "Chicken thighs, boneless": {
+  "protein": 19.0,
+  "carbs": 0.0,
+  "fat": 8.0
+ },
+ "Chickpeas": {
+  "protein": 7.5,
+  "carbs": 18.0,
+  "fat": 2.5,
+  "unitG": 240.0
+ },
+ "Chilli flakes": {
+  "protein": 10,
+  "carbs": 40,
+  "fat": 8,
+  "unitG": 7
+ },
+ "Chilli oil": {
+  "protein": 1.0,
+  "carbs": 3.0,
+  "fat": 85.0,
+  "unitG": 14.0
+ },
+ "Chinese five spice": {
+  "protein": 10,
+  "carbs": 40,
+  "fat": 8,
+  "unitG": 7
+ },
+ "Chinese leaf cabbage": {
+  "protein": 1.2,
+  "carbs": 2.0,
+  "fat": 0.2
+ },
+ "Chipotle chilli powder": {
+  "protein": 10,
+  "carbs": 40,
+  "fat": 8,
+  "unitG": 7
+ },
+ "Chipotle paste": {
+  "protein": 2.0,
+  "carbs": 18.0,
+  "fat": 3.0,
+  "unitG": 16.0
+ },
+ "Chopped tomatoes": {
+  "protein": 1.2,
+  "carbs": 4.0,
+  "fat": 0.2,
+  "unitG": 400.0
+ },
+ "Chorizo": {
+  "protein": 23.0,
+  "carbs": 2.0,
+  "fat": 30.0
+ },
+ "Cider vinegar": {
+  "protein": 0.0,
+  "carbs": 0.5,
+  "fat": 0.0,
+  "unitG": 15.0
+ },
+ "Cinnamon stick": {
+  "protein": 0,
+  "carbs": 0,
+  "fat": 0,
+  "unitG": 1
+ },
+ "Coconut milk": {
+  "protein": 1.2,
+  "carbs": 3.0,
+  "fat": 15.0,
+  "unitG": 400.0
+ },
+ "Coconut oil": {
+  "protein": 0.0,
+  "carbs": 0.0,
+  "fat": 100.0,
+  "unitG": 14.0
+ },
+ "Coleslaw": {
+  "protein": 1.0,
+  "carbs": 7.0,
+  "fat": 13.0
+ },
+ "Cooked chicken": {
+  "protein": 29.0,
+  "carbs": 0.0,
+  "fat": 4.0
+ },
+ "Corn tortillas": {
+  "protein": 6.0,
+  "carbs": 45.0,
+  "fat": 3.0,
+  "unitG": 30.0
+ },
+ "Cornflour": {
+  "protein": 0.5,
+  "carbs": 88.0,
+  "fat": 0.1,
+  "unitG": 9.0
+ },
+ "Couscous (dry)": {
+  "protein": 12.5,
+  "carbs": 72.0,
+  "fat": 1.8
+ },
+ "Crispy onions": {
+  "protein": 6.0,
+  "carbs": 40.0,
+  "fat": 45.0
+ },
+ "Crusty bread": {
+  "protein": 9.0,
+  "carbs": 50.0,
+  "fat": 2.0
+ },
+ "Cucumber": {
+  "protein": 0.7,
+  "carbs": 1.5,
+  "fat": 0.1,
+  "unitG": 350.0
+ },
+ "Cumin seeds": {
+  "protein": 10,
+  "carbs": 40,
+  "fat": 8,
+  "unitG": 7
+ },
+ "Curry leaves": {
+  "protein": 0,
+  "carbs": 0,
+  "fat": 0,
+  "unitG": 1
+ },
+ "Curry powder": {
+  "protein": 10,
+  "carbs": 40,
+  "fat": 8,
+  "unitG": 7
+ },
+ "Dark soy sauce": {
+  "protein": 7.0,
+  "carbs": 12.0,
+  "fat": 0.0,
+  "unitG": 17.0
+ },
+ "Dashi or light stock (no added salt)": {
+  "protein": 0.3,
+  "carbs": 0.3,
+  "fat": 0.0
+ },
+ "Desiccated coconut": {
+  "protein": 6.0,
+  "carbs": 7.0,
+  "fat": 62.0,
+  "unitG": 5.0
+ },
+ "Dijon mustard": {
+  "protein": 7.0,
+  "carbs": 5.0,
+  "fat": 11.0,
+  "unitG": 15.0
+ },
+ "Doubanjiang (chilli bean paste)": {
+  "protein": 6.0,
+  "carbs": 12.0,
+  "fat": 5.0,
+  "unitG": 16.0
+ },
+ "Double cream": {
+  "protein": 1.6,
+  "carbs": 1.6,
+  "fat": 50.0
+ },
+ "Dried Italian herbs": {
+  "protein": 10,
+  "carbs": 40,
+  "fat": 8,
+  "unitG": 7
+ },
+ "Dried apricots": {
+  "protein": 3.0,
+  "carbs": 45.0,
+  "fat": 0.5
+ },
+ "Dried breadcrumbs": {
+  "protein": 11.0,
+  "carbs": 75.0,
+  "fat": 2.0,
+  "unitG": 10.0
+ },
+ "Dried lasagne sheets": {
+  "protein": 12.5,
+  "carbs": 72.0,
+  "fat": 1.6,
+  "unitG": 18.0
+ },
+ "Dried marjoram": {
+  "protein": 10,
+  "carbs": 40,
+  "fat": 8,
+  "unitG": 7
+ },
+ "Dried oregano": {
+  "protein": 10,
+  "carbs": 40,
+  "fat": 8,
+  "unitG": 7
+ },
+ "Dried red chillies": {
+  "protein": 10.0,
+  "carbs": 30.0,
+  "fat": 10.0,
+  "unitG": 1.0
+ },
+ "Dried sage": {
+  "protein": 10.0,
+  "carbs": 40.0,
+  "fat": 12.0,
+  "unitG": 7.0
+ },
+ "Dried thyme": {
+  "protein": 10,
+  "carbs": 40,
+  "fat": 8,
+  "unitG": 7
+ },
+ "Dry white wine": {
+  "protein": 0.1,
+  "carbs": 1.0,
+  "fat": 0.0
+ },
+ "Egg fried rice (ready-made)": {
+  "protein": 4.5,
+  "carbs": 28.0,
+  "fat": 4.5
+ },
+ "Egg noodles (dry)": {
+  "protein": 12.0,
+  "carbs": 68.0,
+  "fat": 2.5
+ },
+ "Eggs": {
+  "protein": 12.6,
+  "carbs": 0.0,
+  "fat": 9.0,
+  "unitG": 52.0
+ },
+ "Feta": {
+  "protein": 15.6,
+  "carbs": 1.5,
+  "fat": 23.0
+ },
+ "Firm tofu": {
+  "protein": 13.0,
+  "carbs": 1.5,
+  "fat": 7.5
+ },
+ "Fish sauce": {
+  "protein": 9.0,
+  "carbs": 4.0,
+  "fat": 0.0,
+  "unitG": 17.0
+ },
+ "Flaked almonds": {
+  "protein": 21.0,
+  "carbs": 7.0,
+  "fat": 53.0
+ },
+ "Flat rice noodles (dry)": {
+  "protein": 7.0,
+  "carbs": 80.0,
+  "fat": 1.0
+ },
+ "Flatbreads": {
+  "protein": 8.5,
+  "carbs": 50.0,
+  "fat": 5.0,
+  "unitG": 80.0
+ },
+ "Fresh basil": {
+  "protein": 3.0,
+  "carbs": 2.0,
+  "fat": 0.7
+ },
+ "Fresh chives": {
+  "protein": 3.0,
+  "carbs": 2.0,
+  "fat": 0.6
+ },
+ "Fresh coriander": {
+  "protein": 2.0,
+  "carbs": 1.0,
+  "fat": 0.6
+ },
+ "Fresh ginger": {
+  "protein": 1.7,
+  "carbs": 15.0,
+  "fat": 0.7
+ },
+ "Fresh gnocchi": {
+  "protein": 4.5,
+  "carbs": 34.0,
+  "fat": 0.5
+ },
+ "Fresh lasagne sheets": {
+  "protein": 11.0,
+  "carbs": 52.0,
+  "fat": 3.0
+ },
+ "Fresh mint": {
+  "protein": 3.5,
+  "carbs": 5.0,
+  "fat": 0.8
+ },
+ "Fresh parsley": {
+  "protein": 3.0,
+  "carbs": 2.7,
+  "fat": 0.8
+ },
+ "Fresh rosemary": {
+  "protein": 0,
+  "carbs": 0,
+  "fat": 0,
+  "unitG": 1
+ },
+ "Fresh thyme": {
+  "protein": 0,
+  "carbs": 0,
+  "fat": 0,
+  "unitG": 1
+ },
+ "Frozen edamame beans": {
+  "protein": 11.0,
+  "carbs": 7.0,
+  "fat": 5.0
+ },
+ "Frozen peas": {
+  "protein": 5.5,
+  "carbs": 10.0,
+  "fat": 0.9
+ },
+ "Galangal or ginger": {
+  "protein": 1.7,
+  "carbs": 15.0,
+  "fat": 0.7
+ },
+ "Garam masala": {
+  "protein": 10,
+  "carbs": 40,
+  "fat": 8,
+  "unitG": 7
+ },
+ "Garlic": {
+  "protein": 6.0,
+  "carbs": 28.0,
+  "fat": 0.5,
+  "unitG": 4.0
+ },
+ "Garlic bread": {
+  "protein": 8.0,
+  "carbs": 43.0,
+  "fat": 16.0
+ },
+ "Garlic powder": {
+  "protein": 10,
+  "carbs": 40,
+  "fat": 8,
+  "unitG": 7
+ },
+ "Ghee": {
+  "protein": 0.0,
+  "carbs": 0.0,
+  "fat": 99.0,
+  "unitG": 13.0
+ },
+ "Giant couscous (dry)": {
+  "protein": 12.0,
+  "carbs": 72.0,
+  "fat": 1.5
+ },
+ "Glass noodles (dry)": {
+  "protein": 0.2,
+  "carbs": 85.0,
+  "fat": 0.1
+ },
+ "Gochujang": {
+  "protein": 4.5,
+  "carbs": 45.0,
+  "fat": 1.0,
+  "unitG": 18.0
+ },
+ "Greek yoghurt": {
+  "protein": 5.5,
+  "carbs": 4.0,
+  "fat": 8.0
+ },
+ "Green beans": {
+  "protein": 2.0,
+  "carbs": 4.0,
+  "fat": 0.3
+ },
+ "Green chilli": {
+  "protein": 2.0,
+  "carbs": 4.0,
+  "fat": 0.4,
+  "unitG": 12.0
+ },
+ "Green chillies (jar)": {
+  "protein": 1.0,
+  "carbs": 4.0,
+  "fat": 0.3
+ },
+ "Green pepper": {
+  "protein": 0.8,
+  "carbs": 3.0,
+  "fat": 0.3,
+  "unitG": 160.0
+ },
+ "Ground allspice": {
+  "protein": 10,
+  "carbs": 40,
+  "fat": 8,
+  "unitG": 7
+ },
+ "Ground almonds": {
+  "protein": 21.0,
+  "carbs": 7.0,
+  "fat": 53.0
+ },
+ "Ground cardamom": {
+  "protein": 10,
+  "carbs": 40,
+  "fat": 8,
+  "unitG": 7
+ },
+ "Ground cinnamon": {
+  "protein": 10,
+  "carbs": 40,
+  "fat": 8,
+  "unitG": 7
+ },
+ "Ground cloves": {
+  "protein": 10,
+  "carbs": 40,
+  "fat": 8,
+  "unitG": 7
+ },
+ "Ground coriander": {
+  "protein": 10,
+  "carbs": 40,
+  "fat": 8,
+  "unitG": 7
+ },
+ "Ground cumin": {
+  "protein": 10,
+  "carbs": 40,
+  "fat": 8,
+  "unitG": 7
+ },
+ "Ground ginger": {
+  "protein": 10,
+  "carbs": 40,
+  "fat": 8,
+  "unitG": 7
+ },
+ "Ground nutmeg": {
+  "protein": 10,
+  "carbs": 40,
+  "fat": 8,
+  "unitG": 7
+ },
+ "Ground turmeric": {
+  "protein": 10,
+  "carbs": 40,
+  "fat": 8,
+  "unitG": 7
+ },
+ "Harissa paste": {
+  "protein": 3.0,
+  "carbs": 10.0,
+  "fat": 12.0,
+  "unitG": 16.0
+ },
+ "Hoisin sauce": {
+  "protein": 2.5,
+  "carbs": 42.0,
+  "fat": 3.0,
+  "unitG": 17.0
+ },
+ "Honey": {
+  "protein": 0.3,
+  "carbs": 82.0,
+  "fat": 0.0,
+  "unitG": 21.0
+ },
+ "Hot chilli powder": {
+  "protein": 10,
+  "carbs": 40,
+  "fat": 8,
+  "unitG": 7
+ },
+ "Iceberg lettuce": {
+  "protein": 0.8,
+  "carbs": 2.0,
+  "fat": 0.2,
+  "unitG": 400.0
+ },
+ "Jalapeño": {
+  "protein": 1.0,
+  "carbs": 4.0,
+  "fat": 0.4,
+  "unitG": 15.0
+ },
+ "Japanese curry roux": {
+  "protein": 6.0,
+  "carbs": 45.0,
+  "fat": 34.0
+ },
+ "Jasmine rice (dry)": {
+  "protein": 7.3,
+  "carbs": 78.0,
+  "fat": 0.7
+ },
+ "Kecap manis (sweet soy sauce)": {
+  "protein": 3.0,
+  "carbs": 60.0,
+  "fat": 0.0,
+  "unitG": 20.0
+ },
+ "Ketchup": {
+  "protein": 1.2,
+  "carbs": 24.0,
+  "fat": 0.1
+ },
+ "Kidney beans": {
+  "protein": 8.0,
+  "carbs": 16.0,
+  "fat": 0.6,
+  "unitG": 240.0
+ },
+ "Kidney beans in chilli sauce": {
+  "protein": 5.0,
+  "carbs": 15.0,
+  "fat": 0.5,
+  "unitG": 395.0
+ },
+ "Kimchi": {
+  "protein": 1.5,
+  "carbs": 3.0,
+  "fat": 0.4
+ },
+ "Kimchi juice": {
+  "protein": 0.5,
+  "carbs": 2.0,
+  "fat": 0.0,
+  "unitG": 15.0
+ },
+ "Korean BBQ spice sachets": {
+  "protein": 6.0,
+  "carbs": 65.0,
+  "fat": 3.0,
+  "unitG": 35.0
+ },
+ "Korma paste": {
+  "protein": 3.0,
+  "carbs": 12.0,
+  "fat": 18.0,
+  "unitG": 16.0
+ },
+ "Lamb neck fillet": {
+  "protein": 19.0,
+  "carbs": 0.0,
+  "fat": 12.0
+ },
+ "Large wraps": {
+  "protein": 8.5,
+  "carbs": 50.0,
+  "fat": 6.0,
+  "unitG": 65.0
+ },
+ "Lean beef mince (5% fat)": {
+  "protein": 21.0,
+  "carbs": 0.0,
+  "fat": 5.0
+ },
+ "Lean chicken mince (5% fat)": {
+  "protein": 20.0,
+  "carbs": 0.0,
+  "fat": 5.0
+ },
+ "Lean lamb mince (10% fat)": {
+  "protein": 19.0,
+  "carbs": 0.0,
+  "fat": 10.0
+ },
+ "Lean pork mince (5% fat)": {
+  "protein": 20.5,
+  "carbs": 0.0,
+  "fat": 5.0
+ },
+ "Lean turkey mince (5% fat)": {
+  "protein": 20.0,
+  "carbs": 0.0,
+  "fat": 5.0
+ },
+ "Lemon": {
+  "protein": 0.5,
+  "carbs": 2.0,
+  "fat": 0.2,
+  "unitG": 60.0
+ },
+ "Lemon juice": {
+  "protein": 0.4,
+  "carbs": 2.5,
+  "fat": 0.1,
+  "unitG": 15.0
+ },
+ "Lemon pepper seasoning": {
+  "protein": 8.0,
+  "carbs": 50.0,
+  "fat": 3.0,
+  "unitG": 9.0
+ },
+ "Lemongrass stalks": {
+  "protein": 0,
+  "carbs": 0,
+  "fat": 0,
+  "unitG": 1
+ },
+ "Light cream cheese": {
+  "protein": 8.0,
+  "carbs": 5.0,
+  "fat": 11.0
+ },
+ "Lime": {
+  "protein": 0.4,
+  "carbs": 2.0,
+  "fat": 0.1,
+  "unitG": 45.0
+ },
+ "Lime juice": {
+  "protein": 0.4,
+  "carbs": 2.5,
+  "fat": 0.1,
+  "unitG": 15.0
+ },
+ "Lime leaves": {
+  "protein": 0,
+  "carbs": 0,
+  "fat": 0,
+  "unitG": 1
+ },
+ "Little gem lettuce": {
+  "protein": 1.0,
+  "carbs": 1.5,
+  "fat": 0.4,
+  "unitG": 100.0
+ },
+ "Long grain rice (dry)": {
+  "protein": 7.5,
+  "carbs": 78.0,
+  "fat": 0.9
+ },
+ "Low-salt soy sauce": {
+  "protein": 8.0,
+  "carbs": 8.0,
+  "fat": 0.0,
+  "unitG": 16.0
+ },
+ "Mango chutney": {
+  "protein": 0.4,
+  "carbs": 60.0,
+  "fat": 0.2,
+  "unitG": 18.0
+ },
+ "Mayonnaise": {
+  "protein": 1.0,
+  "carbs": 1.5,
+  "fat": 76.0
+ },
+ "Mexican taco spice sachets": {
+  "protein": 8.0,
+  "carbs": 50.0,
+  "fat": 6.0,
+  "unitG": 35.0
+ },
+ "Mild chilli powder": {
+  "protein": 10,
+  "carbs": 40,
+  "fat": 8,
+  "unitG": 7
+ },
+ "Milk": {
+  "protein": 3.5,
+  "carbs": 4.7,
+  "fat": 3.5,
+  "unitG": 15.0
+ },
+ "Mirin": {
+  "protein": 0.2,
+  "carbs": 40.0,
+  "fat": 0.0,
+  "unitG": 16.0
+ },
+ "Mozzarella": {
+  "protein": 19.0,
+  "carbs": 1.5,
+  "fat": 19.0
+ },
+ "Mushrooms": {
+  "protein": 2.5,
+  "carbs": 1.0,
+  "fat": 0.4
+ },
+ "Mustard": {
+  "protein": 7.0,
+  "carbs": 6.0,
+  "fat": 9.0,
+  "unitG": 15.0
+ },
+ "Naan": {
+  "protein": 8.5,
+  "carbs": 48.0,
+  "fat": 7.0,
+  "unitG": 110.0
+ },
+ "Natural yoghurt": {
+  "protein": 5.0,
+  "carbs": 6.5,
+  "fat": 3.5
+ },
+ "Oil spray": {
+  "protein": 0,
+  "carbs": 0,
+  "fat": 0,
+  "unitG": 1
+ },
+ "Olive oil": {
+  "protein": 0.0,
+  "carbs": 0.0,
+  "fat": 100.0,
+  "unitG": 14.0
+ },
+ "Onion": {
+  "protein": 1.0,
+  "carbs": 8.0,
+  "fat": 0.1,
+  "unitG": 150.0
+ },
+ "Onion powder": {
+  "protein": 10,
+  "carbs": 40,
+  "fat": 8,
+  "unitG": 7
+ },
+ "Orange": {
+  "protein": 0.9,
+  "carbs": 8.5,
+  "fat": 0.1,
+  "unitG": 130.0
+ },
+ "Orange juice": {
+  "protein": 0.6,
+  "carbs": 9.0,
+  "fat": 0.1
+ },
+ "Orzo (dry)": {
+  "protein": 12.5,
+  "carbs": 72.0,
+  "fat": 1.6
+ },
+ "Oyster sauce": {
+  "protein": 2.0,
+  "carbs": 25.0,
+  "fat": 0.2,
+  "unitG": 18.0
+ },
+ "Pak choi": {
+  "protein": 1.5,
+  "carbs": 1.5,
+  "fat": 0.2
+ },
+ "Panang curry paste": {
+  "protein": 2.5,
+  "carbs": 14.0,
+  "fat": 8.0,
+  "unitG": 15.0
+ },
+ "Pancetta": {
+  "protein": 16.0,
+  "carbs": 0.5,
+  "fat": 27.0
+ },
+ "Panko breadcrumbs": {
+  "protein": 11.0,
+  "carbs": 75.0,
+  "fat": 2.0,
+  "unitG": 5.0
+ },
+ "Paprika": {
+  "protein": 10,
+  "carbs": 40,
+  "fat": 8,
+  "unitG": 7
+ },
+ "Parmesan": {
+  "protein": 34.0,
+  "carbs": 0.0,
+  "fat": 29.0
+ },
+ "Passata": {
+  "protein": 1.4,
+  "carbs": 5.0,
+  "fat": 0.2
+ },
+ "Pasta (dry)": {
+  "protein": 12.5,
+  "carbs": 72.0,
+  "fat": 1.6
+ },
+ "Peanut butter": {
+  "protein": 25.0,
+  "carbs": 13.0,
+  "fat": 50.0,
+  "unitG": 16.0
+ },
+ "Pear": {
+  "protein": 0.4,
+  "carbs": 11.0,
+  "fat": 0.1,
+  "unitG": 160.0
+ },
+ "Penne (dry)": {
+  "protein": 12.5,
+  "carbs": 72.0,
+  "fat": 1.6
+ },
+ "Peppercorns": {
+  "protein": 0,
+  "carbs": 0,
+  "fat": 0,
+  "unitG": 1
+ },
+ "Peri peri seasoning": {
+  "protein": 10,
+  "carbs": 40,
+  "fat": 8,
+  "unitG": 7
+ },
+ "Pickled jalapeños": {
+  "protein": 1.0,
+  "carbs": 3.0,
+  "fat": 0.3,
+  "unitG": 10.0
+ },
+ "Pickled mustard greens": {
+  "protein": 1.5,
+  "carbs": 2.0,
+  "fat": 0.3
+ },
+ "Pine nuts": {
+  "protein": 14.0,
+  "carbs": 4.0,
+  "fat": 68.0
+ },
+ "Pistachios": {
+  "protein": 20.0,
+  "carbs": 18.0,
+  "fat": 45.0
+ },
+ "Plain flour": {
+  "protein": 10.0,
+  "carbs": 76.0,
+  "fat": 1.3,
+  "unitG": 8.0
+ },
+ "Plum tomatoes": {
+  "protein": 1.2,
+  "carbs": 4.0,
+  "fat": 0.2,
+  "unitG": 400.0
+ },
+ "Pomegranate seeds": {
+  "protein": 1.3,
+  "carbs": 13.0,
+  "fat": 0.5
+ },
+ "Pork loin": {
+  "protein": 22.0,
+  "carbs": 0.0,
+  "fat": 5.0
+ },
+ "Pork sausages": {
+  "protein": 15.0,
+  "carbs": 3.0,
+  "fat": 18.0
+ },
+ "Pork shoulder, boneless": {
+  "protein": 19.0,
+  "carbs": 0.0,
+  "fat": 11.0
+ },
+ "Potatoes": {
+  "protein": 2.0,
+  "carbs": 17.0,
+  "fat": 0.2
+ },
+ "Preserved lemon skin": {
+  "protein": 0.5,
+  "carbs": 4.0,
+  "fat": 0.3,
+  "unitG": 12.0
+ },
+ "Prosciutto": {
+  "protein": 28.0,
+  "carbs": 0.5,
+  "fat": 11.0
+ },
+ "Quinoa (dry)": {
+  "protein": 14.0,
+  "carbs": 60.0,
+  "fat": 6.0
+ },
+ "Raisins": {
+  "protein": 3.0,
+  "carbs": 72.0,
+  "fat": 0.5
+ },
+ "Ramen noodles (dry)": {
+  "protein": 11.0,
+  "carbs": 70.0,
+  "fat": 1.5
+ },
+ "Ranch seasoning mix": {
+  "protein": 3.0,
+  "carbs": 70.0,
+  "fat": 2.0,
+  "unitG": 14.0
+ },
+ "Raw king prawns": {
+  "protein": 17.0,
+  "carbs": 0.0,
+  "fat": 0.6
+ },
+ "Red chilli": {
+  "protein": 2.0,
+  "carbs": 4.0,
+  "fat": 0.4,
+  "unitG": 12.0
+ },
+ "Red lentils (dry)": {
+  "protein": 24.0,
+  "carbs": 56.0,
+  "fat": 1.3
+ },
+ "Red miso": {
+  "protein": 12.0,
+  "carbs": 22.0,
+  "fat": 6.0
+ },
+ "Red onion": {
+  "protein": 1.0,
+  "carbs": 8.0,
+  "fat": 0.1,
+  "unitG": 150.0
+ },
+ "Red pepper": {
+  "protein": 1.0,
+  "carbs": 5.0,
+  "fat": 0.3,
+  "unitG": 160.0
+ },
+ "Red wine": {
+  "protein": 0.1,
+  "carbs": 1.0,
+  "fat": 0.0
+ },
+ "Red wine vinegar": {
+  "protein": 0.0,
+  "carbs": 0.5,
+  "fat": 0.0,
+  "unitG": 15.0
+ },
+ "Rice vinegar": {
+  "protein": 0.0,
+  "carbs": 1.0,
+  "fat": 0.0,
+  "unitG": 15.0
+ },
+ "Roasted peanuts (unsalted)": {
+  "protein": 26.0,
+  "carbs": 12.0,
+  "fat": 49.0
+ },
+ "Rose harissa paste": {
+  "protein": 3.0,
+  "carbs": 10.0,
+  "fat": 12.0,
+  "unitG": 16.0
+ },
+ "Rosemary sprigs": {
+  "protein": 0,
+  "carbs": 0,
+  "fat": 0,
+  "unitG": 1
+ },
+ "Sage sprigs": {
+  "protein": 0,
+  "carbs": 0,
+  "fat": 0,
+  "unitG": 1
+ },
+ "Sake": {
+  "protein": 0.4,
+  "carbs": 5.0,
+  "fat": 0.0,
+  "unitG": 15.0
+ },
+ "Salad leaves": {
+  "protein": 1.3,
+  "carbs": 1.5,
+  "fat": 0.3
+ },
+ "Salmon fillets": {
+  "protein": 20.0,
+  "carbs": 0.0,
+  "fat": 14.0
+ },
+ "Salsa": {
+  "protein": 1.2,
+  "carbs": 6.0,
+  "fat": 0.3
+ },
+ "Salt": {
+  "protein": 0,
+  "carbs": 0,
+  "fat": 0,
+  "unitG": 1
+ },
+ "Scotch bonnet chilli": {
+  "protein": 2.0,
+  "carbs": 4.0,
+  "fat": 0.4,
+  "unitG": 10.0
+ },
+ "Semi-skimmed milk": {
+  "protein": 3.5,
+  "carbs": 4.7,
+  "fat": 1.7
+ },
+ "Sesame oil": {
+  "protein": 0.0,
+  "carbs": 0.0,
+  "fat": 100.0,
+  "unitG": 14.0
+ },
+ "Sesame seeds": {
+  "protein": 18.0,
+  "carbs": 1.0,
+  "fat": 58.0,
+  "unitG": 9.0
+ },
+ "Shallots": {
+  "protein": 1.5,
+  "carbs": 8.0,
+  "fat": 0.1,
+  "unitG": 30.0
+ },
+ "Shaoxing rice wine": {
+  "protein": 0.5,
+  "carbs": 4.0,
+  "fat": 0.0,
+  "unitG": 15.0
+ },
+ "Shiitake mushrooms": {
+  "protein": 2.2,
+  "carbs": 4.0,
+  "fat": 0.5
+ },
+ "Silken tofu": {
+  "protein": 7.0,
+  "carbs": 1.5,
+  "fat": 3.5
+ },
+ "Single cream": {
+  "protein": 3.0,
+  "carbs": 4.0,
+  "fat": 18.0
+ },
+ "Small flour tortillas": {
+  "protein": 8.5,
+  "carbs": 50.0,
+  "fat": 6.0,
+  "unitG": 40.0
+ },
+ "Small pasta (dry)": {
+  "protein": 12.5,
+  "carbs": 72.0,
+  "fat": 1.6
+ },
+ "Smoked bacon rashers": {
+  "protein": 16.0,
+  "carbs": 0.5,
+  "fat": 22.0
+ },
+ "Smoked paprika": {
+  "protein": 10,
+  "carbs": 40,
+  "fat": 8,
+  "unitG": 7
+ },
+ "Soured cream": {
+  "protein": 3.0,
+  "carbs": 4.0,
+  "fat": 18.0
+ },
+ "Soy sauce": {
+  "protein": 8.0,
+  "carbs": 7.0,
+  "fat": 0.0,
+  "unitG": 16.0
+ },
+ "Spaghetti (dry)": {
+  "protein": 12.5,
+  "carbs": 72.0,
+  "fat": 1.6
+ },
+ "Spring onions": {
+  "protein": 2.0,
+  "carbs": 3.0,
+  "fat": 0.3,
+  "unitG": 15.0
+ },
+ "Sriracha sauce": {
+  "protein": 1.5,
+  "carbs": 20.0,
+  "fat": 1.0,
+  "unitG": 16.0
+ },
+ "Star anise": {
+  "protein": 0,
+  "carbs": 0,
+  "fat": 0,
+  "unitG": 1
+ },
+ "Sugar": {
+  "protein": 0.0,
+  "carbs": 100.0,
+  "fat": 0.0,
+  "unitG": 12.0
+ },
+ "Sumac": {
+  "protein": 5.0,
+  "carbs": 30.0,
+  "fat": 15.0,
+  "unitG": 7.0
+ },
+ "Sun-dried tomatoes, drained": {
+  "protein": 5.0,
+  "carbs": 15.0,
+  "fat": 14.0
+ },
+ "Sunflower oil": {
+  "protein": 0.0,
+  "carbs": 0.0,
+  "fat": 100.0,
+  "unitG": 14.0
+ },
+ "Sweet chilli sauce": {
+  "protein": 0.4,
+  "carbs": 45.0,
+  "fat": 0.2,
+  "unitG": 18.0
+ },
+ "Sweet potato glass noodles": {
+  "protein": 0.2,
+  "carbs": 85.0,
+  "fat": 0.1
+ },
+ "Sweetcorn": {
+  "protein": 3.0,
+  "carbs": 17.0,
+  "fat": 1.5
+ },
+ "Taco seasoning": {
+  "protein": 8.0,
+  "carbs": 45.0,
+  "fat": 8.0,
+  "unitG": 9.0
+ },
+ "Tagliatelle (dry)": {
+  "protein": 13.0,
+  "carbs": 70.0,
+  "fat": 2.5
+ },
+ "Tamarind paste": {
+  "protein": 1.0,
+  "carbs": 30.0,
+  "fat": 0.0,
+  "unitG": 16.0
+ },
+ "Tenderstem broccoli": {
+  "protein": 3.5,
+  "carbs": 3.0,
+  "fat": 0.5
+ },
+ "Thai chilli paste (nam prik pao)": {
+  "protein": 3.0,
+  "carbs": 30.0,
+  "fat": 25.0,
+  "unitG": 16.0
+ },
+ "Thai red curry paste": {
+  "protein": 2.5,
+  "carbs": 12.0,
+  "fat": 6.0,
+  "unitG": 15.0
+ },
+ "Thai yellow curry paste": {
+  "protein": 2.5,
+  "carbs": 14.0,
+  "fat": 6.0,
+  "unitG": 15.0
+ },
+ "Thin-cut beef steak": {
+  "protein": 22.0,
+  "carbs": 0.0,
+  "fat": 5.0
+ },
+ "Thyme sprigs": {
+  "protein": 0,
+  "carbs": 0,
+  "fat": 0,
+  "unitG": 1
+ },
+ "Tikka masala sauce (450g jar)": {
+  "protein": 1.8,
+  "carbs": 9.0,
+  "fat": 7.0,
+  "unitG": 450.0
+ },
+ "Toasted rice powder": {
+  "protein": 7.0,
+  "carbs": 78.0,
+  "fat": 1.0,
+  "unitG": 10.0
+ },
+ "Tomatillos or green tomatoes": {
+  "protein": 1.0,
+  "carbs": 4.0,
+  "fat": 1.0,
+  "unitG": 60.0
+ },
+ "Tomato purée": {
+  "protein": 4.5,
+  "carbs": 14.0,
+  "fat": 0.3,
+  "unitG": 15.0
+ },
+ "Tomatoes": {
+  "protein": 0.7,
+  "carbs": 3.5,
+  "fat": 0.3
+ },
+ "Udon noodles (dry)": {
+  "protein": 10.0,
+  "carbs": 70.0,
+  "fat": 1.2
+ },
+ "Unsalted butter": {
+  "protein": 0.6,
+  "carbs": 0.6,
+  "fat": 82.0
+ },
+ "Vegetable oil": {
+  "protein": 0.0,
+  "carbs": 0.0,
+  "fat": 100.0,
+  "unitG": 14.0
+ },
+ "Vegetable oil (for frying)": {
+  "protein": 0.0,
+  "carbs": 0.0,
+  "fat": 20.0
+ },
+ "Vegetable stock (no added salt)": {
+  "protein": 0.2,
+  "carbs": 0.6,
+  "fat": 0.2
+ },
+ "Vegetable stock cube (no added salt)": {
+  "protein": 10.0,
+  "carbs": 30.0,
+  "fat": 15.0,
+  "unitG": 10.0
+ },
+ "White fish fillets": {
+  "protein": 18.0,
+  "carbs": 0.0,
+  "fat": 0.8
+ },
+ "White lasagne sauce (jar)": {
+  "protein": 3.5,
+  "carbs": 9.0,
+  "fat": 7.0,
+  "unitG": 655
+ },
+ "White miso": {
+  "protein": 11.0,
+  "carbs": 28.0,
+  "fat": 5.0,
+  "unitG": 17.0
+ },
+ "White pepper": {
+  "protein": 10,
+  "carbs": 40,
+  "fat": 8,
+  "unitG": 7
+ },
+ "Whole cloves": {
+  "protein": 0,
+  "carbs": 0,
+  "fat": 0,
+  "unitG": 1
+ },
+ "Wholegrain mustard": {
+  "protein": 8.0,
+  "carbs": 8.0,
+  "fat": 10.0,
+  "unitG": 15.0
+ },
+ "Worcestershire sauce": {
+  "protein": 1.0,
+  "carbs": 20.0,
+  "fat": 0.0,
+  "unitG": 16.0
+ },
+ "Za'atar": {
+  "protein": 10.0,
+  "carbs": 30.0,
+  "fat": 15.0,
+  "unitG": 6.0
+ }
+}

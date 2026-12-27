@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react'
 import { DAY_FULL, DAY_LABELS } from '../data/defaultHousehold'
 import { ALL_PROTEINS, PROTEIN_LABELS } from '../data/proteinIcons'
 import { useApp } from '../context/AppContext'
-import { overlapWarning } from '../lib/coverage'
+import { MIN_PORTIONS, overlapWarning } from '../lib/coverage'
 import { newMealSlotId } from '../lib/week'
 import type {
   Cook,
@@ -356,13 +356,16 @@ export function SettingsPage() {
                 </span>
                 <input
                   type="number"
-                  min={1}
+                  min={MIN_PORTIONS}
                   step={1}
                   className="w-full rounded-xl border border-line bg-card px-3 py-2"
                   value={template.portions}
                   onChange={(e) =>
                     updateTemplate(template.id, {
-                      portions: Math.max(1, Number(e.target.value) || 1),
+                      portions: Math.max(
+                        MIN_PORTIONS,
+                        Number(e.target.value) || MIN_PORTIONS,
+                      ),
                     })
                   }
                 />

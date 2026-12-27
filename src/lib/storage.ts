@@ -11,6 +11,7 @@ import type {
   ShopState,
   WeekPlan,
 } from '../types'
+import { MIN_PORTIONS } from './coverage'
 import { createEmptyWeekPlan, newMealSlotId } from './week'
 
 const KEYS = {
@@ -122,7 +123,7 @@ function normalizeWeekPlan(raw: WeekPlan | null, household: Household): WeekPlan
     cookId: s.cookId,
     recipeId: s.recipeId,
     locked: Boolean(s.locked),
-    portions: s.portions || 2,
+    portions: Math.max(MIN_PORTIONS, s.portions || 0),
     coverDays: [...(s.coverDays ?? [0])],
   }))
   return { weekId: raw.weekId, slots, acceptedAt: raw.acceptedAt ?? null }

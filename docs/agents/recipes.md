@@ -9,14 +9,14 @@ Published data lives in `public/recipes.json`. Photos go under `public/images/re
 1. **Add or edit the object** in `public/recipes.json` (keep `id` stable — it is the key in plans and localStorage overlays).
 2. **Fill required fields** (see Reference below).
 3. **Write ingredients** with real amounts in app units so shop can scale.
-4. **Write method** as short cook/prep steps the cook can follow in the app.
+4. **Write method** as short cook/prep steps, with every amount as a reference (see Method).
 5. **Hit the protein floor** for dinners — about **35g protein per portion** (benchmark ~**125g raw chicken breast** or equivalent meat per person). Raise the meat grams in ingredients if short.
-6. **Set per-portion macros** — `caloriesPerPortion`, `proteinPerPortionG`, `carbsPerPortionG`, `fatPerPortionG` (one plate only, never the whole batch). Kcal should roughly match `4×P + 4×C + 9×F`.
+6. **Calculate macros** — run `python scripts/recalc-macros.py`. Never type them by hand. A new ingredient name needs a row in `scripts/nutrition.json` first.
 7. **Set `proteinOptions` only when a meat swap is normal** for this house (same grams, different animal).
-8. **Copy a photo** to `public/images/recipes/{id}.jpg` (or `.png`) and set `image` to `images/recipes/{id}.jpg`.
+8. **Always add a photo** (a test checks it). Use an openly licensed one (CC BY, BY-SA, CC0) that looks like the dish, and record `imageCredit: { text, url }`. Copy it to `public/images/recipes/{id}.jpg` (or `.png`) and set `image` to `images/recipes/{id}.jpg`.
 9. **Check in the app** — recipe detail shows amounts, method, macros; shop scales when the dish is on the plan; meat chips appear if swaps exist.
 
-**Done when:** the recipe has ingredients with quantities, a usable method, meat + carb for dinners, ~35g protein/portion, full macros, the right default protein, swaps only if intentional, and a working image path.
+**Done when:** the tests pass (`recipeBook.test.ts` checks the published book) and the recipe has ingredients with quantities, a usable method, meat + carb for dinners, ~35g protein/portion, full macros, the right default protein, swaps only if intentional, and a working image path.
 
 ## Reference
 
@@ -27,13 +27,13 @@ Published data lives in `public/recipes.json`. Photos go under `public/images/re
 | `id` | Stable slug (`chicken-tagine`) |
 | `title` | Display name |
 | `basePortions` | How many people the listed amounts feed |
-| `totalMinutes` | Prep + cook |
+| `totalMinutes` | Prep + cook, without any marinating or chilling (see `ahead`) |
 | `cookTag` | `cook1` \| `cook2` \| `either` |
 | `protein` | Default: `white` \| `red` \| `pork` \| `lamb` \| `fish` \| `veg` |
 | `cuisine` | One cuisine key from the app list |
 | `indulgence` | `light` \| `medium` \| `rich` (from kcal/portion: ≤499 / 500–650 / ≥651) |
 | `kidFriendly` | boolean |
-| `ingredients` | Array of `{ name, qty, unit }` |
+| `ingredients` | Array of `{ key, name, qty, unit, whole? }` for `basePortions`. `key` is what method steps refer to; `whole` marks things you cannot split (eggs, bay leaves) |
 | `method` | Array of step strings |
 | `caloriesPerPortion` | Approx kcal for **one portion** (meals) |
 | `proteinPerPortionG` | Approx protein grams for **one portion** (meals; ≥ ~35) |
@@ -45,9 +45,12 @@ Published data lives in `public/recipes.json`. Photos go under `public/images/re
 | Field | Meaning |
 |---|---|
 | `sourceUrl` | Original page (opens as “Original recipe”) |
+| `trial` | `true` shows a "Trial" label. Set it on any new suggested recipe, linked or not. When the household has cooked it and approves, apply their changes and delete the field |
 | `image` | Path under `public/`, e.g. `images/recipes/foo.jpg` |
 | `proteinOptions` | Extra proteins allowed as swaps, e.g. `["pork","white"]` |
 | `proteinOptionLabels` | Chip labels, e.g. `{ "white": "Turkey mince" }` |
+| `ahead` | Marinating or chilling before cooking: `{ label, minutes, best }`. `minutes` is the shortest wait that works (30 for marinades); `best` is the optional longer one |
+| `proteinMacros` | Written by `recalc-macros.py` for each meat swap. Never typed by hand |
 | `carbSideOptions` | Side-carb choices when the original dish has no baked-in carb: `[{ id, label, ingredients, caloriesPerPortion, proteinPerPortionG, carbsPerPortionG, fatPerPortionG }]` (side macros are for the side alone; dish macros exclude them) |
 | `catalog` | `meal` (default) or `sauce` for dressings/sauces |
 
@@ -69,14 +72,23 @@ Only these units scale in shop/cook:
 Rules:
 
 - Prefer **metric weights/volumes** (`g`, `ml`) for shoppable items.
-- `qty` may be `null` only with `toTaste` or `pinch`.
+- `qty` may be `null` only for salt, black pepper and oil spray (`toTaste`).
+- One line per ingredient, UK names, no amounts or prep in the name ("Onion", not "½ onion, chopped"). Prep goes in the method. Reuse names from `scripts/nutrition.json` so the shop merges them.
+- A `tin` is the UK standard 400g / 400ml. The recipe shows weight for part tins; the shop rounds up.
+- Convert US cups by the real weight of that ingredient (60g for 2 cups of spinach, 190g for a cup of rice), never a flat rate.
+- Bone-in cuts: list the bought weight and say "bone-in" in the name. Protein counts the edible part only.
 - **Carbs / sides that are part of the meal** (couscous, rice) get a normal human dry weight: about **70 g dry couscous or rice per person** × `basePortions`.
+- **Lemon and lime:** follow the original. Fresh fruit that is only squeezed gets `juiceOnly: true`, and the method says "the juice of {lemon} lemon[s] (or {lemon:juice} bottled)". Fruit for zest, wedges or roasting has no flag. "Lemon juice" / "Lime juice" in spoons shows the fresh equivalent by itself.
+- **White lasagne sauce (jar)** is listed in grams. The app says how many jars to buy (440g normal, 655g large).
+- **Salt:** stock is always "(no added salt)" and butter is "Unsalted butter". Added salt is at most ⅛ tsp per portion. Never cut soy sauce, fish sauce, miso or other flavour ingredients to lower salt.
 - If this house always uses two tins of tomatoes, write `2` + `tin` — do not leave a note about it.
+- `protein` is the main meat (chicken cacciatore is `white`). The app flags a second meat, such as prosciutto, from the ingredient names.
 - Protein swaps keep the **same grams**; only the meat name / protein category changes at cook time.
 
 ### Method
 
 - Short numbered actions: brown, simmer, serve.
+- Never type a batch amount. Refer to it so it scales: `{rice}` all of it, `{oil*1/2}` part of it, `{300ml}` for water and other things not shopped for. Write `{onion} chopped onion[s]` so the plural follows the amount.
 - Write the dish **as this house cooks it** (chicken not monkfish, two tins already in the sauce, couscous in the ingredients).
 - Do not leave “follow the original” as the only step once amounts exist.
 
@@ -88,8 +100,7 @@ All of `caloriesPerPortion`, `proteinPerPortionG`, `carbsPerPortionG`, and `fatP
 
 Never store the whole-pot total. If a source lists nutrition for the whole recipe, **divide by `basePortions`** before saving.
 
-- Prefer the source’s **per-serving** numbers when trustworthy.
-- Otherwise approximate one plated share (meat + sauce + carb).
+- Compare the calculated numbers with the source’s per-serving ones; a big gap usually means a wrong amount.
 - Keep kcal roughly consistent with `4×protein + 4×carbs + 9×fat`.
 - Dressings: one serving of dressing, not a dinner; 35g protein floor does **not** apply.
 - App: detail shows the macros panel; lists may show `~N kcal/portion`.
@@ -99,6 +110,7 @@ Never store the whole-pot total. If a source lists nutrition for the whole recip
 Each dinner portion should deliver **~35g protein minimum**.
 
 - Benchmark: about **125g raw chicken breast per person** (or equivalent other meat by protein density).
+- **Keep the flavour of the original.** If meat goes up to reach the floor, raise sauce, stock, aromatics and seasoning by the same factor. Plain pasta or rice stays at a normal serving; in one-pot rice dishes keep the liquid matched to the rice.
 - Scale the meat ingredient: e.g. `basePortions` 4 → about **500g** chicken/mince minimum before sauce losses.
 - Protein swaps keep the **same grams**; bump the shared meat line so every swap still clears the floor.
 - Do not ship “token” meat amounts that leave a hungry plate.
@@ -131,4 +143,4 @@ Star ratings and the active protein swap choice are saved in the browser (`local
 
 ### Regenerating from `recipes/*.md`
 
-`python scripts/populate-recipes-from-md.py` can refresh JSON from study markdown. Prefer editing `public/recipes.json` directly for household truth. After markdown-driven populate, re-check couscous amounts, calories, and that no `householdNotes` crept back.
+Do not run it, or the other one-off `add-*`, `apply-*`, `fix-*` and `import-*` scripts: they predate linked method amounts and would undo them. `python scripts/populate-recipes-from-md.py` once refreshed JSON from study markdown. Prefer editing `public/recipes.json` directly for household truth. After markdown-driven populate, re-check couscous amounts, calories, and that no `householdNotes` crept back.

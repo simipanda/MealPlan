@@ -2,15 +2,20 @@ import { useMemo, useState } from 'react'
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 import { CarbSidePicker } from '../components/CarbSidePicker'
 import { CookTimeBadge } from '../components/CookTimeBadge'
-import { IngredientLine } from '../components/IngredientLine'
+import { IngredientList } from '../components/IngredientList'
 import { IndulgenceBadge } from '../components/IndulgenceBadge'
 import { MacroPanel } from '../components/MacroPanel'
 import { indulgenceFromCalories } from '../lib/indulgence'
 import { portionMacros } from '../lib/macros'
+import { selectedCarbSide } from '../lib/carbSides'
+import { scaleMethodStep } from '../lib/method'
+import { OtherMeatsBadge } from '../components/OtherMeatsBadge'
+import { PortionStepper } from '../components/PortionStepper'
 import { ProteinBadge } from '../components/ProteinBadge'
 import { RecipeThumb } from '../components/RecipeThumb'
 import { SourceRecipeLink } from '../components/SourceRecipeLink'
 import { StarRating } from '../components/StarRating'
+import { TrialBadge } from '../components/TrialBadge'
 import { useApp } from '../context/AppContext'
 import { CUISINE_LABELS } from '../data/cuisines'
 import { isSauceRecipe } from '../lib/recipes'
@@ -39,11 +44,15 @@ export function RecipeDetailPage() {
     household,
     weekPlan,
     setSlot,
+    setSlotPortions,
     shop,
     addSauceToShop,
     removeSauceFromShop,
   } = useApp()
   const [editingTags, setEditingTags] = useState(false)
+  /** Portions and side while browsing a recipe that is not on the plan. */
+  const [previewPortions, setPreviewPortions] = useState<number | null>(null)
+  const [previewSideId, setPreviewSideId] = useState<string | null>(null)
   const recipe = getRecipe(id ?? null)
   const sauceOnShop = Boolean(
     recipe &&
@@ -83,9 +92,11 @@ export function RecipeDetailPage() {
     )
   }
 
-  const targetPortions = planSlot?.portions ?? recipe.basePortions
+  const targetPortions =
+    planSlot?.portions ?? previewPortions ?? recipe.basePortions
+  const carbSideId = planSlot ? planSlot.carbSideId : previewSideId
   const scaledForPlan = Boolean(planSlot)
-  const plate = portionMacros(recipe, planSlot?.carbSideId)
+  const plate = portionMacros(recipe, carbSideId)
   const plateIndulgence =
     plate.caloriesPerPortion != null &&
     (recipe.carbSideOptions?.length ?? 0) > 0
@@ -112,6 +123,18 @@ export function RecipeDetailPage() {
         image={recipe.image}
         size="lg"
       />
+      {recipe.imageCredit && (
+        <p className="!mt-1 text-right text-[11px] text-ink-muted">
+          <a
+            href={recipe.imageCredit.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline"
+          >
+            Photo: {recipe.imageCredit.text}, edited
+          </a>
+        </p>
+      )}
 
       <header>
         <div className="flex flex-wrap items-start justify-between gap-2">
@@ -143,39 +166,26 @@ export function RecipeDetailPage() {
         </p>
         {recipe.carbSideOptions && recipe.carbSideOptions.length > 0 && (
           <div className="mt-3 rounded-2xl border border-line bg-card/80 p-3">
-            {planSlot ? (
-              <CarbSidePicker
-                options={recipe.carbSideOptions}
-                value={planSlot.carbSideId}
-                onChange={(carbSideId) => setSlot(planSlot.id, { carbSideId })}
-              />
-            ) : (
-              <>
-                <p className="text-xs font-semibold uppercase tracking-wide text-ink-muted">
-                  Side carb ideas
-                </p>
-                <p className="mt-1 text-sm text-ink-muted">
-                  When this meal is on the plan, pick one — it goes on the shop
-                  list and updates the calories below.
-                </p>
-                <ul className="mt-2 list-inside list-disc text-sm text-ink">
-                  {recipe.carbSideOptions.map((o) => (
-                    <li key={o.id}>
-                      {o.label}
-                      {o.caloriesPerPortion != null
-                        ? ` (~${o.caloriesPerPortion} kcal)`
-                        : ''}
-                    </li>
-                  ))}
-                </ul>
-              </>
-            )}
+            <CarbSidePicker
+              options={recipe.carbSideOptions}
+              value={carbSideId}
+              onChange={(id) =>
+                planSlot
+                  ? setSlot(planSlot.id, { carbSideId: id })
+                  : setPreviewSideId(id)
+              }
+              hint={
+                planSlot
+                  ? undefined
+                  : 'Updates the amounts and calories below.'
+              }
+            />
           </div>
         )}
         <div className="mt-3">
           <MacroPanel
             recipe={recipe}
-            carbSideId={planSlot?.carbSideId}
+            carbSideId={carbSideId}
           />
         </div>
         <div className="mt-3 flex flex-wrap items-center gap-2">
@@ -184,12 +194,15 @@ export function RecipeDetailPage() {
               Dressing / sauce
             </span>
           )}
+          <TrialBadge trial={recipe.trial} />
           <ProteinBadge protein={recipe.protein} size="md" />
+          <OtherMeatsBadge recipe={recipe} />
           <span className="rounded-full bg-cream-dark px-2.5 py-1 text-xs font-semibold text-ink-muted">
             {CUISINE_LABELS[recipe.cuisine]}
           </span>
           <CookTimeBadge
             totalMinutes={recipe.totalMinutes}
+            ahead={recipe.ahead}
             size="md"
             showBand
           />
@@ -210,6 +223,19 @@ export function RecipeDetailPage() {
             {editingTags ? 'Done' : 'Edit tags'}
           </button>
         </div>
+        {recipe.trial && (
+          <p className="mt-3 text-sm text-ink-muted">
+            <strong className="text-ink">On trial:</strong> a suggested recipe
+            we haven’t cooked and approved yet. Taste as you go.
+          </p>
+        )}
+        {recipe.ahead && (
+          <p className="mt-3 text-sm text-ink-muted">
+            <strong className="text-ink">Before you cook:</strong>{' '}
+            {recipe.ahead.label} for {recipe.ahead.minutes} minutes. Even better:{' '}
+            {recipe.ahead.best}, but that’s optional.
+          </p>
+        )}
         {proteinChoices(recipe).length > 1 && (
           <div className="mt-3">
             <p className="mb-1.5 text-xs font-semibold text-ink-muted">
@@ -236,7 +262,8 @@ export function RecipeDetailPage() {
               })}
             </div>
             <p className="mt-1.5 text-xs text-ink-muted">
-              Same amounts — swap which meat you buy. Used for once-per-week
+              Same amounts — swap which meat you buy. Calories and protein
+              update too. Used for once-per-week
               protein rules.
             </p>
           </div>
@@ -296,13 +323,23 @@ export function RecipeDetailPage() {
         </section>
       )}
 
+      <div className="flex items-center justify-between gap-3 rounded-2xl border border-line bg-card p-4">
+        <span className="font-display text-lg">Portions</span>
+        <PortionStepper
+          portions={targetPortions}
+          onChange={(n) =>
+            planSlot ? setSlotPortions(planSlot.id, n) : setPreviewPortions(n)
+          }
+        />
+      </div>
+
       <section className="rounded-2xl border border-line bg-card p-4">
         <div className="mb-2 flex items-center justify-between gap-2">
           <div>
             <h2 className="font-display text-lg">Ingredients</h2>
             {scaledForPlan && (
               <p className="text-xs text-ink-muted">
-                Amounts scaled to {targetPortions} portions for this week’s plan
+                Changing portions here updates this week’s plan
               </p>
             )}
           </div>
@@ -322,17 +359,12 @@ export function RecipeDetailPage() {
             scale to this week’s portions.
           </p>
         ) : (
-          <ul>
-            {recipe.ingredients.map((ing) => (
-              <IngredientLine
-                key={`${ing.name}-${ing.unit}`}
-                ingredient={ing}
-                basePortions={recipe.basePortions}
-                targetPortions={targetPortions}
-                unitSystem={prefs.unitSystem}
-              />
-            ))}
-          </ul>
+          <IngredientList
+            recipe={recipe}
+            side={selectedCarbSide(recipe, carbSideId)}
+            targetPortions={targetPortions}
+            unitSystem={prefs.unitSystem}
+          />
         )}
       </section>
 
@@ -340,7 +372,15 @@ export function RecipeDetailPage() {
         <h2 className="mb-2 font-display text-lg">Method</h2>
         <ol className="list-decimal space-y-2 pl-5 text-sm leading-relaxed">
           {recipe.method.map((step) => (
-            <li key={step}>{step}</li>
+            <li key={step}>
+              {scaleMethodStep(
+                step,
+                recipe.ingredients,
+                recipe.basePortions,
+                targetPortions,
+                prefs.unitSystem,
+              )}
+            </li>
           ))}
         </ol>
       </section>
@@ -358,15 +398,14 @@ export function RecipeDetailPage() {
           ) : (
             <button
               type="button"
-              onClick={() => addSauceToShop(recipe.id)}
+              onClick={() => addSauceToShop(recipe.id, targetPortions)}
               className="block w-full rounded-2xl bg-forest py-3 text-center font-bold text-cream"
             >
               Add ingredients to this week’s shop
             </button>
           )}
           <p className="text-center text-xs text-ink-muted">
-            Uses one full recipe batch ({recipe.basePortions} portions). Not
-            added to the meal plan.
+            Adds {targetPortions} portions. Not added to the meal plan.
           </p>
           <Link
             to="/shop"

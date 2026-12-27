@@ -3,9 +3,12 @@ import {
   cookTimeBand,
   formatCookTime,
 } from '../lib/cookTime'
+import type { AheadTime } from '../types'
 
 interface Props {
   totalMinutes: number
+  /** Marinating or chilling on top of the cook time. */
+  ahead?: AheadTime
   size?: 'sm' | 'md'
   /** Show Easy / Medium / Hard next to minutes. */
   showBand?: boolean
@@ -32,6 +35,7 @@ function ClockIcon({ size }: { size: number }) {
 
 export function CookTimeBadge({
   totalMinutes,
+  ahead,
   size = 'sm',
   showBand = false,
 }: Props) {
@@ -48,6 +52,11 @@ export function CookTimeBadge({
     >
       <ClockIcon size={iconPx} />
       <span>{formatCookTime(totalMinutes)}</span>
+      {ahead && (
+        <span>
+          + {formatCookTime(ahead.minutes)} {ahead.label}
+        </span>
+      )}
       {showBand && (
         <span className="text-ink-muted/70">· {COOK_TIME_LABELS[band]}</span>
       )}

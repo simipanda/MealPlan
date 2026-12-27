@@ -35,13 +35,15 @@ export function mergeRecipe(
     recipe,
     activeProtein,
   )
+  const swapMacros = recipe.proteinMacros?.[activeProtein]
   return {
     ...recipe,
+    ...swapMacros,
     catalog: recipeCatalog(recipe),
     cookTag: overlay?.cookTag ?? recipe.cookTag,
     protein: activeProtein,
     baseProtein: recipe.protein,
-    indulgence: overlay?.indulgence ?? recipe.indulgence,
+    indulgence: overlay?.indulgence ?? swapMacros?.indulgence ?? recipe.indulgence,
     kidFriendly: overlay?.kidFriendly ?? recipe.kidFriendly,
     rating: clampRating(overlay?.rating),
     ingredients,
