@@ -17,7 +17,6 @@ const SIZE_CLASS = {
 } as const
 
 function resolveImageUrl(image: string): string | null {
-  if (/^https:\/\//i.test(image)) return image
   if (image.startsWith('data:image/')) return image
   if (/^https?:\/\//i.test(image)) return null
   const base = import.meta.env.BASE_URL.replace(/\/?$/, '/')

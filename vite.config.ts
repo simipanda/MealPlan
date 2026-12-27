@@ -42,7 +42,13 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,ico,svg,png,json,woff2}'],
+        // Photos are included so the whole app works with no internet.
+        globPatterns: ['**/*.{js,css,html,ico,svg,png,jpg,json,woff2}'],
+        // Older chimichurri photos no recipe uses.
+        globIgnores: [
+          '**/chimichurri-chicken-thighs.jpg',
+          '**/juicy-skillet-chimichurri-*.jpg',
+        ],
       },
     }),
   ],

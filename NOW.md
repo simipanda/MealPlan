@@ -19,7 +19,8 @@ User feedback only. 35 recipes are on trial (`trial: true`): when the user repor
 
 ## Latest
 
-- Fourteen new trial recipes, incl. chicken pad thai (UK ingredient swaps); every recipe has a photo, with a credit line for openly licensed ones
+- Fourteen new trial recipes, incl. chicken pad thai (UK ingredient swaps); every recipe has a photo; the new ones use the source recipe's own photo, saved in the app and credited
+- Works with no internet: recipes, photos and fonts are all saved on the phone after the first visit; nothing loads from other websites
 - Shop: one line per item (spoons join weighed amounts, fresh lemon/lime shows the bottled juice amount beside it)
 - Marinating shown beside the cook time (30 min is enough; longer is optional); meat swaps update calories and protein; second meat flagged ("+ Pork")
 - Less salt: unsalted stock and butter, added salt capped; soy and fish sauce untouched

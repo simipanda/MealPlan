@@ -67,7 +67,7 @@ describe.each(book.map((r) => [r.id, r] as const))('recipe book: %s', (_id, reci
     expect(text.match(/juice of \{/g)?.length ?? 0).toBe(squeezed.length)
   })
 
-  it('has a photo that exists', () => {
+  it('has a photo saved in the app', () => {
     expect(recipe.image).toBeTruthy()
     expect(existsSync(`public/${recipe.image!.split('?')[0]}`)).toBe(true)
   })

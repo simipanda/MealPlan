@@ -131,7 +131,7 @@ export function RecipeDetailPage() {
             rel="noopener noreferrer"
             className="underline"
           >
-            Photo: {recipe.imageCredit.text}, edited
+            Photo: {recipe.imageCredit.text}
           </a>
         </p>
       )}

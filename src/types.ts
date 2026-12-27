@@ -117,9 +117,9 @@ export interface Recipe {
   totalMinutes: number
   /** Marinating or chilling, not counted in `totalMinutes`. */
   ahead?: AheadTime
-  /** Optional thumbnail path under public/ (admin-set). */
+  /** Thumbnail path under public/. Always a saved copy, never a web address. */
   image?: string
-  /** Photographer and licence for openly licensed photos. */
+  /** Who the photo belongs to, and where it came from. */
   imageCredit?: { text: string; url: string }
   /** Steps; amounts are references that scale (see `scaleMethodStep`). */
   method: string[]
