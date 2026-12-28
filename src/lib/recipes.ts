@@ -50,6 +50,7 @@ export function mergeRecipe(
     indulgenceEdited: overlay?.indulgence !== undefined,
     kidFriendly: overlay?.kidFriendly ?? recipe.kidFriendly,
     rating: clampRating(overlay?.rating),
+    note: overlay?.note ?? '',
     ingredients,
   }
 }

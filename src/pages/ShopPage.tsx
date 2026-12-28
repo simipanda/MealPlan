@@ -2,8 +2,16 @@ import { useMemo, useState, type FormEvent } from 'react'
 import { Link } from 'react-router-dom'
 import { formatAmountLine, formatShopAmount } from '../lib/units'
 import { isSauceRecipe } from '../lib/recipes'
-import { buildShopLines, isTicked } from '../lib/shop'
-import { startsInFuture } from '../lib/week'
+import { isCupboardItem } from '../data/aisles'
+import { shareText } from '../lib/share'
+import {
+  buildShopLines,
+  groupShopLines,
+  isTicked,
+  shopMessage,
+  type ShopLine,
+} from '../lib/shop'
+import { orderedSlots, planStartDay, startsInFuture } from '../lib/week'
 import { useApp } from '../context/AppContext'
 
 export function ShopPage() {
@@ -13,6 +21,7 @@ export function ShopPage() {
     cookName,
     shop,
     setTicked,
+    setRestock,
     addExtra,
     removeExtra,
     addSauceToShop,
@@ -22,6 +31,7 @@ export function ShopPage() {
   } = useApp()
   const [extraText, setExtraText] = useState('')
   const [saucePick, setSaucePick] = useState('')
+  const [shareNote, setShareNote] = useState<string | null>(null)
 
   const { sauces } = shop
   const planningAhead = startsInFuture(weekPlan)
@@ -61,6 +71,84 @@ export function ShopPage() {
     setSaucePick('')
   }
 
+  const grouped = useMemo(() => groupShopLines(lines, shop), [lines, shop])
+
+  function amountOf(line: ShopLine): string {
+    return formatAmountLine(formatShopAmount(line, prefs.unitSystem))
+  }
+
+  async function onShare() {
+    const dinners = orderedSlots(weekPlan.slots, planStartDay(weekPlan)).flatMap((slot) => {
+      const recipe = recipes.find((r) => r.id === slot.recipeId)
+      return recipe ? [`${recipe.title} (${cookName(slot.cookId)})`] : []
+    })
+    const result = await shareText(shopMessage(grouped, dinners, amountOf))
+    setShareNote(
+      result === 'copied'
+        ? 'List copied. Paste it into WhatsApp.'
+        : result === 'failed'
+          ? 'Could not share the list from this browser.'
+          : null,
+    )
+  }
+
+  function row(line: ShopLine) {
+    const checked = isTicked(line, shop.checked)
+    const amount = line.isExtra ? null : amountOf(line)
+    const cupboard = !line.isExtra && isCupboardItem(line.name)
+    const restock = Boolean(shop.restock[line.key])
+    return (
+      <li
+        key={line.key}
+        className={[
+          'flex items-center rounded-xl border border-line bg-card',
+          checked ? 'opacity-60' : '',
+        ].join(' ')}
+      >
+        <label className="flex min-w-0 flex-1 cursor-pointer items-start gap-3 px-3 py-3 active:opacity-70">
+          <input
+            type="checkbox"
+            className="mt-1 h-5 w-5 shrink-0 accent-forest"
+            checked={checked}
+            onChange={(e) => setTicked(line, e.target.checked)}
+            aria-label={`Got ${line.name}`}
+          />
+          <div className="min-w-0 flex-1">
+            <p className={`font-semibold ${checked ? 'line-through' : ''}`}>
+              {line.name}
+              {amount ? (
+                <span className="ml-2 font-normal text-ink-muted">{amount}</span>
+              ) : null}
+            </p>
+            {line.fromMeals.length > 0 && (
+              <p className="text-xs text-ink-muted">
+                {line.fromMeals.join(' · ')}
+              </p>
+            )}
+          </div>
+        </label>
+        {line.isExtra && (
+          <button
+            type="button"
+            className="shrink-0 self-stretch px-3 text-xs font-semibold text-clay"
+            onClick={() => line.extraId && removeExtra(line.extraId)}
+          >
+            Remove extra
+          </button>
+        )}
+        {cupboard && !checked && (
+          <button
+            type="button"
+            className="shrink-0 self-stretch px-3 text-xs font-semibold text-clay"
+            onClick={() => setRestock(line.key, !restock)}
+          >
+            {restock ? 'Back to cupboard' : 'Need to buy'}
+          </button>
+        )}
+      </li>
+    )
+  }
+
   return (
     <div className="space-y-4 pb-8">
       <header>
@@ -81,63 +169,50 @@ export function ShopPage() {
         </p>
       )}
 
-      <ul className="space-y-1">
-        {lines.map((line) => {
-          const checked = isTicked(line, shop.checked)
-          const amount = line.isExtra
-            ? null
-            : formatAmountLine(formatShopAmount(line, prefs.unitSystem))
+      {lines.length > 0 && (
+        <div className="sticky top-0 z-10 -mx-4 flex items-center justify-between gap-3 border-b border-line bg-cream px-4 py-2">
+          <p className="text-sm font-semibold text-ink" role="status">
+            {grouped.toBuy > 0 ? `${grouped.toBuy} left to buy` : 'All bought'}
+            {grouped.toCheck > 0 && (
+              <span className="font-normal text-ink-muted">
+                {' '}
+                · {grouped.toCheck} to check at home
+              </span>
+            )}
+          </p>
+          <button
+            type="button"
+            onClick={onShare}
+            className="shrink-0 rounded-xl bg-forest px-4 py-2 text-sm font-bold text-cream"
+          >
+            Share list
+          </button>
+        </div>
+      )}
+      {shareNote && <p className="text-sm text-ink-muted">{shareNote}</p>}
 
-          return (
-            <li
-              key={line.key}
-              className={[
-                'rounded-xl border border-line bg-card',
-                checked ? 'opacity-50' : '',
-              ].join(' ')}
-            >
-              <label className="flex cursor-pointer items-start gap-3 px-3 py-3 active:opacity-70">
-              <input
-                type="checkbox"
-                className="mt-1 h-5 w-5 shrink-0 accent-forest"
-                checked={checked}
-                onChange={(e) => setTicked(line, e.target.checked)}
-                aria-label={`Got ${line.name}`}
-              />
-              <div className="min-w-0 flex-1">
-                <p
-                  className={[
-                    'font-semibold',
-                    checked ? 'line-through' : '',
-                  ].join(' ')}
-                >
-                  {line.name}
-                  {amount ? (
-                    <span className="ml-2 font-normal text-ink-muted">
-                      {amount}
-                    </span>
-                  ) : null}
-                </p>
-                {line.fromMeals.length > 0 && (
-                  <p className="text-xs text-ink-muted">
-                    {line.fromMeals.join(' · ')}
-                  </p>
-                )}
-              </div>
-              </label>
-              {line.isExtra && (
-                <button
-                  type="button"
-                  className="mb-2 ml-9 px-2 py-1 text-xs font-semibold text-clay"
-                  onClick={() => line.extraId && removeExtra(line.extraId)}
-                >
-                  Remove extra
-                </button>
-              )}
-            </li>
-          )
-        })}
-      </ul>
+      {grouped.sections.map((section) => (
+        <section key={section.id}>
+          <h2 className="mb-1 font-display text-lg text-forest">
+            {section.label}
+          </h2>
+          {section.id === 'cupboard' && (
+            <p className="mb-2 text-xs text-ink-muted">
+              Before you leave: tick what you have. Running low? Tap Need to buy.
+            </p>
+          )}
+          <ul className="space-y-1">{section.lines.map(row)}</ul>
+        </section>
+      ))}
+
+      {grouped.got.length > 0 && (
+        <details className="rounded-2xl border border-line bg-cream-dark/50 p-3">
+          <summary className="cursor-pointer font-display text-lg text-ink-muted">
+            Got it ({grouped.got.length})
+          </summary>
+          <ul className="mt-2 space-y-1">{grouped.got.map(row)}</ul>
+        </details>
+      )}
 
       <section className="space-y-2 rounded-2xl border border-line bg-card p-4">
         <h2 className="font-display text-lg text-ink">Dressings & sauces</h2>

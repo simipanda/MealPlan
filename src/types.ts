@@ -157,6 +157,8 @@ export interface RecipeTagOverlay {
   protein?: Protein
   indulgence?: Indulgence
   kidFriendly?: boolean
+  /** The cook's own note, waiting to be worked into the recipe for good. */
+  note?: string
   /** 1–5 household star rating; omit or 0 = unrated. Local only. */
   rating?: number
 }
@@ -227,6 +229,8 @@ export interface ShopState {
   extras: ShopExtra[]
   /** Sauces/dressings whose ingredients join the shop list this week. */
   sauces: ShopSauceAdd[]
+  /** Cupboard lines that ran low, so they move to the shop sections. */
+  restock: Record<string, boolean>
 }
 
 export interface Prefs {
@@ -240,4 +244,6 @@ export interface EffectiveRecipe extends Recipe {
   indulgenceEdited?: boolean
   /** Local star rating 1–5, or null if unrated. */
   rating: number | null
+  /** The cook's own note, or empty. */
+  note?: string
 }

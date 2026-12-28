@@ -6,7 +6,10 @@ import {
   loadShop,
   loadTagOverrides,
   loadWeekPlan,
+  makeBackup,
+  restoreBackup,
   saveHousehold,
+  saveTagOverrides,
   saveWeekPlan,
 } from './storage'
 import { createEmptyWeekPlan } from './week'
@@ -18,6 +21,7 @@ beforeEach(() => {
   vi.stubGlobal('localStorage', {
     getItem: (key: string) => saved.get(key) ?? null,
     setItem: (key: string, value: string) => void saved.set(key, value),
+    removeItem: (key: string) => void saved.delete(key),
   })
 })
 
@@ -63,5 +67,26 @@ describe('what survives closing the app', () => {
         expect(loadWeekPlan(loadHousehold()).slots.length).toBeGreaterThan(0)
       }
     }
+  })
+})
+
+describe('backup', () => {
+  it('brings everything back on a new phone', () => {
+    saveHousehold(loadHousehold())
+    saveTagOverrides({ keema: { note: 'Less chilli', rating: 4 } })
+    const before = new Map(saved)
+    const backup = makeBackup()
+    saved.clear()
+    saveTagOverrides({ other: { rating: 1 } })
+    expect(restoreBackup(backup)).toBe(true)
+    expect(saved).toEqual(before)
+  })
+
+  it('changes nothing for any other file', () => {
+    saveTagOverrides({ keema: { rating: 4 } })
+    for (const text of ['', 'hello', 'null', '{}', '{"app":"MealPlan"}', '{"app":"Other","data":{}}']) {
+      expect(restoreBackup(text)).toBe(false)
+    }
+    expect(loadTagOverrides()).toEqual({ keema: { rating: 4 } })
   })
 })

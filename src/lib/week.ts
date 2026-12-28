@@ -36,12 +36,12 @@ function slotSortKey(slot: MealSlot, weekStartDay: DayIndex): number {
 /** Meal 1 = earliest coverage in the week. */
 export function orderedSlots(
   slots: MealSlot[],
-  household: Household,
+  weekStartDay: DayIndex,
 ): MealSlot[] {
   return [...slots].sort(
     (a, b) =>
-      slotSortKey(a, household.weekStartDay) -
-      slotSortKey(b, household.weekStartDay),
+      slotSortKey(a, weekStartDay) -
+      slotSortKey(b, weekStartDay),
   )
 }
 
@@ -81,22 +81,30 @@ function weekDate(weekId: string): Date {
   return new Date(`${weekId}T12:00:00`)
 }
 
-function weekAfter(weekId: string): string {
-  const date = weekDate(weekId)
-  date.setDate(date.getDate() + 7)
+/** The day this plan's own week starts, whatever Settings says now. */
+export function planStartDay(plan: WeekPlan): DayIndex {
+  return weekDate(plan.weekId).getDay() as DayIndex
+}
+
+/**
+ * First day of the week after this plan: the household's start day nearest to
+ * the plan's last evening, at most three days either side.
+ */
+function nextWeekStart(plan: WeekPlan, weekStartDay: DayIndex): string {
+  const date = weekDate(plan.weekId)
+  const wait = weekRank(weekStartDay, planStartDay(plan))
+  date.setDate(date.getDate() + 7 + (wait > 3 ? wait - 7 : wait))
   return formatDate(date)
 }
 
-/** A plan for a week that has finished. One made early for next week is not. */
-export function isPastWeek(
-  plan: WeekPlan,
-  weekStartDay: DayIndex,
-  now = new Date(),
-): boolean {
-  return plan.weekId < weekIdFor(now, weekStartDay)
+/** A plan is finished once its seven days are over. One made early is not. */
+export function isPastWeek(plan: WeekPlan, now = new Date()): boolean {
+  const end = weekDate(plan.weekId)
+  end.setDate(end.getDate() + 7)
+  return formatDate(now) >= formatDate(end)
 }
 
-/** Planned ahead with "start next week". */
+/** Planned ahead, or waiting for a new week-start day to come round. */
 export function startsInFuture(plan: WeekPlan, now = new Date()): boolean {
   return plan.weekId > formatDate(now)
 }
@@ -108,7 +116,7 @@ export function planAfter(
   now = new Date(),
 ): WeekPlan {
   const current = weekIdFor(now, household.weekStartDay)
-  const next = weekAfter(plan.weekId)
+  const next = nextWeekStart(plan, household.weekStartDay)
   return createEmptyWeekPlan(household, next > current ? next : current)
 }
 
@@ -119,27 +127,6 @@ export function moveDays(
   to: DayIndex,
 ): DayIndex[] {
   return days.map((day) => ((day - from + to + 7) % 7) as DayIndex)
-}
-
-/**
- * Keep the plan when the household changes which day its week starts. Always
- * moves forward to the new day, so the plan never ends before its dinners do.
- */
-export function moveWeekStart(
-  plan: WeekPlan,
-  from: DayIndex,
-  to: DayIndex,
-): WeekPlan {
-  const start = weekDate(plan.weekId)
-  start.setDate(start.getDate() + weekRank(to, from))
-  return {
-    ...plan,
-    weekId: formatDate(start),
-    slots: plan.slots.map((s) => ({
-      ...s,
-      coverDays: moveDays(s.coverDays, from, to),
-    })),
-  }
 }
 
 export function addToHistory(

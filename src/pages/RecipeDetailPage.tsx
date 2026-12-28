@@ -373,6 +373,23 @@ export function RecipeDetailPage() {
         </ol>
       </section>
 
+      <section className="rounded-2xl border border-line bg-card p-4">
+        <label className="block">
+          <span className="font-display text-lg">Your notes</span>
+          <span className="mb-2 block text-xs text-ink-muted">
+            Shown in cook mode. Send them all from Settings to have the recipes
+            changed for good.
+          </span>
+          <textarea
+            rows={3}
+            value={recipe.note}
+            onChange={(e) => updateTags(recipe.id, { note: e.target.value })}
+            placeholder="e.g. Less chilli next time"
+            className="w-full rounded-xl border border-line bg-cream px-3 py-2 text-base"
+          />
+        </label>
+      </section>
+
       {isSauceRecipe(recipe) && (
         <div className="space-y-2">
           {sauceOnShop ? (

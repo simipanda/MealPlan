@@ -1,6 +1,7 @@
 import { existsSync, readFileSync, statSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import type { Recipe } from '../types'
+import { aisleFor } from '../data/aisles'
 import { portionMacros } from './macros'
 import { scaleMethodStep } from './method'
 import { isMealRecipe, mergeRecipe } from './recipes'
@@ -72,6 +73,14 @@ describe.each(book.map((r) => [r.id, r] as const))('recipe book: %s', (_id, reci
     expect(statSync(`public/${recipe.image}`).size).toBeLessThan(350_000)
     const thumb = recipe.image!.replace('recipes/', 'recipes/thumbs/')
     expect(existsSync(`public/${thumb}`)).toBe(true)
+  })
+
+  it('has every ingredient in a shop section (add new ones to data/aisles.ts)', () => {
+    const names = [
+      ...proteinChoices(recipe).flatMap((protein) => mergeRecipe(recipe, { protein }).ingredients),
+      ...(recipe.carbSideOptions ?? []).flatMap((side) => side.ingredients),
+    ].map((i) => i.name)
+    expect(names.filter((name) => aisleFor(name) === 'other')).toEqual([])
   })
 
   it('shows any wait of 30 minutes or more', () => {

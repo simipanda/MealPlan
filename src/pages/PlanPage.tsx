@@ -10,7 +10,7 @@ import {
   syncSlotFromCoverDays,
 } from '../lib/coverage'
 import { redMeatConflictWarning } from '../lib/randomise'
-import { orderedSlots, startsInFuture } from '../lib/week'
+import { orderedSlots, planStartDay, startsInFuture } from '../lib/week'
 import type { DayIndex, EffectiveRecipe } from '../types'
 
 export function PlanPage() {
@@ -26,13 +26,15 @@ export function PlanPage() {
     randomise,
     startNextWeek,
   } = useApp()
+  // This week keeps its own days; Settings only shapes new weeks
+  const weekStartDay = planStartDay(weekPlan)
   const planningAhead = startsInFuture(weekPlan)
   const [spinning, setSpinning] = useState(false)
   const [randomiseNote, setRandomiseNote] = useState<string | null>(null)
 
   const slots = useMemo(
-    () => orderedSlots(weekPlan.slots, household),
-    [weekPlan.slots, household],
+    () => orderedSlots(weekPlan.slots, weekStartDay),
+    [weekPlan.slots, weekStartDay],
   )
 
   const recipesBySlot = useMemo(() => {
@@ -46,7 +48,7 @@ export function PlanPage() {
   }, [slots, recipes])
 
   const weekIsFull =
-    firstFreeDay(slots.flatMap((s) => s.coverDays), household.weekStartDay) === null
+    firstFreeDay(slots.flatMap((s) => s.coverDays), weekStartDay) === null
 
   const cookOptions = household.cooks.map((c) => ({ id: c.id, name: c.name }))
 
@@ -80,7 +82,7 @@ export function PlanPage() {
       : [...slot.coverDays, day]
     if (coverDays.length === 0) {
       coverDays = [
-        cookNightFromCover(slot.coverDays, household.weekStartDay),
+        cookNightFromCover(slot.coverDays, weekStartDay),
       ]
     }
     const synced = syncSlotFromCoverDays(coverDays, household.peoplePerMeal)
@@ -124,7 +126,7 @@ export function PlanPage() {
       </header>
 
       <WeekStrip
-        weekStartDay={household.weekStartDay}
+        weekStartDay={weekStartDay}
         slots={slots}
       />
 
@@ -153,7 +155,7 @@ export function PlanPage() {
             key={slot.id}
             mealNumber={i + 1}
             slot={slot}
-            weekStartDay={household.weekStartDay}
+            weekStartDay={weekStartDay}
             blockedDays={blockedDaysFor(slot.id)}
             canRemove={slots.length > 1}
             recipe={recipesBySlot[slot.id]}
@@ -181,7 +183,7 @@ export function PlanPage() {
       <section className="rounded-2xl border border-line bg-card p-4">
         <h2 className="font-display text-xl text-forest">Coverage map</h2>
         <ul className="mt-2 space-y-1 text-sm">
-          {sortByWeek([0, 1, 2, 3, 4, 5, 6], household.weekStartDay).map((day) => {
+          {sortByWeek([0, 1, 2, 3, 4, 5, 6], weekStartDay).map((day) => {
             const label = DAY_LABELS[day]
             const slot = slots.find((s) => s.coverDays.includes(day))
             const recipe = slot ? recipesBySlot[slot.id] : undefined

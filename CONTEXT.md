@@ -6,7 +6,7 @@ A mobile-first PWA for a two-cook household recipe book and weekly dinner plan.
 
 - **Household** — two cooks, week-start day, no-repeat window, and schedule defaults.
 - **Cook** — a named person. Default evenings and portions belong to the weekly pattern of meals in Settings.
-- **Recipe** — a published dish in `recipes.json`, optionally with local tag overlays. Includes cuisine, total cook minutes (prep+cook), ingredients, method, **per-portion macros** (kcal + protein/carbs/fat grams; one plate, not the whole pot), an optional source link, optional protein swaps, optional **carb side choices** (`carbSideOptions`) when the original dish has no baked-in carb, and an optional admin thumbnail under `public/images/recipes/`. How this house cooks the dish is written into ingredients and method (no separate notes field). Dinners give **at least 35g protein per portion**, counted on edible meat (not bone). Macros are calculated from ingredients.
+- **Recipe** — a published dish in `recipes.json`, optionally with local tag overlays. Includes cuisine, total cook minutes (prep+cook), ingredients, method, **per-portion macros** (kcal + protein/carbs/fat grams; one plate, not the whole pot), an optional source link, optional protein swaps, optional **carb side choices** (`carbSideOptions`) when the original dish has no baked-in carb, and an optional admin thumbnail under `public/images/recipes/`. How this house cooks the dish is written into ingredients and method (a recipe note is only a reminder until then). Dinners give **at least 35g protein per portion**, counted on edible meat (not bone). Macros are calculated from ingredients.
 - **Trial recipe** — a suggested dish (with or without an original link) that the household has not cooked and approved yet. Shows a "Trial" label until they report back; it can still be planned.
 - **Carb side** — recommended sides (rice, couscous, garlic bread, …) on meat/sauce-led dinners. The cook picks one on the plan (`MealSlot.carbSideId`); that side’s ingredients join the shop, and its per-portion macros are added to the dish macros for the plate kcal.
 - **Protein swap** — optional alternate meats on a recipe (e.g. pork ↔ chicken). Amounts stay the same; the active choice is stored locally and drives once-per-week protein rules and shop meat names.
@@ -18,6 +18,10 @@ A mobile-first PWA for a two-cook household recipe book and weekly dinner plan.
 - **Coverage days** — evenings that meal feeds (cook night plus reheats).
 - **People per meal** — typical diners per evening; used to map portions ↔ coverage evenings (evenings ≈ portions ÷ people).
 - **Shop list** — merged scaled ingredients for the week’s meals, plus optional book sauces/dressings pulled in for the week, plus ephemeral extras.
+- **Shop section** — where an item sits in Asda (fruit, veg, herbs, raw meat and fish, deli, then the rest, in the household's walking order), set in `src/data/aisles.ts`. The list follows that order.
+- **Cupboard item** — usually at home already: oils, salt, pepper, dried spices, flour, cornflour, soy sauce, stock. Listed first to check before leaving; "Need to buy" moves it into its shop section.
+- **Recipe note** — the cook's own note on a recipe, on this phone only, until it is sent back and worked into the recipe for good.
+- **Backup** — one text file holding everything saved on the phone.
 - **Dressings & sauces** — `catalog: "sauce"` recipes. Not on the meal plan; can still push ingredients into the current shop.
 
 Coverage evenings cannot overlap between meals. Changing portions updates that meal’s cook/reheat nights on the week strip; changing coverage updates portions (evenings × people). Ingredients scale to the meal’s portion count.
@@ -31,9 +35,12 @@ Coverage evenings cannot overlap between meals. Changing portions updates that m
 - New recipes should be quick, one pot or close to it, healthy and bold: lemony or sour, nuts, dried fruit (apricots, prunes), Middle Eastern flavours.
 - Less salt: no-added-salt stock, unsalted butter, at most ⅛ tsp added salt per portion. Soy, fish sauce and other flavour ingredients stay as the recipe has them.
 - A dish counts as its main meat for once-per-week rules; a second meat is only flagged ("+ Pork").
-- The week changes over by itself on the week-start day: the old plan joins the history, and last week's ticks and sauces leave the shop. Extras stay until deleted. "Finish this week" on Plan does it early, and that plan then lasts through the week it was made for.
-- Changing the week-start day moves the plan and the weekly pattern forward with it, so nothing is cut short.
+- The week changes over by itself once its seven days are over: the old plan joins the history, and last week's ticks and sauces leave the shop. Extras stay until deleted. "Finish this week" on Plan does it early, and that plan then lasts through the week it was made for.
+- Settings are the defaults for new weeks. Changing the week-start day moves the default evenings, never the current plan; the next week then starts on the new day nearest to the end of this one, and can be planned as soon as this one is over. Changes on Plan are for that week only and never change Settings.
 - The shop list always follows the plan. "Clear / resync this week’s list" removes ticks, extras and sauces, never the plan; the planned dinners' ingredients stay listed.
+- Ticked shop items move to "Got it" at the bottom, so whatever is still listed is still to buy.
+- Cook mode keeps the screen on and remembers finished steps for the week.
+- The two phones do not sync. Sharing sends a copy of the list.
 - A shop tick remembers the amount bagged, so it comes off if the plan later needs more.
 - A meal's evenings never run past the end of the week.
 - Minimum is 2 portions. Method amounts are linked to ingredients, so ingredients, method, side carb and shop always agree.

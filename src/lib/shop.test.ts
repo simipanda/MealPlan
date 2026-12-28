@@ -1,6 +1,14 @@
 import { describe, expect, it } from 'vitest'
 import type { EffectiveRecipe, MealSlot } from '../types'
-import { buildShopLines, isTicked, shopForNewWeek } from './shop'
+import {
+  buildShopLines,
+  groupShopLines,
+  isTicked,
+  shopForNewWeek,
+  shopMessage,
+  type ShopLine,
+} from './shop'
+import { EMPTY_SHOP } from './storage'
 
 const recipes: EffectiveRecipe[] = [
   {
@@ -301,6 +309,45 @@ it('starts a new week with only the extras, still ticked if bagged', () => {
       checked: { 'onion::each': 2, 'extra::1': 0, 'extra::deleted': 0 },
       extras,
       sauces: [{ recipeId: 'dressing', portions: 4 }],
+      restock: { 'salt::loose': true },
     }),
-  ).toEqual({ checked: { 'extra::1': 0 }, extras, sauces: [] })
+  ).toEqual({ checked: { 'extra::1': 0 }, extras, sauces: [], restock: {} })
+})
+
+describe('sorting the list for the shop', () => {
+  const line = (name: string, more: Partial<ShopLine> = {}): ShopLine => ({
+    key: `${name.toLowerCase()}::g`,
+    name,
+    qty: 1,
+    unit: 'g',
+    fromMeals: [],
+    ...more,
+  })
+  const lines = [
+    line('Chicken breast'),
+    line('Olive oil'),
+    line('Onion'),
+    line('Toilet paper', { key: 'extra::1', isExtra: true }),
+  ]
+  const ids = (shop = EMPTY_SHOP) => groupShopLines(lines, shop).sections.map((s) => s.id)
+
+  it('puts the cupboard check first, then sections, then extras', () => {
+    expect(ids()).toEqual(['cupboard', 'veg', 'meat', 'extras'])
+  })
+
+  it('moves a cupboard item that ran low into the shop', () => {
+    const shop = { ...EMPTY_SHOP, restock: { 'olive oil::g': true } }
+    expect(ids(shop)).toEqual(['veg', 'meat', 'spices', 'extras'])
+    expect(groupShopLines(lines, shop)).toMatchObject({ toBuy: 4, toCheck: 0 })
+  })
+
+  it('moves ticked items out of the way and leaves them off the message', () => {
+    const grouped = groupShopLines(lines, { ...EMPTY_SHOP, checked: { 'onion::g': 1 } })
+    expect(grouped.got.map((l) => l.name)).toEqual(['Onion'])
+    const text = shopMessage(grouped, ['Curry (Sim)'], () => '1g')
+    expect(text).toContain('Dinners: Curry (Sim)')
+    expect(text).toContain('*Raw meat & fish*\n- Chicken breast: 1g')
+    expect(text).toContain('- Toilet paper')
+    expect(text).not.toContain('Onion')
+  })
 })

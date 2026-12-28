@@ -21,6 +21,7 @@ const KEYS = {
   tags: 'mealplan.tagOverrides',
   shop: 'mealplan.shop',
   prefs: 'mealplan.prefs',
+  cooking: 'mealplan.cooking',
   oncePerWeekMigrated: 'mealplan.oncePerWeekMigrated',
 } as const
 
@@ -171,7 +172,12 @@ export function saveTagOverrides(overlays: Record<string, RecipeTagOverlay>): vo
   writeJson(KEYS.tags, overlays)
 }
 
-export const EMPTY_SHOP: ShopState = { checked: {}, extras: [], sauces: [] }
+export const EMPTY_SHOP: ShopState = {
+  checked: {},
+  extras: [],
+  sauces: [],
+  restock: {},
+}
 
 export function loadShop(): ShopState {
   return { ...EMPTY_SHOP, ...readJson<Partial<ShopState>>(KEYS.shop, {}) }
@@ -187,4 +193,52 @@ export function loadPrefs(): Prefs {
 
 export function savePrefs(prefs: Prefs): void {
   writeJson(KEYS.prefs, prefs)
+}
+
+/** Finished method steps, by meal, so the cook keeps their place. */
+export function loadCooking(): Record<string, number[]> {
+  return readJson<Record<string, number[]>>(KEYS.cooking, {})
+}
+
+export function saveCooking(cooking: Record<string, number[]>): void {
+  writeJson(KEYS.cooking, cooking)
+}
+
+const BACKUP_APP = 'MealPlan'
+
+/** Everything this phone knows, as one text file. */
+export function makeBackup(now = new Date()): string {
+  const data: Record<string, unknown> = {}
+  for (const [name, key] of Object.entries(KEYS)) {
+    try {
+      const raw = localStorage.getItem(key)
+      if (raw !== null) data[name] = JSON.parse(raw)
+    } catch {
+      // Leave out a damaged entry; the rest is still worth keeping
+    }
+  }
+  return JSON.stringify(
+    { app: BACKUP_APP, savedAt: now.toISOString(), data },
+    null,
+    2,
+  )
+}
+
+/** Replace what is on this phone. Changes nothing if the file is not a backup. */
+export function restoreBackup(text: string): boolean {
+  let data: Record<string, unknown>
+  try {
+    const file = JSON.parse(text) as { app?: unknown; data?: unknown } | null
+    if (file?.app !== BACKUP_APP || !file.data || typeof file.data !== 'object') {
+      return false
+    }
+    data = file.data as Record<string, unknown>
+  } catch {
+    return false
+  }
+  for (const [name, key] of Object.entries(KEYS)) {
+    if (name in data) writeJson(key, data[name])
+    else localStorage.removeItem(key)
+  }
+  return true
 }

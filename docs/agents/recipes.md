@@ -11,7 +11,7 @@ Published data lives in `public/recipes.json`. Photos go under `public/images/re
 3. **Write ingredients** with real amounts in app units so shop can scale.
 4. **Write method** as short cook/prep steps, with every amount as a reference (see Method).
 5. **Hit the protein floor** for dinners — about **35g protein per portion** (benchmark ~**125g raw chicken breast** or equivalent meat per person). Raise the meat grams in ingredients if short.
-6. **Calculate macros** — run `python scripts/recalc-macros.py`. Never type them by hand. A new ingredient name needs a row in `scripts/nutrition.json` first.
+6. **Calculate macros** — run `python scripts/recalc-macros.py`. Never type them by hand. A new ingredient name needs a row in `scripts/nutrition.json` first, and a place in `src/data/aisles.ts` so the shop list can sort it (a test checks).
 7. **Set `proteinOptions` only when a meat swap is normal** for this house (same grams, different animal).
 8. **Always add a photo that shows this dish as written** (a test checks one is set). Use the source recipe's own photo (the page's `og:image`), saved at about 1000px as `public/images/recipes/{id}.jpg`, and record `imageCredit: { text, url }` (older recipes rely on the Original recipe link for credit). The app must work with no internet, so never point `image` or anything else the app loads at a live website. Look at it before publishing. If the source has none, use an openly licensed photo (CC BY, BY-SA, CC0) whose visible ingredients match, saved as `public/images/recipes/{id}.jpg`. Then run `python scripts/shrink-photos.py`: it makes the phone-sized `.webp` and list thumbnail, updates `image`, and removes the original.
 9. **Check in the app** — recipe detail shows amounts, method, macros; shop scales when the dish is on the plan; meat chips appear if swaps exist.
@@ -56,7 +56,7 @@ Published data lives in `public/recipes.json`. Photos go under `public/images/re
 
 Macros are required for **meals**. For sauces they are optional (one sauce serving, not a dinner).
 
-Do **not** use `householdNotes`. Real changes belong in `ingredients` / `method`.
+Do **not** use `householdNotes`. Real changes belong in `ingredients` / `method`. The household sends its own cooking notes from Settings ("Send recipe notes", with recipe ids): work them into the recipe, then tell them to delete the note.
 
 ### Meals vs dressings & sauces
 

@@ -1,3 +1,4 @@
+import { AISLES, aisleFor, isCupboardItem, type AisleId } from '../data/aisles'
 import type {
   EffectiveRecipe,
   Ingredient,
@@ -39,7 +40,66 @@ export function shopForNewWeek(shop: ShopState): ShopState {
     ),
     extras: shop.extras,
     sauces: [],
+    restock: {},
   }
+}
+
+export interface ShopSection {
+  id: AisleId | 'cupboard' | 'extras'
+  label: string
+  lines: ShopLine[]
+}
+
+export interface GroupedShop {
+  /** Still to check or buy: cupboard first, then the walk round the shop. */
+  sections: ShopSection[]
+  /** Ticked, out of the way so nothing left to buy is missed. */
+  got: ShopLine[]
+  toBuy: number
+  toCheck: number
+}
+
+export function groupShopLines(lines: ShopLine[], shop: ShopState): GroupedShop {
+  const got = lines.filter((l) => isTicked(l, shop.checked))
+  const left = lines.filter((l) => !isTicked(l, shop.checked))
+  const inCupboard = (l: ShopLine) =>
+    !l.isExtra && isCupboardItem(l.name) && !shop.restock[l.key]
+  const cupboard = left.filter(inCupboard)
+  const buy = left.filter((l) => !inCupboard(l))
+  const sections: ShopSection[] = [
+    { id: 'cupboard', label: 'Check your cupboard', lines: cupboard },
+    ...AISLES.map(({ id, label }) => ({
+      id,
+      label,
+      lines: buy.filter((l) => !l.isExtra && aisleFor(l.name) === id),
+    })),
+    { id: 'extras', label: 'Extras', lines: buy.filter((l) => l.isExtra) },
+  ]
+  return {
+    sections: sections.filter((s) => s.lines.length > 0),
+    got,
+    toBuy: buy.length,
+    toCheck: cupboard.length,
+  }
+}
+
+/** The list as a message. Stars show as bold in WhatsApp. */
+export function shopMessage(
+  grouped: GroupedShop,
+  dinners: string[],
+  amountOf: (line: ShopLine) => string,
+): string {
+  const parts = ['*Shopping list*']
+  if (dinners.length > 0) parts.push(`Dinners: ${dinners.join(', ')}`)
+  for (const section of grouped.sections) {
+    const items = section.lines.map((l) => {
+      const amount = l.isExtra ? '' : amountOf(l)
+      return `- ${l.name}${amount ? `: ${amount}` : ''}`
+    })
+    parts.push([`*${section.label}*`, ...items].join('\n'))
+  }
+  if (grouped.sections.length === 0) parts.push('Everything is ticked off.')
+  return parts.join('\n\n')
 }
 
 function extraKey(id: string): string {

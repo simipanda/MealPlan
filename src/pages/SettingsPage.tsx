@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { DAY_FULL, DAY_LABELS } from '../data/defaultHousehold'
 import { ALL_PROTEINS, PROTEIN_LABELS } from '../data/proteinIcons'
 import { useApp } from '../context/AppContext'
+import { BackupPanel } from '../components/BackupPanel'
 import { Stepper } from '../components/Stepper'
 import {
   cookNightFromCover,
@@ -240,7 +241,8 @@ export function SettingsPage() {
             ))}
           </select>
           <span className="mt-1 block text-xs text-ink-muted">
-            Each meal’s evenings move along with it.
+            Used from your next new week. This week’s dinners stay as they are.
+            The default evenings below move along with it.
           </span>
         </label>
         <div className="mb-3 flex items-center justify-between gap-3 text-sm">
@@ -421,6 +423,8 @@ export function SettingsPage() {
         </button>
       </section>
 
+      <BackupPanel />
+
       <section className="rounded-2xl border border-line bg-card p-4 text-sm text-ink-muted">
         <h2 className="mb-2 font-display text-lg text-ink">Install on phone</h2>
         <p>
@@ -429,7 +433,7 @@ export function SettingsPage() {
           standalone MealPlan icon.
         </p>
         <p className="mt-2">
-          Your plan, shopping ticks, ratings and tags are saved on this phone
+          Your plan, shopping ticks, ratings, notes and tags are saved on this phone
           only. Another phone keeps its own.
         </p>
       </section>

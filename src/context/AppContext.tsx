@@ -27,6 +27,7 @@ import {
   loadShop,
   loadTagOverrides,
   loadWeekPlan,
+  restoreBackup,
   saveHistory,
   saveHousehold,
   savePrefs,
@@ -39,9 +40,9 @@ import {
   createEmptyWeekPlan,
   isPastWeek,
   moveDays,
-  moveWeekStart,
   newMealSlotId,
   planAfter,
+  planStartDay,
   recentRecipeIds,
 } from '../lib/week'
 import type {
@@ -71,6 +72,10 @@ interface AppContextValue {
   setUnitSystem: (u: UnitSystem) => void
   shop: ShopState
   setTicked: (line: ShopLine, ticked: boolean) => void
+  /** Cupboard item ran low: list it with the shopping, or put it back. */
+  setRestock: (key: string, restock: boolean) => void
+  /** False when the file is not a MealPlan backup. */
+  restore: (backup: string) => boolean
   addExtra: (label: string) => void
   removeExtra: (id: string) => void
   addSauceToShop: (recipeId: string, portions?: number) => void
@@ -180,11 +185,11 @@ export function AppProvider({ children }: { children: ReactNode }) {
     saveWeekPlan(p)
   }, [])
 
+  /** Settings are the defaults for new weeks; this week's plan keeps its own days. */
   const setHousehold = useCallback(
     (h: Household) => {
       if (h.weekStartDay !== household.weekStartDay) {
         const [from, to] = [household.weekStartDay, h.weekStartDay]
-        setWeekPlan(moveWeekStart(weekPlan, from, to))
         h = {
           ...h,
           mealTemplates: h.mealTemplates.map((t) => ({
@@ -196,7 +201,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       setHouseholdState(h)
       saveHousehold(h)
     },
-    [household.weekStartDay, weekPlan, setWeekPlan],
+    [household.weekStartDay],
   )
 
   const setUnitSystem = useCallback((unitSystem: UnitSystem) => {
@@ -217,6 +222,23 @@ export function AppProvider({ children }: { children: ReactNode }) {
       return next
     })
   }, [])
+
+  const setRestock = useCallback((key: string, restock: boolean) => {
+    setShopState((prev) => {
+      const next = { ...prev, restock: { ...prev.restock, [key]: restock } }
+      saveShop(next)
+      return next
+    })
+  }, [])
+
+  const restore = useCallback(
+    (backup: string) => {
+      if (!restoreBackup(backup)) return false
+      loadSaved(rawRecipes)
+      return true
+    },
+    [loadSaved, rawRecipes],
+  )
 
   const addExtra = useCallback((label: string) => {
     const trimmed = label.trim()
@@ -306,21 +328,22 @@ export function AppProvider({ children }: { children: ReactNode }) {
     (slotId: string, portions: number) => {
       const slot = weekPlan.slots.find((s) => s.id === slotId)
       if (!slot) return
+      const startDay = planStartDay(weekPlan)
       const takenByOthers = new Set(
         weekPlan.slots.filter((s) => s.id !== slotId).flatMap((s) => s.coverDays),
       )
       setSlot(
         slotId,
         syncSlotFromPortions(
-          cookNightFromCover(slot.coverDays, household.weekStartDay),
+          cookNightFromCover(slot.coverDays, startDay),
           portions,
           household.peoplePerMeal,
-          household.weekStartDay,
+          startDay,
           takenByOthers,
         ),
       )
     },
-    [setSlot, weekPlan.slots, household.weekStartDay, household.peoplePerMeal],
+    [setSlot, weekPlan, household.peoplePerMeal],
   )
 
   /** Cooked too recently to plan again. */
@@ -374,7 +397,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       setWeekPlanState((prev) => {
         const day = firstFreeDay(
           prev.slots.flatMap((s) => s.coverDays),
-          household.weekStartDay,
+          planStartDay(prev),
         )
         if (day === null) return prev
         const slot: MealSlot = {
@@ -390,7 +413,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
         return next
       })
     },
-    [household.peoplePerMeal, household.weekStartDay],
+    [household.peoplePerMeal],
   )
 
   const removeMealThisWeek = useCallback((slotId: string) => {
@@ -424,11 +447,11 @@ export function AppProvider({ children }: { children: ReactNode }) {
     const check = () => {
       if (
         document.visibilityState === 'visible' &&
-        isPastWeek(weekPlan, household.weekStartDay)
+        isPastWeek(weekPlan)
       ) {
         // Another open copy may already have started this week
         const saved = loadWeekPlan(household)
-        if (isPastWeek(saved, household.weekStartDay)) startNextWeek()
+        if (isPastWeek(saved)) startNextWeek()
         else loadSaved(rawRecipes)
       }
     }
@@ -479,6 +502,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
     setUnitSystem,
     shop,
     setTicked,
+    setRestock,
+    restore,
     addExtra,
     removeExtra,
     addSauceToShop,

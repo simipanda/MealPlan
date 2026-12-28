@@ -19,9 +19,10 @@ User feedback only. 35 recipes are on trial (`trial: true`): when the user repor
 
 ## Latest
 
+- Shop grouped by Asda section with a cupboard check first, a "left to buy" count, ticked items under Got it, and Share list; cook mode keeps the screen on and ticks off steps; recipe notes; backup, restore and Send recipe notes in Settings
 - Photos shrunk from 19MB to about 9MB, with tiny copies for lists; new photos need `python scripts/shrink-photos.py`
-- Freeze report (28 Dec 2026): no real freeze found, worst pause ~0.2s at phone speed. Fixed taps that did nothing (Shop rows, recipe photos when picking, Randomise with every meal locked), changes lost mid-shuffle, a second open copy overwriting the plan; the app now switches to new versions while out of sight. Not checked on a real phone; awaiting which phone and what was tapped
-- Open: changing week-start day and back moves the plan a week ahead (needs a household decision)
+- Freeze report (28 Dec 2026): no real freeze found, worst pause ~0.2s at phone speed (latest Samsung Galaxy, home screen icon, tapping a dinner name on Plan). Fixed taps that did nothing (Shop rows, recipe photos when picking, Randomise with every meal locked), changes lost mid-shuffle, a second open copy overwriting the plan; the app now switches to new versions while out of sight. Not checked on a real phone; if it recurs, ask how long and whether every time
+- Week-start day in Settings applies from the next new week and no longer moves the current plan; changing it and back changes nothing. The empty new week appears as soon as the old one is over
 - Shop: "Clear / resync this week’s list" never touches the dinner plan; "Finish this week" moved to the bottom of Plan; extras carry over to the next week, sauces and ticks do not
 - Fourteen new trial recipes, incl. chicken pad thai (UK ingredient swaps); every recipe has a photo; the new ones use the source recipe's own photo, saved in the app and credited
 - Reliability pass: side choice survives reopening, next week's plan is no longer wiped at the changeover, last week's ticks clear, no-repeat works after finishing a week early, settings stick; old scripts and unused code removed; the publish step checks the macros
