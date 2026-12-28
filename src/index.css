@@ -42,6 +42,14 @@
   select,
   textarea {
     @apply outline-none;
+    /* Quick taps stay taps, never a double-tap zoom */
+    touch-action: manipulation;
+  }
+
+  /* Show at once that a tap landed */
+  button:active:not(:disabled),
+  a:active {
+    opacity: 0.7;
   }
 
   button:focus-visible,

@@ -13,7 +13,7 @@ Published data lives in `public/recipes.json`. Photos go under `public/images/re
 5. **Hit the protein floor** for dinners — about **35g protein per portion** (benchmark ~**125g raw chicken breast** or equivalent meat per person). Raise the meat grams in ingredients if short.
 6. **Calculate macros** — run `python scripts/recalc-macros.py`. Never type them by hand. A new ingredient name needs a row in `scripts/nutrition.json` first.
 7. **Set `proteinOptions` only when a meat swap is normal** for this house (same grams, different animal).
-8. **Always add a photo that shows this dish as written** (a test checks one is set). Use the source recipe's own photo (the page's `og:image`), saved at about 1000px as `public/images/recipes/{id}.jpg`, and record `imageCredit: { text, url }` (older recipes rely on the Original recipe link for credit). The app must work with no internet, so never point `image` or anything else the app loads at a live website. Look at it before publishing. If the source has none, use an openly licensed photo (CC BY, BY-SA, CC0) whose visible ingredients match, saved as `public/images/recipes/{id}.jpg`.
+8. **Always add a photo that shows this dish as written** (a test checks one is set). Use the source recipe's own photo (the page's `og:image`), saved at about 1000px as `public/images/recipes/{id}.jpg`, and record `imageCredit: { text, url }` (older recipes rely on the Original recipe link for credit). The app must work with no internet, so never point `image` or anything else the app loads at a live website. Look at it before publishing. If the source has none, use an openly licensed photo (CC BY, BY-SA, CC0) whose visible ingredients match, saved as `public/images/recipes/{id}.jpg`. Then run `python scripts/shrink-photos.py`: it makes the phone-sized `.webp` and list thumbnail, updates `image`, and removes the original.
 9. **Check in the app** — recipe detail shows amounts, method, macros; shop scales when the dish is on the plan; meat chips appear if swaps exist.
 
 **Done when:** the tests pass (`recipeBook.test.ts` checks the published book) and the recipe has ingredients with quantities, a usable method, meat + carb for dinners, ~35g protein/portion, full macros, the right default protein, swaps only if intentional, and a working image path.
@@ -46,7 +46,7 @@ Published data lives in `public/recipes.json`. Photos go under `public/images/re
 |---|---|
 | `sourceUrl` | Original page (opens as “Original recipe”) |
 | `trial` | `true` shows a "Trial" label. Set it on any new suggested recipe, linked or not. When the household has cooked it and approves, apply their changes and delete the field |
-| `image` | Path under `public/`, e.g. `images/recipes/foo.jpg` |
+| `image` | Path under `public/`, e.g. `images/recipes/foo.webp` (made by `scripts/shrink-photos.py`) |
 | `proteinOptions` | Extra proteins allowed as swaps, e.g. `["pork","white"]` |
 | `proteinOptionLabels` | Chip labels, e.g. `{ "white": "Turkey mince" }` |
 | `ahead` | Marinating or chilling before cooking: `{ label, minutes, best }`. `minutes` is the shortest wait that works (30 for marinades); `best` is the optional longer one |

@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { MealCard } from '../components/MealCard'
 import { WeekStrip } from '../components/WeekStrip'
 import { useApp } from '../context/AppContext'
@@ -87,11 +87,21 @@ export function PlanPage() {
     setSlot(slotId, synced)
   }
 
+  // The shuffle waits a moment, so use the plan as it is when it finishes
+  const latestRandomise = useRef(randomise)
+  useEffect(() => {
+    latestRandomise.current = randomise
+  }, [randomise])
+
   async function onRandomise() {
+    if (slots.every((s) => s.locked && s.recipeId)) {
+      setRandomiseNote('Every meal is locked. Unlock one to randomise it.')
+      return
+    }
     setSpinning(true)
     setRandomiseNote(null)
     await new Promise((r) => setTimeout(r, 520))
-    const { errors } = randomise()
+    const { errors } = latestRandomise.current()
     setSpinning(false)
     if (errors.length > 0) {
       setRandomiseNote(

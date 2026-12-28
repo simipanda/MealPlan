@@ -24,6 +24,11 @@ const KEYS = {
   oncePerWeekMigrated: 'mealplan.oncePerWeekMigrated',
 } as const
 
+/** Whether a browser storage change (null = everything) is this app's data. */
+export function isAppKey(key: string | null): boolean {
+  return key === null || (Object.values(KEYS) as string[]).includes(key)
+}
+
 function readJson<T>(key: string, fallback: T): T {
   try {
     const raw = localStorage.getItem(key)

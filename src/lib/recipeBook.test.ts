@@ -1,4 +1,4 @@
-import { existsSync, readFileSync } from 'node:fs'
+import { existsSync, readFileSync, statSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import type { Recipe } from '../types'
 import { portionMacros } from './macros'
@@ -67,9 +67,11 @@ describe.each(book.map((r) => [r.id, r] as const))('recipe book: %s', (_id, reci
     expect(text.match(/juice of \{/g)?.length ?? 0).toBe(squeezed.length)
   })
 
-  it('has a photo saved in the app', () => {
-    expect(recipe.image).toBeTruthy()
-    expect(existsSync(`public/${recipe.image!.split('?')[0]}`)).toBe(true)
+  it('has a phone-sized photo saved in the app (run scripts/shrink-photos.py)', () => {
+    expect(recipe.image).toMatch(/^images\/recipes\/[^/]+\.webp$/)
+    expect(statSync(`public/${recipe.image}`).size).toBeLessThan(350_000)
+    const thumb = recipe.image!.replace('recipes/', 'recipes/thumbs/')
+    expect(existsSync(`public/${thumb}`)).toBe(true)
   })
 
   it('shows any wait of 30 minutes or more', () => {

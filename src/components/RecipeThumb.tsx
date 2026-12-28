@@ -22,6 +22,11 @@ function resolveImageUrl(image: string): string | null {
   return `${base}${path}`
 }
 
+/** Lists use the small copy made by scripts/shrink-photos.py. */
+function thumbPath(image: string): string {
+  return image.replace(/([^/]+)$/, 'thumbs/$1')
+}
+
 export function RecipeThumb({
   title,
   protein,
@@ -31,13 +36,15 @@ export function RecipeThumb({
 }: Props) {
   const [failed, setFailed] = useState(false)
   const colour = PROTEIN_PLACEHOLDER[protein]
-  const src = image ? resolveImageUrl(image) : null
+  const src = image
+    ? resolveImageUrl(size === 'sm' ? thumbPath(image) : image)
+    : null
   const showImage = Boolean(src) && !failed
 
   return (
     <div
       className={[
-        'relative shrink-0 overflow-hidden rounded-xl',
+        'relative shrink-0 overflow-hidden rounded-xl bg-cream-dark',
         SIZE_CLASS[size],
         className,
       ].join(' ')}
@@ -48,7 +55,8 @@ export function RecipeThumb({
           src={src!}
           alt=""
           className="h-full w-full object-cover"
-          loading="lazy"
+          loading={size === 'sm' ? 'lazy' : 'eager'}
+          decoding="async"
           onError={() => setFailed(true)}
         />
       ) : (

@@ -20,6 +20,7 @@ import { defaultCarbSideId } from '../lib/carbSides'
 import { manualPickStatus, randomiseUnlockedSlots } from '../lib/randomise'
 import {
   EMPTY_SHOP,
+  isAppKey,
   loadHistory,
   loadHousehold,
   loadPrefs,
@@ -113,6 +114,27 @@ export function AppProvider({ children }: { children: ReactNode }) {
   >({})
   const [history, setHistoryState] = useState<PlanHistoryEntry[]>([])
 
+  /** Show what is saved on this phone. */
+  const loadSaved = useCallback((book: Recipe[]) => {
+    const hh = loadHousehold()
+    const known = new Set(book.map((r) => r.id))
+    const plan = loadWeekPlan(hh)
+    setHouseholdState(hh)
+    setWeekPlanState({
+      ...plan,
+      // A recipe removed from the book leaves its meal free to pick again
+      slots: plan.slots.map((s) =>
+        s.recipeId && !known.has(s.recipeId)
+          ? { ...s, recipeId: null, locked: false }
+          : s,
+      ),
+    })
+    setPrefsState(loadPrefs())
+    setShopState(loadShop())
+    setTagOverridesState(loadTagOverrides())
+    setHistoryState(loadHistory())
+  }, [])
+
   useEffect(() => {
     let cancelled = false
     async function boot() {
@@ -120,24 +142,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
         const loaded = await loadRecipes(import.meta.env.BASE_URL)
         if (cancelled) return
 
-        const hh = loadHousehold()
-        const known = new Set(loaded.map((r) => r.id))
-        const plan = loadWeekPlan(hh)
         setRawRecipes(loaded)
-        setHouseholdState(hh)
-        setWeekPlanState({
-          ...plan,
-          // A recipe removed from the book leaves its meal free to pick again
-          slots: plan.slots.map((s) =>
-            s.recipeId && !known.has(s.recipeId)
-              ? { ...s, recipeId: null, locked: false }
-              : s,
-          ),
-        })
-        setPrefsState(loadPrefs())
-        setShopState(loadShop())
-        setTagOverridesState(loadTagOverrides())
-        setHistoryState(loadHistory())
+        loadSaved(loaded)
         // Ask the phone not to clear the plan and ratings to free up space
         void navigator.storage?.persist?.()
         setReady(true)
@@ -152,7 +158,17 @@ export function AppProvider({ children }: { children: ReactNode }) {
     return () => {
       cancelled = true
     }
-  }, [])
+  }, [loadSaved])
+
+  // A second open copy (browser tab and home screen app) must not save old data
+  useEffect(() => {
+    if (!ready || error) return
+    const onStorage = (e: StorageEvent) => {
+      if (isAppKey(e.key)) loadSaved(rawRecipes)
+    }
+    window.addEventListener('storage', onStorage)
+    return () => window.removeEventListener('storage', onStorage)
+  }, [ready, error, rawRecipes, loadSaved])
 
   const recipes = useMemo(
     () => mergeAllRecipes(rawRecipes, tagOverrides),
@@ -410,13 +426,16 @@ export function AppProvider({ children }: { children: ReactNode }) {
         document.visibilityState === 'visible' &&
         isPastWeek(weekPlan, household.weekStartDay)
       ) {
-        startNextWeek()
+        // Another open copy may already have started this week
+        const saved = loadWeekPlan(household)
+        if (isPastWeek(saved, household.weekStartDay)) startNextWeek()
+        else loadSaved(rawRecipes)
       }
     }
     check()
     document.addEventListener('visibilitychange', check)
     return () => document.removeEventListener('visibilitychange', check)
-  }, [ready, error, weekPlan, household.weekStartDay, startNextWeek])
+  }, [ready, error, weekPlan, household, startNextWeek, rawRecipes, loadSaved])
 
   const randomise = useCallback(() => {
     const { slots, errors } = randomiseUnlockedSlots(

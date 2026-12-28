@@ -446,7 +446,7 @@ export function RecipesPage() {
             <li key={recipe.id}>
               <div
                 className={[
-                  'relative flex gap-3 rounded-2xl border p-3',
+                  'relative rounded-2xl border',
                   blocked && blockStyle
                     ? blockStyle.card
                     : current
@@ -465,13 +465,6 @@ export function RecipesPage() {
                   </button>
                 )}
 
-                <RecipeThumb
-                  title={recipe.title}
-                  protein={recipe.protein}
-                  image={recipe.image}
-                  size="sm"
-                />
-
                 <button
                   type="button"
                   disabled={blocked}
@@ -479,11 +472,22 @@ export function RecipesPage() {
                     if (!blocked) onAssign(recipe.id)
                   }}
                   className={[
-                    'flex min-w-0 flex-1 flex-col text-left',
-                    canOverride ? 'pr-16' : '',
+                    'flex w-full gap-3 p-3 text-left',
                     blocked ? 'cursor-not-allowed' : '',
                   ].join(' ')}
                 >
+                  <RecipeThumb
+                    title={recipe.title}
+                    protein={recipe.protein}
+                    image={recipe.image}
+                    size="sm"
+                  />
+                  <span
+                    className={[
+                      'flex min-w-0 flex-1 flex-col',
+                      canOverride ? 'pr-16' : '',
+                    ].join(' ')}
+                  >
                   <span
                     className={[
                       'font-display text-xl leading-tight',
@@ -510,6 +514,7 @@ export function RecipesPage() {
                       Currently selected — tap to keep
                     </span>
                   )}
+                  </span>
                 </button>
               </div>
             </li>

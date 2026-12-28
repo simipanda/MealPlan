@@ -149,7 +149,7 @@
       "Soak {couscous} couscous in the same volume of boiling water, covered, for 5 minutes. Fluff and serve with the tagine, coriander and {almonds} toasted almonds."
     ],
     "caloriesPerPortion": 771,
-    "image": "images/recipes/chicken-tagine.jpg",
+    "image": "images/recipes/chicken-tagine.webp",
     "proteinPerPortionG": 45,
     "carbsPerPortionG": 78,
     "fatPerPortionG": 31
@@ -248,7 +248,7 @@
       "Serve with your chosen side carb."
     ],
     "caloriesPerPortion": 726,
-    "image": "images/recipes/tuscan-chicken.jpg",
+    "image": "images/recipes/tuscan-chicken.webp",
     "proteinPerPortionG": 50,
     "carbsPerPortionG": 10,
     "fatPerPortionG": 54,
@@ -449,7 +449,7 @@
       "Top with sesame seeds and sliced spring onion. Serve straight away with your chosen side carb."
     ],
     "caloriesPerPortion": 425,
-    "image": "images/recipes/chinese-lemon-chicken.jpg",
+    "image": "images/recipes/chinese-lemon-chicken.webp",
     "proteinPerPortionG": 39,
     "carbsPerPortionG": 38,
     "fatPerPortionG": 13,
@@ -618,7 +618,7 @@
       "Cook on low for 8 hours until the pork falls apart. Shred with two forks and mix back into the sauce.",
       "Warm {wraps} wrap[s] and fill with pork, {slaw} coleslaw and {crispy} crispy onions."
     ],
-    "image": "images/recipes/pulled-pork-wraps.png",
+    "image": "images/recipes/pulled-pork-wraps.webp",
     "caloriesPerPortion": 697,
     "proteinPerPortionG": 42,
     "carbsPerPortionG": 58,
@@ -743,7 +743,7 @@
       "Add most of the sesame seeds, toss until glossy, and top with the rest."
     ],
     "caloriesPerPortion": 615,
-    "image": "images/recipes/chicken-japchae.jpg",
+    "image": "images/recipes/chicken-japchae.webp",
     "proteinPerPortionG": 40,
     "carbsPerPortionG": 80,
     "fatPerPortionG": 15
@@ -866,7 +866,7 @@
       "Stir in {spinach} spinach, {lime} lime juice and {sugar} brown sugar until the spinach wilts. Taste, scatter with coriander and serve over the rice."
     ],
     "caloriesPerPortion": 665,
-    "image": "images/recipes/thai-chicken-coconut-curry.jpg",
+    "image": "images/recipes/thai-chicken-coconut-curry.webp",
     "proteinPerPortionG": 37,
     "carbsPerPortionG": 73,
     "fatPerPortionG": 25
@@ -1025,7 +1025,7 @@
       "Add {chicken} chicken in bite-sized pieces, {beans} halved green beans and {spinach} spinach. Cook for 8–12 minutes until the chicken is cooked through.",
       "Finish with coriander and lime wedges. Serve with your chosen side carb."
     ],
-    "image": "images/recipes/south-indian-chicken-lentil-curry.jpg",
+    "image": "images/recipes/south-indian-chicken-lentil-curry.webp",
     "caloriesPerPortion": 612,
     "proteinPerPortionG": 51,
     "carbsPerPortionG": 39,
@@ -1170,7 +1170,7 @@
       "Take off the heat, stir in {roux} broken-up curry roux until dissolved, then simmer for 5 minutes until glossy.",
       "Return the beef for 1–2 minutes and serve over the rice."
     ],
-    "image": "images/recipes/sukiyaki-curry.jpg",
+    "image": "images/recipes/sukiyaki-curry.webp",
     "caloriesPerPortion": 701,
     "proteinPerPortionG": 47,
     "carbsPerPortionG": 81,
@@ -1276,7 +1276,7 @@
       "Season with {fish} fish sauce and {sugar} brown sugar. Off the heat, stir in torn basil and {lime} lime juice, which together stand in for Thai basil.",
       "Top with sliced chilli and serve over the rice."
     ],
-    "image": "images/recipes/patang-curry.jpg",
+    "image": "images/recipes/patang-curry.webp",
     "caloriesPerPortion": 694,
     "proteinPerPortionG": 41,
     "carbsPerPortionG": 65,
@@ -1381,7 +1381,7 @@
       "Off the heat, add {lime} lime juice. Taste; it should be hot, sour and salty. Scatter with coriander.",
       "Serve with your chosen side carb."
     ],
-    "image": "images/recipes/tom-yum.jpg",
+    "image": "images/recipes/tom-yum.webp",
     "caloriesPerPortion": 245,
     "proteinPerPortionG": 42,
     "carbsPerPortionG": 8,
@@ -1517,7 +1517,7 @@
       "Add {cabbage} sliced cabbage and {tofu} cubed tofu for 4 minutes. Season with {fish} fish sauce, {soy*1/2} soy sauce and {wpepper*1/2} white pepper.",
       "Finish with {spring} sliced spring onion[s] and coriander. Serve with your chosen side carb."
     ],
-    "image": "images/recipes/clear-mince-soup.jpg",
+    "image": "images/recipes/clear-mince-soup.webp",
     "caloriesPerPortion": 299,
     "proteinPerPortionG": 41,
     "carbsPerPortionG": 9,
@@ -1670,7 +1670,7 @@
       "Season with {fish} fish sauce and {soy*1/2} soy sauce. Top with {spring} sliced spring onion[s] and coriander.",
       "Serve with your chosen side carb."
     ],
-    "image": "images/recipes/tom-jeid.jpg",
+    "image": "images/recipes/tom-jeid.webp",
     "caloriesPerPortion": 313,
     "proteinPerPortionG": 43,
     "carbsPerPortionG": 6,
@@ -1813,7 +1813,7 @@
       "Stir in {fish} fish sauce, {chilli} chilli flakes and {ricepowder} toasted rice powder. Off the heat, add {lime} lime juice.",
       "Top with {shallots} sliced shallot[s], coriander and mint. Serve with the rice."
     ],
-    "image": "images/recipes/tom-saab.jpg",
+    "image": "images/recipes/tom-saab.webp",
     "caloriesPerPortion": 505,
     "proteinPerPortionG": 42,
     "carbsPerPortionG": 64,
@@ -1936,7 +1936,7 @@
       "Cook {noodles} noodles following the pack, drain and divide between bowls.",
       "Ladle over the curry. Top with {greens} pickled greens, {shallots} sliced shallot[s], coriander, {chillioil} chilli oil and lime wedges."
     ],
-    "image": "images/recipes/khao-soi.jpg",
+    "image": "images/recipes/khao-soi.webp",
     "caloriesPerPortion": 741,
     "proteinPerPortionG": 43,
     "carbsPerPortionG": 59,
@@ -2035,7 +2035,7 @@
       "Stir in {honey} honey and {lime} lime juice until glazed. Scatter with coriander.",
       "Serve with your chosen side carb."
     ],
-    "image": "images/recipes/chicken-bites.jpg",
+    "image": "images/recipes/chicken-bites.webp",
     "caloriesPerPortion": 265,
     "proteinPerPortionG": 34,
     "carbsPerPortionG": 12,
@@ -2167,7 +2167,7 @@
       "Thin with {milk} milk, a little at a time.",
       "Chill before serving. Keeps for 5 days in the fridge. One portion is about 2 tablespoonfuls."
     ],
-    "image": "images/recipes/cilantro-lime-dressing.jpg",
+    "image": "images/recipes/cilantro-lime-dressing.webp",
     "caloriesPerPortion": 142,
     "catalog": "sauce",
     "proteinPerPortionG": 1,
@@ -2266,7 +2266,7 @@
       "Stir in {peas} peas, cover and cook for 5 minutes until the rice is tender and the chicken is cooked through."
     ],
     "caloriesPerPortion": 450,
-    "image": "images/recipes/peri-peri-chicken-rice.jpg",
+    "image": "images/recipes/peri-peri-chicken-rice.webp",
     "proteinPerPortionG": 45,
     "carbsPerPortionG": 54,
     "fatPerPortionG": 6
@@ -2364,7 +2364,7 @@
       "Off the heat, stir in {parmesan} grated Parmesan."
     ],
     "caloriesPerPortion": 768,
-    "image": "images/recipes/marry-me-chicken-orzo.jpg",
+    "image": "images/recipes/marry-me-chicken-orzo.webp",
     "proteinPerPortionG": 56,
     "carbsPerPortionG": 55,
     "fatPerPortionG": 36
@@ -2501,7 +2501,7 @@
       "Cook {rice} rice following the pack. Stir coriander through the curry and serve."
     ],
     "caloriesPerPortion": 623,
-    "image": "images/recipes/slow-cooker-chicken-curry.jpg",
+    "image": "images/recipes/slow-cooker-chicken-curry.webp",
     "proteinPerPortionG": 37,
     "carbsPerPortionG": 76,
     "fatPerPortionG": 19
@@ -2624,7 +2624,7 @@
       "Pile onto {flatbreads} warm flatbread[s] with lettuce, sliced tomato, red onion and the yoghurt sauce."
     ],
     "caloriesPerPortion": 720,
-    "image": "images/recipes/chicken-shawarma.jpg",
+    "image": "images/recipes/chicken-shawarma.webp",
     "proteinPerPortionG": 49,
     "carbsPerPortionG": 50,
     "fatPerPortionG": 36,
@@ -2747,7 +2747,7 @@
       "Bring to a bubble, then simmer on low, uncovered, for 15 minutes until the chicken is cooked through and the sauce is thick.",
       "Top with coriander and the flaked almonds. Serve with your chosen side carb."
     ],
-    "image": "images/recipes/chicken-passanda.jpg",
+    "image": "images/recipes/chicken-passanda.webp",
     "caloriesPerPortion": 581,
     "proteinPerPortionG": 46,
     "carbsPerPortionG": 16,
@@ -2903,7 +2903,7 @@
       "Turn off the heat and leave covered for 10 minutes. Stir through {coriander*1/2} chopped coriander. Top with the rest and {almonds} toasted almonds."
     ],
     "caloriesPerPortion": 625,
-    "image": "images/recipes/chicken-biryani.jpg",
+    "image": "images/recipes/chicken-biryani.webp",
     "proteinPerPortionG": 48,
     "carbsPerPortionG": 79,
     "fatPerPortionG": 13
@@ -3087,7 +3087,7 @@
       "On low, melt in {cheddar} grated Cheddar, then {parmesan} grated Parmesan.",
       "Stir in {lime*1/2} lime juice, the chicken, asparagus, {peas} peas and pasta. Loosen with the pasta water if needed."
     ],
-    "image": "images/recipes/chipotle-chicken-pasta.jpg",
+    "image": "images/recipes/chipotle-chicken-pasta.webp",
     "caloriesPerPortion": 748,
     "proteinPerPortionG": 40,
     "carbsPerPortionG": 75,
@@ -3174,7 +3174,7 @@
       "Return the chicken, spoon over the sauce and scatter with parsley. Serve with your chosen side carb."
     ],
     "caloriesPerPortion": 255,
-    "image": "images/recipes/creamy-mushroom-chicken.jpg",
+    "image": "images/recipes/creamy-mushroom-chicken.webp",
     "proteinPerPortionG": 36,
     "carbsPerPortionG": 3,
     "fatPerPortionG": 11,
@@ -3359,7 +3359,7 @@
       "Divide the noodles and stock between bowls. Top with pork, eggs, carrot, spring onions, coriander, {sesameoil} sesame oil and sesame seeds."
     ],
     "caloriesPerPortion": 599,
-    "image": "images/recipes/quick-pork-ramen.jpg",
+    "image": "images/recipes/quick-pork-ramen.webp",
     "proteinPerPortionG": 44,
     "carbsPerPortionG": 63,
     "fatPerPortionG": 19,
@@ -3476,7 +3476,7 @@
       "Serve the chicken on the rice, topped with the pickled onion and coriander."
     ],
     "caloriesPerPortion": 704,
-    "image": "images/recipes/curried-chicken-golden-rice.jpg",
+    "image": "images/recipes/curried-chicken-golden-rice.webp",
     "proteinPerPortionG": 47,
     "carbsPerPortionG": 48,
     "fatPerPortionG": 36
@@ -3664,7 +3664,7 @@
       "Add the mince to the pasta with {jalapenos} jalapeños, {greenpepper} chopped green pepper[s], {beans} drained black beans, {corn} sweetcorn, {tomatoes} halved tomatoes, {cheddar} cubed Cheddar, {onion} chopped red onion[s] and the coriander.",
       "Add the bacon and the rest of the dressing just before serving. Good chilled or warm."
     ],
-    "image": "images/recipes/cowboy-pasta-salad.jpg",
+    "image": "images/recipes/cowboy-pasta-salad.webp",
     "proteinOptions": [
       "pork",
       "white"
@@ -3829,7 +3829,7 @@
       "Boil {eggs} egg[s] for 6½ minutes, cool, peel and halve.",
       "Cook {noodles} noodles following the pack and drain. Ladle over the broth and top with egg, {corn} sweetcorn, spring onion greens and {chillioil} chilli oil."
     ],
-    "image": "images/recipes/easiest-ramen.jpg",
+    "image": "images/recipes/easiest-ramen.webp",
     "proteinOptions": [
       "pork",
       "white"
@@ -3864,7 +3864,7 @@
     "indulgence": "medium",
     "kidFriendly": true,
     "sourceUrl": "https://www.bbcgoodfood.com/recipes/classic-lasagne-0",
-    "image": "images/recipes/classic-lasagne.jpg",
+    "image": "images/recipes/classic-lasagne.webp",
     "ingredients": [
       {
         "key": "oil",
@@ -4071,7 +4071,7 @@
       "Taste and season, then rest off the heat with the lid on for 10 minutes. Serve with {soured} soured cream and your chosen side carb."
     ],
     "caloriesPerPortion": 389,
-    "image": "images/recipes/chilli-con-carne-recipe.jpg",
+    "image": "images/recipes/chilli-con-carne-recipe.webp",
     "proteinPerPortionG": 35,
     "carbsPerPortionG": 24,
     "fatPerPortionG": 17,
@@ -4224,7 +4224,7 @@
       "Return the chicken. Stir in {rice} rice, {tomatoes} plum tomatoes and {stock} stock. Cover and simmer over a medium heat for 20–25 minutes until the rice is tender."
     ],
     "caloriesPerPortion": 565,
-    "image": "images/recipes/chicken-chorizo-jambalaya.jpg",
+    "image": "images/recipes/chicken-chorizo-jambalaya.webp",
     "proteinPerPortionG": 40,
     "carbsPerPortionG": 63,
     "fatPerPortionG": 17
@@ -4334,7 +4334,7 @@
       "Warm {tortillas} tortilla[s]. Fill with peppers, onion, chicken, sliced avocado and {soured} soured cream. Squeeze over the lime wedges."
     ],
     "caloriesPerPortion": 859,
-    "image": "images/recipes/chicken-fajitas.jpg",
+    "image": "images/recipes/chicken-fajitas.webp",
     "proteinPerPortionG": 45,
     "carbsPerPortionG": 64,
     "fatPerPortionG": 47,
@@ -4436,7 +4436,7 @@
       "Cook {pasta} tagliatelle following the pack, drain and stir into the sauce with half the parsley. Top with the rest."
     ],
     "caloriesPerPortion": 933,
-    "image": "images/recipes/speedy-sausage-stroganoff-tagliatelle.jpg",
+    "image": "images/recipes/speedy-sausage-stroganoff-tagliatelle.webp",
     "proteinPerPortionG": 38,
     "carbsPerPortionG": 67,
     "fatPerPortionG": 57
@@ -4533,7 +4533,7 @@
       "On a low heat, stir in {soured} soured cream until just simmering. Scatter with parsley and serve with your chosen side carb."
     ],
     "caloriesPerPortion": 387,
-    "image": "images/recipes/chicken-stroganoff.jpg",
+    "image": "images/recipes/chicken-stroganoff.webp",
     "proteinPerPortionG": 42,
     "carbsPerPortionG": 12,
     "fatPerPortionG": 19,
@@ -4681,7 +4681,7 @@
       "Toss with the spaghetti, a splash of pasta water and the broccoli. Season to taste."
     ],
     "caloriesPerPortion": 742,
-    "image": "images/recipes/prawn-harissa-spaghetti.jpg",
+    "image": "images/recipes/prawn-harissa-spaghetti.webp",
     "proteinPerPortionG": 41,
     "carbsPerPortionG": 77,
     "fatPerPortionG": 30
@@ -4781,7 +4781,7 @@
       "Lift out the chicken and boil the sauce for 10 minutes until syrupy. Return the chicken and serve with your chosen side carb."
     ],
     "caloriesPerPortion": 425,
-    "image": "images/recipes/one-pot-chicken-chasseur.jpg",
+    "image": "images/recipes/one-pot-chicken-chasseur.webp",
     "proteinPerPortionG": 35,
     "carbsPerPortionG": 6,
     "fatPerPortionG": 29,
@@ -4954,7 +4954,7 @@
       "Add the sauce and bubble for 2 minutes. Return the beef and toss to coat.",
       "Heat {rice} egg fried rice following the pack. Top the beef with sesame seeds and the remaining spring onions and chilli."
     ],
-    "image": "images/recipes/sticky-chilli-beef.jpg",
+    "image": "images/recipes/sticky-chilli-beef.webp",
     "proteinPerPortionG": 42,
     "carbsPerPortionG": 72,
     "fatPerPortionG": 29
@@ -5066,7 +5066,7 @@
       "Return the chicken and cook uncovered for 15 minutes until cooked through. Scatter with parsley and serve with your chosen side carb."
     ],
     "caloriesPerPortion": 259,
-    "image": "images/recipes/lighter-chicken-cacciatore.jpg",
+    "image": "images/recipes/lighter-chicken-cacciatore.webp",
     "proteinPerPortionG": 40,
     "carbsPerPortionG": 9,
     "fatPerPortionG": 7,
@@ -5238,7 +5238,7 @@
       "Stir through the coriander. Serve with {chutney} mango chutney and your chosen side carb."
     ],
     "caloriesPerPortion": 298,
-    "image": "images/recipes/chicken-madras.jpg",
+    "image": "images/recipes/chicken-madras.webp",
     "proteinPerPortionG": 41,
     "carbsPerPortionG": 20,
     "fatPerPortionG": 6,
@@ -5380,7 +5380,7 @@
       "Serve with your chosen side carb."
     ],
     "caloriesPerPortion": 439,
-    "image": "images/recipes/herbed-honey-mustard-chicken.jpg",
+    "image": "images/recipes/herbed-honey-mustard-chicken.webp",
     "proteinPerPortionG": 35,
     "carbsPerPortionG": 14,
     "fatPerPortionG": 27,
@@ -5523,7 +5523,7 @@
       "Drain the spaghetti and return it to the hot pan off the heat. Quickly toss in the egg mix, then the pancetta, garlic and all the fat, until smooth and creamy. Serve straight away."
     ],
     "caloriesPerPortion": 876,
-    "image": "images/recipes/learn-to-make-spaghetti-carbonara.jpg",
+    "image": "images/recipes/learn-to-make-spaghetti-carbonara.webp",
     "proteinPerPortionG": 37,
     "carbsPerPortionG": 74,
     "fatPerPortionG": 48
@@ -5653,7 +5653,7 @@
       "Squeeze the roasted lime over the chicken and serve with the rice and peas."
     ],
     "caloriesPerPortion": 743,
-    "image": "images/recipes/jerk-chicken-rice-peas.jpg",
+    "image": "images/recipes/jerk-chicken-rice-peas.webp",
     "proteinPerPortionG": 46,
     "carbsPerPortionG": 52,
     "fatPerPortionG": 39,
@@ -5769,7 +5769,7 @@
       "Cook {spaghetti} spaghetti for the last 15 minutes and drain. Top with the meatballs, the rest of the parsley and {parmesan} grated Parmesan."
     ],
     "caloriesPerPortion": 768,
-    "image": "images/recipes/meatballs-spaghetti.jpg",
+    "image": "images/recipes/meatballs-spaghetti.webp",
     "proteinPerPortionG": 46,
     "carbsPerPortionG": 74,
     "fatPerPortionG": 32
@@ -5867,7 +5867,7 @@
       "Drain the pasta and finish it in the sauce for 2 minutes. Stir in {parmesan} grated Parmesan and the juice of {lemon} lemon[s] (or {lemon:juice} bottled) for 1 minute. Scatter with parsley."
     ],
     "caloriesPerPortion": 655,
-    "image": "images/recipes/cajun-chicken-one-pot.jpg",
+    "image": "images/recipes/cajun-chicken-one-pot.webp",
     "proteinPerPortionG": 38,
     "carbsPerPortionG": 65,
     "fatPerPortionG": 27
@@ -6017,7 +6017,7 @@
       "Cook {spaghetti} spaghetti following the pack. Serve with the sauce and the remaining basil."
     ],
     "caloriesPerPortion": 598,
-    "image": "images/recipes/best-spaghetti-bolognese-recipe.jpg",
+    "image": "images/recipes/best-spaghetti-bolognese-recipe.webp",
     "proteinPerPortionG": 41,
     "carbsPerPortionG": 68,
     "fatPerPortionG": 18
@@ -6121,7 +6121,7 @@
       "Grill for 3 minutes until golden. Top with the last of the basil and serve with the salad."
     ],
     "caloriesPerPortion": 546,
-    "image": "images/recipes/chorizo-mozzarella-gnocchi-bake.jpg",
+    "image": "images/recipes/chorizo-mozzarella-gnocchi-bake.webp",
     "proteinPerPortionG": 42,
     "carbsPerPortionG": 54,
     "fatPerPortionG": 18
@@ -6207,7 +6207,7 @@
       "Spoon over the kept chimichurri and serve with your chosen side carb."
     ],
     "caloriesPerPortion": 486,
-    "image": "images/recipes/chimichurri-chicken-thighs-2.jpg",
+    "image": "images/recipes/chimichurri-chicken-thighs-2.webp",
     "proteinPerPortionG": 34,
     "carbsPerPortionG": 2,
     "fatPerPortionG": 38,
@@ -6387,7 +6387,7 @@
       "Cook {garlic} chopped garlic and {tomatoes} halved tomatoes for 2 minutes. Add {cream} cream, {parmesan} grated Parmesan and {120ml} pasta water. Simmer for 3 minutes, then wilt in {spinach} spinach.",
       "Toss in the pasta, chicken and bacon, loosening with more pasta water if needed. Top with basil."
     ],
-    "image": "images/recipes/tuscan-chicken-pasta.jpg",
+    "image": "images/recipes/tuscan-chicken-pasta.webp",
     "proteinPerPortionG": 54,
     "carbsPerPortionG": 65,
     "fatPerPortionG": 32
@@ -6515,7 +6515,7 @@
       "Heat the oven to 200°C / 180°C fan. Layer the meat sauce, {sheets} lasagne sheets and {white} white sauce three times, finishing with white sauce. Top with {parmesan} grated Parmesan and {mozzarella} mozzarella.",
       "Bake for 40–45 minutes until bubbling and piping hot."
     ],
-    "image": "images/recipes/simple-lasagne-adam.jpg",
+    "image": "images/recipes/simple-lasagne-adam.webp",
     "proteinPerPortionG": 51,
     "carbsPerPortionG": 55,
     "fatPerPortionG": 33
@@ -6644,7 +6644,7 @@
       "Heat the oven to 220°C / 200°C fan. Divide the filling between {tortillas} tortilla[s], roll up and pack seam-side down in an oiled dish.",
       "Scatter with {jalapenos} jalapeños and {cheddar} grated Cheddar. Bake covered with foil for 10 minutes, then uncovered for 10 minutes until golden. Serve with {soured} soured cream."
     ],
-    "image": "images/recipes/beef-enchiladas.jpg",
+    "image": "images/recipes/beef-enchiladas.webp",
     "proteinPerPortionG": 51,
     "carbsPerPortionG": 54,
     "fatPerPortionG": 36
@@ -6743,7 +6743,7 @@
       "Warm {wraps} wrap[s]. Divide the filling and {cheese} grated Cheddar between them, roll up burrito-style and mist with oil.",
       "Air-fry in batches for 4–6 minutes, flip, mist again and cook for 2–4 minutes until golden."
     ],
-    "image": "images/recipes/air-fryer-chimichangas.jpg",
+    "image": "images/recipes/air-fryer-chimichangas.webp",
     "proteinPerPortionG": 37,
     "carbsPerPortionG": 38,
     "fatPerPortionG": 24
@@ -6855,7 +6855,7 @@
       "Warm {tortillas} tortilla[s]. Shred the lettuce, dice the fresh tomatoes and grate the Cheddar.",
       "Fill the tortillas and top with the salad, cheese, {soured} soured cream and {salsa} salsa."
     ],
-    "image": "images/recipes/mexican-spice-sachet-tacos.jpg",
+    "image": "images/recipes/mexican-spice-sachet-tacos.webp",
     "proteinPerPortionG": 46,
     "carbsPerPortionG": 62,
     "fatPerPortionG": 30,
@@ -6984,7 +6984,7 @@
       "Off the heat, tear in the basil and stir in the juice of {lime} lime[s] (or {lime:juice} bottled), which together stand in for Thai basil.",
       "Fry {eggs} egg[s] in {oil*1/2} oil. Serve the mince over the rice with an egg on each plate."
     ],
-    "image": "images/recipes/holy-basil-mince-stir-fry.jpg",
+    "image": "images/recipes/holy-basil-mince-stir-fry.webp",
     "proteinPerPortionG": 43,
     "carbsPerPortionG": 64,
     "fatPerPortionG": 19,
@@ -7091,7 +7091,7 @@
       "Add {broccoli} broccoli to the tray for the last 10 minutes.",
       "Scatter with sliced spring onions and sesame seeds. Serve with the rice."
     ],
-    "image": "images/recipes/gochujang-chicken.jpg",
+    "image": "images/recipes/gochujang-chicken.webp",
     "proteinPerPortionG": 44,
     "carbsPerPortionG": 74,
     "fatPerPortionG": 19,
@@ -7188,7 +7188,7 @@
       "Heat {oil} oil in a very hot pan. Fry the beef, onion and {carrot} thinly sliced carrot[s] in batches until caramelised.",
       "Top with sliced spring onions and serve over the rice."
     ],
-    "image": "images/recipes/bulgogi-beef.jpg",
+    "image": "images/recipes/bulgogi-beef.webp",
     "proteinPerPortionG": 38,
     "carbsPerPortionG": 72,
     "fatPerPortionG": 13,
@@ -7297,7 +7297,7 @@
       "Whisk {chillioil} chilli oil, {soy} soy sauce, {vinegar} rice vinegar, {peanut} peanut butter, {stock} hot stock and {sugar} sugar.",
       "Toss the noodles and pak choi with the sauce and pork, loosening with noodle water. Top with sliced spring onions."
     ],
-    "image": "images/recipes/dan-dan-pork-noodles.jpg",
+    "image": "images/recipes/dan-dan-pork-noodles.webp",
     "proteinPerPortionG": 41,
     "carbsPerPortionG": 58,
     "fatPerPortionG": 25,
@@ -7407,7 +7407,7 @@
       "Mix {yoghurt} yoghurt with grated cucumber, the juice of {lemon} lemon[s] (or {lemon:juice} bottled) and {salt*1/4} salt.",
       "Serve with the sauce, salad and your chosen side carb."
     ],
-    "image": "images/recipes/lamb-kofta.jpg",
+    "image": "images/recipes/lamb-kofta.webp",
     "proteinPerPortionG": 34,
     "carbsPerPortionG": 8,
     "fatPerPortionG": 23,
@@ -7555,7 +7555,7 @@
       "Add {prawns} prawns and {salt} salt. Cook for 3–5 minutes until pink.",
       "Stir in the juice of {lemon} lemon[s] (or {lemon:juice} bottled) and toss through the parsley. Serve with the bread and salad."
     ],
-    "image": "images/recipes/chilli-garlic-prawns.jpg",
+    "image": "images/recipes/chilli-garlic-prawns.webp",
     "proteinPerPortionG": 39,
     "carbsPerPortionG": 45,
     "fatPerPortionG": 15,
@@ -7628,7 +7628,7 @@
       "Roast for 12–15 minutes until just cooked. Steam {broccoli} broccoli alongside.",
       "Serve over the rice, topped with sliced spring onions."
     ],
-    "image": "images/recipes/miso-salmon.jpg",
+    "image": "images/recipes/miso-salmon.webp",
     "proteinPerPortionG": 40,
     "carbsPerPortionG": 64,
     "fatPerPortionG": 24,
@@ -7752,7 +7752,7 @@
       "Add {tomatoes} chopped tomatoes and simmer for 15 minutes. Stir in {peas} peas for 5 minutes.",
       "Scatter with coriander and serve over the rice."
     ],
-    "image": "images/recipes/keema.jpg",
+    "image": "images/recipes/keema.webp",
     "proteinPerPortionG": 40,
     "carbsPerPortionG": 69,
     "fatPerPortionG": 14,
@@ -7853,7 +7853,7 @@
       "Roast for 35–40 minutes until the chicken is cooked through and the potatoes are tender.",
       "Serve with {yoghurt} yoghurt."
     ],
-    "image": "images/recipes/harissa-chicken-traybake.jpg",
+    "image": "images/recipes/harissa-chicken-traybake.webp",
     "proteinPerPortionG": 44,
     "carbsPerPortionG": 46,
     "fatPerPortionG": 27,
@@ -7939,7 +7939,7 @@
       "Add {prawns} prawns, {paprika} smoked paprika and {salt} salt. Cook for 3–5 minutes until pink.",
       "Finish with the juice of {lemon} lemon[s] (or {lemon:juice} bottled) and the parsley. Serve with the bread and salad."
     ],
-    "image": "images/recipes/prawn-pil-pil.jpg",
+    "image": "images/recipes/prawn-pil-pil.webp",
     "proteinPerPortionG": 39,
     "carbsPerPortionG": 46,
     "fatPerPortionG": 26,
@@ -8045,7 +8045,7 @@
       "Stir in the cold rice, {juice} kimchi juice, {gochujang} gochujang, {soy} soy sauce and {sesameoil} sesame oil until piping hot.",
       "Fry {eggs} egg[s] in {oil*1/3} oil. Top the rice with an egg each, sliced spring onions and sesame seeds."
     ],
-    "image": "images/recipes/kimchi-fried-rice.jpg",
+    "image": "images/recipes/kimchi-fried-rice.webp",
     "proteinPerPortionG": 41,
     "carbsPerPortionG": 56,
     "fatPerPortionG": 22,
@@ -8156,7 +8156,7 @@
       "Stir-fry {onion} sliced onion[s], {greenpepper} sliced green pepper[s], {chilli} sliced chilli[es] and {garlic} chopped garlic for 3 minutes.",
       "Return the chicken with sliced spring onions. Serve over the rice."
     ],
-    "image": "images/recipes/salt-and-pepper-chicken.jpg",
+    "image": "images/recipes/salt-and-pepper-chicken.webp",
     "proteinPerPortionG": 39,
     "carbsPerPortionG": 70,
     "fatPerPortionG": 28,
@@ -8265,7 +8265,7 @@
       "Stir in {paprika} smoked paprika, {tomatoes} chopped tomatoes, {chickpeas} drained chickpeas and {stock} stock. Simmer for 20 minutes until thick.",
       "Wilt in {spinach} spinach, season and scatter with parsley. Serve with {bread} bread."
     ],
-    "image": "images/recipes/chorizo-chickpea-stew.jpg",
+    "image": "images/recipes/chorizo-chickpea-stew.webp",
     "proteinPerPortionG": 51,
     "carbsPerPortionG": 61,
     "fatPerPortionG": 22,
@@ -8331,7 +8331,7 @@
       "Pour in {sauce} jar[s] of sauce and simmer for 10–15 minutes until the chicken is cooked through. Wilt in {spinach} spinach.",
       "Top with {yoghurt} yoghurt and coriander. Serve with your chosen side carb."
     ],
-    "image": "images/recipes/tikka-jar-chicken.jpg",
+    "image": "images/recipes/tikka-jar-chicken.webp",
     "proteinPerPortionG": 41,
     "carbsPerPortionG": 15,
     "fatPerPortionG": 15,
@@ -8474,7 +8474,7 @@
       "Return the meat, stir in {spice} spice sachet[s] (double flavour) and {100ml} water, and cook until glossy and cooked through.",
       "Serve over the rice with sliced spring onions and sesame seeds."
     ],
-    "image": "images/recipes/korean-bbq-sachet-stir-fry.jpg",
+    "image": "images/recipes/korean-bbq-sachet-stir-fry.webp",
     "proteinPerPortionG": 40,
     "carbsPerPortionG": 73,
     "fatPerPortionG": 11,
@@ -8604,7 +8604,7 @@
     "proteinPerPortionG": 39,
     "carbsPerPortionG": 57,
     "fatPerPortionG": 18,
-    "image": "images/recipes/cottage-pie.jpg",
+    "image": "images/recipes/cottage-pie.webp",
     "imageCredit": {
       "text": "Taming Twins",
       "url": "https://www.tamingtwins.com/cottage-pie-recipe"
@@ -8718,7 +8718,7 @@
     "proteinPerPortionG": 42,
     "carbsPerPortionG": 53,
     "fatPerPortionG": 41,
-    "image": "images/recipes/one-pan-lamb-moussaka.jpg",
+    "image": "images/recipes/one-pan-lamb-moussaka.webp",
     "imageCredit": {
       "text": "Good Food",
       "url": "https://www.bbcgoodfood.com/recipes/hob-table-moussaka"
@@ -8835,7 +8835,7 @@
     "proteinPerPortionG": 43,
     "carbsPerPortionG": 62,
     "fatPerPortionG": 31,
-    "image": "images/recipes/soy-salmon-edamame-rice.jpg",
+    "image": "images/recipes/soy-salmon-edamame-rice.webp",
     "imageCredit": {
       "text": "Good Food (their salmon egg-fried rice, a similar dish)",
       "url": "https://www.bbcgoodfood.com/recipes/salmon-egg-fried-rice"
@@ -8920,7 +8920,7 @@
     "proteinPerPortionG": 43,
     "carbsPerPortionG": 87,
     "fatPerPortionG": 8,
-    "image": "images/recipes/beef-gyudon.jpg",
+    "image": "images/recipes/beef-gyudon.webp",
     "imageCredit": {
       "text": "RecipeTin Japan",
       "url": "https://japan.recipetineats.com/beef-bowl-gyu-don/"
@@ -9023,7 +9023,7 @@
     "proteinPerPortionG": 50,
     "carbsPerPortionG": 84,
     "fatPerPortionG": 8,
-    "image": "images/recipes/baked-chicken-katsu-curry.jpg",
+    "image": "images/recipes/baked-chicken-katsu-curry.webp",
     "imageCredit": {
       "text": "Good Food",
       "url": "https://www.bbcgoodfood.com/recipes/chicken-katsu"
@@ -9200,7 +9200,7 @@
     "proteinPerPortionG": 44,
     "carbsPerPortionG": 69,
     "fatPerPortionG": 45,
-    "image": "images/recipes/chicken-satay-curry.jpg",
+    "image": "images/recipes/chicken-satay-curry.webp",
     "imageCredit": {
       "text": "RecipeTin Eats",
       "url": "https://www.recipetineats.com/chicken-satay-curry/"
@@ -9376,7 +9376,7 @@
     "proteinPerPortionG": 39,
     "carbsPerPortionG": 64,
     "fatPerPortionG": 35,
-    "image": "images/recipes/suya-chicken-jollof-rice.jpg",
+    "image": "images/recipes/suya-chicken-jollof-rice.webp",
     "imageCredit": {
       "text": "SBS Food",
       "url": "https://www.sbs.com.au/food/the-cook-up-with-adam-liaw/recipe/suya-chicken-with-tomato-pilaf/wqxi1m9ll"
@@ -9513,7 +9513,7 @@
     "proteinPerPortionG": 47,
     "carbsPerPortionG": 95,
     "fatPerPortionG": 35,
-    "image": "images/recipes/chicken-pad-thai.jpg",
+    "image": "images/recipes/chicken-pad-thai.webp",
     "imageCredit": {
       "text": "Joshua Weissman",
       "url": "https://www.joshuaweissman.com/recipes/best-pad-thai-recipe"
@@ -9640,7 +9640,7 @@
     "proteinPerPortionG": 38,
     "carbsPerPortionG": 71,
     "fatPerPortionG": 36,
-    "image": "images/recipes/goan-fish-curry.jpg",
+    "image": "images/recipes/goan-fish-curry.webp",
     "imageCredit": {
       "text": "olive magazine",
       "url": "https://www.olivemagazine.com/recipes/fish-and-seafood/goan-fish-curry"
@@ -9737,7 +9737,7 @@
     "proteinPerPortionG": 36,
     "carbsPerPortionG": 64,
     "fatPerPortionG": 28,
-    "image": "images/recipes/turkish-lamb-pilau.jpg",
+    "image": "images/recipes/turkish-lamb-pilau.webp",
     "imageCredit": {
       "text": "Good Food",
       "url": "https://www.bbcgoodfood.com/recipes/turkish-lamb-pilau"
@@ -9847,7 +9847,7 @@
     "proteinPerPortionG": 45,
     "carbsPerPortionG": 83,
     "fatPerPortionG": 29,
-    "image": "images/recipes/harissa-chicken-apricot-pilaf.jpg",
+    "image": "images/recipes/harissa-chicken-apricot-pilaf.webp",
     "imageCredit": {
       "text": "Ainsley Harriott",
       "url": "https://www.ainsley-harriott.com/recipe/one-pot-rose-harissa-chicken-apricot-pilaf/"
@@ -9925,7 +9925,7 @@
     "proteinPerPortionG": 39,
     "carbsPerPortionG": 50,
     "fatPerPortionG": 28,
-    "image": "images/recipes/lemon-pepper-chicken-orzo.jpg",
+    "image": "images/recipes/lemon-pepper-chicken-orzo.webp",
     "imageCredit": {
       "text": "Budget Bytes",
       "url": "https://www.budgetbytes.com/lemon-pepper-chicken/"
@@ -10028,7 +10028,7 @@
     "proteinPerPortionG": 47,
     "carbsPerPortionG": 55,
     "fatPerPortionG": 26,
-    "image": "images/recipes/zaatar-chicken-orange-couscous.jpg",
+    "image": "images/recipes/zaatar-chicken-orange-couscous.webp",
     "imageCredit": {
       "text": "thebittenword.com, CC BY 2.0, edited",
       "url": "https://www.flickr.com/photos/22198928@N00/3294687589"
@@ -10127,7 +10127,7 @@
       "Mix the last {zaatar*2/5} za'atar with {oil*2/7} oil and drizzle over the chicken. Scatter the couscous with {mint} chopped mint and {pom} pomegranate seeds."
     ],
     "trial": true,
-    "image": "images/recipes/zaatar-chicken-pomegranate-couscous.jpg",
+    "image": "images/recipes/zaatar-chicken-pomegranate-couscous.webp",
     "imageCredit": {
       "text": "Andrew Purcell, Food Network",
       "url": "https://web.archive.org/web/20240621211905/https://www.foodnetwork.com/recipes/food-network-kitchen/zaatar-chicken-thighs-with-pearl-couscous-13295695"

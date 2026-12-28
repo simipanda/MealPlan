@@ -92,13 +92,14 @@ export function ShopPage() {
             <li
               key={line.key}
               className={[
-                'flex items-start gap-3 rounded-xl border border-line bg-card px-3 py-3',
+                'rounded-xl border border-line bg-card',
                 checked ? 'opacity-50' : '',
               ].join(' ')}
             >
+              <label className="flex cursor-pointer items-start gap-3 px-3 py-3 active:opacity-70">
               <input
                 type="checkbox"
-                className="mt-1 h-5 w-5 accent-forest"
+                className="mt-1 h-5 w-5 shrink-0 accent-forest"
                 checked={checked}
                 onChange={(e) => setTicked(line, e.target.checked)}
                 aria-label={`Got ${line.name}`}
@@ -122,16 +123,17 @@ export function ShopPage() {
                     {line.fromMeals.join(' · ')}
                   </p>
                 )}
-                {line.isExtra && (
-                  <button
-                    type="button"
-                    className="mt-1 text-xs font-semibold text-clay"
-                    onClick={() => line.extraId && removeExtra(line.extraId)}
-                  >
-                    Remove extra
-                  </button>
-                )}
               </div>
+              </label>
+              {line.isExtra && (
+                <button
+                  type="button"
+                  className="mb-2 ml-9 px-2 py-1 text-xs font-semibold text-clay"
+                  onClick={() => line.extraId && removeExtra(line.extraId)}
+                >
+                  Remove extra
+                </button>
+              )}
             </li>
           )
         })}
