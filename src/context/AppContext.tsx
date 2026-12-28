@@ -15,7 +15,7 @@ import {
   syncSlotFromPortions,
 } from '../lib/coverage'
 import { isSauceRecipe, mergeAllRecipes, loadRecipes } from '../lib/recipes'
-import type { ShopLine } from '../lib/shop'
+import { shopForNewWeek, type ShopLine } from '../lib/shop'
 import { defaultCarbSideId } from '../lib/carbSides'
 import { manualPickStatus, randomiseUnlockedSlots } from '../lib/randomise'
 import {
@@ -74,6 +74,7 @@ interface AppContextValue {
   removeExtra: (id: string) => void
   addSauceToShop: (recipeId: string, portions?: number) => void
   removeSauceFromShop: (recipeId: string) => void
+  /** Empties what was added or ticked. The plan, and so its ingredients, stay. */
   clearShop: () => void
   updateTags: (recipeId: string, overlay: RecipeTagOverlay) => void
   blockedRecipeIds: Set<string>
@@ -388,14 +389,18 @@ export function AppProvider({ children }: { children: ReactNode }) {
     })
   }, [])
 
-  /** File the finished plan, then start the next one with an empty shop. */
+  /** File the finished plan, then start the next one. Only extras stay on the shop. */
   const startNextWeek = useCallback(() => {
     const nextHistory = addToHistory(history, weekPlan)
     setHistoryState(nextHistory)
     saveHistory(nextHistory)
-    clearShop()
+    setShopState((prev) => {
+      const next = shopForNewWeek(prev)
+      saveShop(next)
+      return next
+    })
     setWeekPlan(planAfter(weekPlan, household))
-  }, [weekPlan, history, household, clearShop, setWeekPlan])
+  }, [weekPlan, history, household, setWeekPlan])
 
   // Phones keep the app open for days, so check the week whenever it is reopened
   useEffect(() => {

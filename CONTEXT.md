@@ -31,8 +31,9 @@ Coverage evenings cannot overlap between meals. Changing portions updates that m
 - New recipes should be quick, one pot or close to it, healthy and bold: lemony or sour, nuts, dried fruit (apricots, prunes), Middle Eastern flavours.
 - Less salt: no-added-salt stock, unsalted butter, at most ⅛ tsp added salt per portion. Soy, fish sauce and other flavour ingredients stay as the recipe has them.
 - A dish counts as its main meat for once-per-week rules; a second meat is only flagged ("+ Pork").
-- The week changes over by itself on the week-start day: the old plan joins the history and the shop list clears. "Finish this week" on Shop does it early, and that plan then lasts through the week it was made for.
+- The week changes over by itself on the week-start day: the old plan joins the history, and last week's ticks and sauces leave the shop. Extras stay until deleted. "Finish this week" on Plan does it early, and that plan then lasts through the week it was made for.
 - Changing the week-start day moves the plan and the weekly pattern forward with it, so nothing is cut short.
+- The shop list always follows the plan. "Clear / resync this week’s list" removes ticks, extras and sauces, never the plan; the planned dinners' ingredients stay listed.
 - A shop tick remembers the amount bagged, so it comes off if the plan later needs more.
 - A meal's evenings never run past the end of the week.
 - Minimum is 2 portions. Method amounts are linked to ingredients, so ingredients, method, side carb and shop always agree.

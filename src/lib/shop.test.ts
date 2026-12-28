@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { EffectiveRecipe, MealSlot } from '../types'
-import { buildShopLines, isTicked } from './shop'
+import { buildShopLines, isTicked, shopForNewWeek } from './shop'
 
 const recipes: EffectiveRecipe[] = [
   {
@@ -289,4 +289,18 @@ it('buys the whole eggs each meal uses, not the rounded total', () => {
     [slot('soup', 3), slot('meatballs', 2)], [eggs('soup', 2), eggs('meatballs', 1)], {},
   )
   expect(line!.qty).toBe(3)
+})
+
+it('starts a new week with only the extras, still ticked if bagged', () => {
+  const extras = [
+    { id: '1', label: 'Toilet paper' },
+    { id: '2', label: 'Bin bags' },
+  ]
+  expect(
+    shopForNewWeek({
+      checked: { 'onion::each': 2, 'extra::1': 0, 'extra::deleted': 0 },
+      extras,
+      sauces: [{ recipeId: 'dressing', portions: 4 }],
+    }),
+  ).toEqual({ checked: { 'extra::1': 0 }, extras, sauces: [] })
 })

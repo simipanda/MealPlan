@@ -24,7 +24,9 @@ export function PlanPage() {
     addMealThisWeek,
     removeMealThisWeek,
     randomise,
+    startNextWeek,
   } = useApp()
+  const planningAhead = startsInFuture(weekPlan)
   const [spinning, setSpinning] = useState(false)
   const [randomiseNote, setRandomiseNote] = useState<string | null>(null)
 
@@ -102,7 +104,7 @@ export function PlanPage() {
     <div className="space-y-5">
       <header className="pt-1">
         <p className="text-sm font-semibold uppercase tracking-[0.16em] text-clay">
-          {startsInFuture(weekPlan) ? 'Next week' : 'This week'}
+          {planningAhead ? 'Next week' : 'This week'}
         </p>
         <h1 className="font-display text-4xl text-forest">Dinner plan</h1>
         <p className="mt-1 text-sm text-ink-muted">
@@ -186,6 +188,25 @@ export function PlanPage() {
           })}
         </ul>
       </section>
+
+      <button
+        type="button"
+        disabled={planningAhead}
+        onClick={() => {
+          if (
+            window.confirm(
+              'Finish this week? This removes the dinners picked for this week and starts an empty plan for next week.',
+            )
+          ) {
+            startNextWeek()
+          }
+        }}
+        className="w-full rounded-xl bg-cream-dark py-3 text-sm font-semibold text-ink disabled:opacity-60"
+      >
+        {planningAhead
+          ? 'Already planning next week'
+          : 'Finish this week and plan the next'}
+      </button>
     </div>
   )
 }

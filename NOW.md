@@ -19,6 +19,7 @@ User feedback only. 35 recipes are on trial (`trial: true`): when the user repor
 
 ## Latest
 
+- Shop: "Clear / resync this week’s list" never touches the dinner plan; "Finish this week" moved to the bottom of Plan; extras carry over to the next week, sauces and ticks do not
 - Fourteen new trial recipes, incl. chicken pad thai (UK ingredient swaps); every recipe has a photo; the new ones use the source recipe's own photo, saved in the app and credited
 - Reliability pass: side choice survives reopening, next week's plan is no longer wiped at the changeover, last week's ticks clear, no-repeat works after finishing a week early, settings stick; old scripts and unused code removed; the publish step checks the macros
 - Works with no internet: recipes, photos and fonts are all saved on the phone after the first visit; nothing loads from other websites
@@ -34,6 +35,7 @@ User feedback only. 35 recipes are on trial (`trial: true`): when the user repor
 
 ## Verify
 
+0. Pick dinners, tick items and add an extra on Shop, press Clear / resync this week’s list: dinners stay on Plan, their ingredients are listed unticked, the extra is gone
 1. Put chimichurri (or chasseur) on the plan
 2. Change Side carb — kcal badge on the card should change
 3. Open Details — MacroPanel kcal/carbs should match the selection

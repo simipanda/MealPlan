@@ -30,6 +30,22 @@ export function isTicked(line: ShopLine, checked: ShopState['checked']): boolean
   return (line.qty ?? 0) <= ticked + 0.001
 }
 
+/** Last week's ticks and sauces go; extras (and whether they were bagged) stay. */
+export function shopForNewWeek(shop: ShopState): ShopState {
+  const extraKeys = new Set(shop.extras.map((e) => extraKey(e.id)))
+  return {
+    checked: Object.fromEntries(
+      Object.entries(shop.checked).filter(([key]) => extraKeys.has(key)),
+    ),
+    extras: shop.extras,
+    sauces: [],
+  }
+}
+
+function extraKey(id: string): string {
+  return `extra::${id}`
+}
+
 function normalizeName(name: string): string {
   return name.trim().toLowerCase()
 }
@@ -224,7 +240,7 @@ export function buildShopLines(
 
   for (const extra of extras) {
     lines.push({
-      key: `extra::${extra.id}`,
+      key: extraKey(extra.id),
       name: extra.label,
       qty: null,
       unit: 'each',

@@ -19,7 +19,6 @@ export function ShopPage() {
     removeSauceFromShop,
     clearShop,
     prefs,
-    startNextWeek,
   } = useApp()
   const [extraText, setExtraText] = useState('')
   const [saucePick, setSaucePick] = useState('')
@@ -70,8 +69,8 @@ export function ShopPage() {
         </p>
         <h1 className="font-display text-3xl text-ink">Shopping list</h1>
         <p className="mt-1 text-sm text-ink-muted">
-          Merged for the week · tick as you bag · extras & sauces don’t carry
-          over
+          Merged for the week · always matches your dinner plan · tick as you
+          bag
         </p>
       </header>
 
@@ -224,35 +223,21 @@ export function ShopPage() {
         </button>
       </form>
 
-      <div className="flex flex-col gap-2">
+      <div>
         <button
           type="button"
-          onClick={() => {
-            if (window.confirm('Clear every tick, extra and sauce from this list?')) {
-              clearShop()
-            }
-          }}
-          className="rounded-xl border border-line py-3 text-sm font-semibold text-ink-muted"
-        >
-          Clear ticks, extras & sauces
-        </button>
-        <button
-          type="button"
-          disabled={planningAhead}
           onClick={() => {
             if (
               window.confirm(
-                'Finish this week? This clears the dinner plan and shopping list, and starts next week.',
+                'Clear and resync the list? Ticks, extras and sauces are removed. Your dinners stay, and their ingredients are listed fresh.',
               )
             ) {
-              startNextWeek()
+              clearShop()
             }
           }}
-          className="rounded-xl bg-cream-dark py-3 text-sm font-semibold text-ink disabled:opacity-60"
+          className="w-full rounded-xl border border-line py-3 text-sm font-semibold text-ink-muted"
         >
-          {planningAhead
-            ? 'Already planning next week'
-            : 'Finish this week and plan the next'}
+          Clear / resync this week’s list
         </button>
       </div>
     </div>
